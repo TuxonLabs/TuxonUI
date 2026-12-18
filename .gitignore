@@ -1,0 +1,70 @@
+# Build directories
+/build/
+/build-*/
+/_build/
+/out/
+cmake-build-*/
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+CMakeUserPresets.json
+cmake_install.cmake
+install_manifest.txt
+CTestTestfile.cmake
+Testing/
+compile_commands.json
+_deps/
+
+# Qt / QML generated
+*.qmlc
+*.jsc
+.qmlls.ini
+qrc_*.cpp
+moc_*.cpp
+moc_*.h
+ui_*.h
+*_autogen/
+.rcc/
+*.qm
+
+# Compiled objects and libraries
+*.o
+*.obj
+*.a
+*.so
+*.so.*
+*.dylib
+*.dll
+*.exe
+
+# Debian packaging artifacts
+*.deb
+*.ddeb
+*.buildinfo
+*.changes
+debian/.debhelper/
+debian/files
+debian/*.substvars
+debian/*.debhelper.log
+debian/tmp/
+obj-*/
+
+# IDEs and editors
+.vscode/
+.idea/
+*.user
+*.user.*
+.qtcreator/
+.cache/
+.clangd/
+*.swp
+*~
+.directory
+.DS_Store
+
+# Temporary files
+*.tmp
+*.log
+*.orig
+*.rej
