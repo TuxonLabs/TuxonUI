@@ -1,0 +1,354 @@
+{
+  "name": "Tuxon Color System",
+  "version": "1.0.0",
+  "status": "approved",
+  "description": "Source of truth for the colour definitions of Tuxon Color System 1.0 (decision D-15). The token tables in COLOR-TOKENS.md and ADAPTIVE-GLASS.md present the same values for reading and are validated against this file.",
+  "notation": {
+    "structure": "Nested objects mirror the QML API hierarchy: themes.<theme>.colors.<group>.<role>[.<variant>] maps to TuxonTheme.colors.<group>.<role>[.<variant>] (decision D-14). Keys never contain '.'; a node is either an object or a colour leaf.",
+    "value": "A node that has its own colour AND variants is an object; its own colour is stored under the reserved key 'value' (e.g. status.success.value, status.success.surface). The semantic token name of such a colour is the node path without '.value' (status.success).",
+    "opaque": "#RRGGBB (sRGB, fully opaque).",
+    "alpha": "#AARRGGBB (Qt QColor string notation, alpha first). Used only in the 'glass' group. Not CSS #RRGGBBAA."
+  },
+  "themes": {
+    "light": {
+      "id": "modern-light",
+      "displayName": "Modern Light",
+      "colors": {
+        "background": {
+          "primary": "#F4F8FC",
+          "secondary": "#EDF3F9"
+        },
+        "surface": {
+          "base": "#FFFFFF",
+          "raised": "#EAF1F8",
+          "inset": "#E6EDF5",
+          "overlay": "#FFFFFF",
+          "backdrop": "#17283A"
+        },
+        "text": {
+          "primary": "#17283A",
+          "secondary": "#52657A",
+          "tertiary": "#65788D",
+          "disabled": "#8796A7",
+          "inverse": "#F3F7FC"
+        },
+        "accent": {
+          "strong": "#185FA8",
+          "primary": "#2676D2",
+          "hover": "#1F6FC1",
+          "bright": "#3698E6",
+          "subtle": "#E3F0FF",
+          "foreground": "#FFFFFF",
+          "text": "#185FA8"
+        },
+        "state": {
+          "hover": "#E8F1FA",
+          "pressed": "#DCEAF8",
+          "selected": "#DCEBFC",
+          "focus": "#2676D2",
+          "disabled": "#E9EDF2",
+          "selection": {
+            "background": "#D5E8FC",
+            "foreground": "#17283A"
+          }
+        },
+        "status": {
+          "success": {
+            "value": "#176B3A",
+            "surface": "#E7F5EC"
+          },
+          "warning": {
+            "value": "#815400",
+            "surface": "#FFF3D9"
+          },
+          "error": {
+            "value": "#A52D36",
+            "surface": "#FCE9E9"
+          },
+          "info": {
+            "value": "#185FA8",
+            "surface": "#E5F1FC"
+          }
+        },
+        "border": {
+          "subtle": "#E5EBF2",
+          "default": "#D3DDE8",
+          "strong": "#AABBCD",
+          "focus": "#2676D2"
+        },
+        "glass": {
+          "surface": "#D1FFFFFF",
+          "border": "#A6FFFFFF"
+        }
+      }
+    },
+    "dark": {
+      "id": "dark-elegant",
+      "displayName": "Dark Elegant",
+      "colors": {
+        "background": {
+          "primary": "#0F1B2C",
+          "secondary": "#14243A"
+        },
+        "surface": {
+          "base": "#182A40",
+          "raised": "#223A54",
+          "inset": "#101F32",
+          "overlay": "#1B304A",
+          "backdrop": "#050B14"
+        },
+        "text": {
+          "primary": "#F3F7FC",
+          "secondary": "#C0CDDC",
+          "tertiary": "#A8B8CC",
+          "disabled": "#77899F",
+          "inverse": "#17283A"
+        },
+        "accent": {
+          "primary": "#3698E6",
+          "hover": "#55A9EF",
+          "pressed": "#2676D2",
+          "subtle": "#183957",
+          "foreground": "#0F1B2C",
+          "text": "#65B4F5"
+        },
+        "state": {
+          "hover": "#29425F",
+          "pressed": "#304B6A",
+          "selected": "#1D4164",
+          "focus": "#55A9EF",
+          "disabled": "#263548",
+          "selection": {
+            "background": "#244A70",
+            "foreground": "#FFFFFF"
+          }
+        },
+        "status": {
+          "success": {
+            "value": "#65D69A",
+            "surface": "#173C32"
+          },
+          "warning": {
+            "value": "#F3C66D",
+            "surface": "#49391F"
+          },
+          "error": {
+            "value": "#FF858A",
+            "surface": "#49272F"
+          },
+          "info": {
+            "value": "#75B9F5",
+            "surface": "#193956"
+          }
+        },
+        "border": {
+          "subtle": "#293B50",
+          "default": "#3A506A",
+          "strong": "#617991",
+          "focus": "#55A9EF"
+        },
+        "glass": {
+          "surface": "#D1182A40",
+          "border": "#1FFFFFFF"
+        }
+      }
+    }
+  },
+  "pendingNote": "Machine-readable form of the TBD manifest in COLOR-SYSTEM.md §6 (17 open items). 'title', 'partialDecisions' and 'remainingOpen' are copied verbatim from that table. Every entry stays open (status TBD) until the Project Owner formally closes it, even where a later decision (partialDecisions) already settles part of its scope. 'relatedTokens' names existing semantic tokens; 'missingIn' lists themes in which the token has no approved value.",
+  "pending": [
+    {
+      "id": "TBD-A01",
+      "status": "TBD",
+      "decisionOwner": "Project Owner",
+      "title": "Ostateczna postać kontraktu API `TuxonTheme.colors.*` (w tym konwencja dla tokenów z wariantami potomnymi)",
+      "document": "COLOR-SYSTEM.md §3.1",
+      "partialDecisions": [
+        "D-14"
+      ],
+      "remainingOpen": "Realizacja typu QML (obiekt motywu, typy właściwości, sposób podmiany Resolved Theme) oraz zachowanie ścieżek tokenów bez wartości w jednym motywie (`TBD-C01`…`TBD-C03`)"
+    },
+    {
+      "id": "TBD-A02",
+      "status": "TBD",
+      "decisionOwner": "Project Owner",
+      "title": "Czy wprowadzić osobną, nazwaną warstwę prymitywów palety (rampy), czy prymitywami pozostają wartości HEX tokenów",
+      "document": "COLOR-SYSTEM.md §3",
+      "partialDecisions": [],
+      "remainingOpen": "całość"
+    },
+    {
+      "id": "TBD-C01",
+      "status": "TBD",
+      "decisionOwner": "Project Owner",
+      "title": "`accent.strong` — brak odpowiednika w Dark Elegant",
+      "document": "COLOR-TOKENS.md",
+      "partialDecisions": [],
+      "remainingOpen": "całość",
+      "relatedTokens": [
+        "accent.strong"
+      ],
+      "missingIn": [
+        "dark"
+      ]
+    },
+    {
+      "id": "TBD-C02",
+      "status": "TBD",
+      "decisionOwner": "Project Owner",
+      "title": "`accent.bright` — brak odpowiednika w Dark Elegant",
+      "document": "COLOR-TOKENS.md",
+      "partialDecisions": [],
+      "remainingOpen": "całość",
+      "relatedTokens": [
+        "accent.bright"
+      ],
+      "missingIn": [
+        "dark"
+      ]
+    },
+    {
+      "id": "TBD-C03",
+      "status": "TBD",
+      "decisionOwner": "Project Owner",
+      "title": "`accent.pressed` — brak odpowiednika w Modern Light",
+      "document": "COLOR-TOKENS.md",
+      "partialDecisions": [],
+      "remainingOpen": "całość",
+      "relatedTokens": [
+        "accent.pressed"
+      ],
+      "missingIn": [
+        "light"
+      ]
+    },
+    {
+      "id": "TBD-C04",
+      "status": "TBD",
+      "decisionOwner": "Project Owner",
+      "title": "`surface.backdrop` — sposób użycia (krycie warstwy zaciemniającej, zakres zastosowań)",
+      "document": "COLOR-TOKENS.md",
+      "partialDecisions": [],
+      "remainingOpen": "całość",
+      "relatedTokens": [
+        "surface.backdrop"
+      ]
+    },
+    {
+      "id": "TBD-C05",
+      "status": "TBD",
+      "decisionOwner": "Project Owner",
+      "title": "`text.inverse` — brak sparowanej „powierzchni odwróconej”",
+      "document": "COLOR-TOKENS.md",
+      "partialDecisions": [],
+      "remainingOpen": "całość",
+      "relatedTokens": [
+        "text.inverse"
+      ]
+    },
+    {
+      "id": "TBD-G01",
+      "status": "TBD",
+      "decisionOwner": "Project Owner",
+      "title": "Nieprzezroczysty fallback powierzchni glass",
+      "document": "ADAPTIVE-GLASS.md",
+      "partialDecisions": [
+        "D-17"
+      ],
+      "remainingOpen": "Kolor Opaque Surface dla Light i Dark (przypisanie istniejącego tokenu nieprzezroczystego albo inna wartość; wspólny dla wszystkich powierzchni czy per rodzaj powierzchni)"
+    },
+    {
+      "id": "TBD-G02",
+      "status": "TBD",
+      "decisionOwner": "Project Owner",
+      "title": "`glass.highlight`",
+      "document": "ADAPTIVE-GLASS.md",
+      "partialDecisions": [],
+      "remainingOpen": "całość"
+    },
+    {
+      "id": "TBD-G03",
+      "status": "TBD",
+      "decisionOwner": "Project Owner",
+      "title": "`glass.scrim`",
+      "document": "ADAPTIVE-GLASS.md",
+      "partialDecisions": [],
+      "remainingOpen": "całość"
+    },
+    {
+      "id": "TBD-G04",
+      "status": "TBD",
+      "decisionOwner": "Project Owner",
+      "title": "Poziomy intensywności glass (subtle / standard / prominent) i ich przypisanie do rodzajów powierzchni",
+      "document": "ADAPTIVE-GLASS.md",
+      "partialDecisions": [],
+      "remainingOpen": "całość"
+    },
+    {
+      "id": "TBD-G05",
+      "status": "TBD",
+      "decisionOwner": "Project Owner",
+      "title": "Źródło sygnału reduced transparency i mechanizm przełączenia",
+      "document": "ADAPTIVE-GLASS.md",
+      "partialDecisions": [
+        "D-16",
+        "D-18"
+      ],
+      "remainingOpen": "Konkretny sygnał reduced transparency dostarczany przez TDE lub adapter, jego relacja do przełącznika przezroczystości oraz forma techniczna kontraktu"
+    },
+    {
+      "id": "TBD-G06",
+      "status": "TBD",
+      "decisionOwner": "Project Owner",
+      "title": "Parametry i wykonawca blur (promień, kompozytor Wayfire czy scena Qt Quick)",
+      "document": "ADAPTIVE-GLASS.md",
+      "partialDecisions": [
+        "D-16",
+        "D-18"
+      ],
+      "remainingOpen": "Promień/siła blur oraz wykonawca efektu (kompozytor czy scena Qt Quick) w granicach izolacji D-16"
+    },
+    {
+      "id": "TBD-M01",
+      "status": "TBD",
+      "decisionOwner": "Project Owner",
+      "title": "Źródło preferencji systemowej",
+      "document": "COLOR-SYSTEM.md §5",
+      "partialDecisions": [
+        "D-19",
+        "D-23"
+      ],
+      "remainingOpen": "Właściciel i konkretny mechanizm (kanał) niezależnego źródła `environmentPreference` oraz sposób zapewnienia jego niezależności od publikacji portalowej TDE; dokładny kontrakt techniczny TDE Appearance Service → TuxonUI; sposób reprezentacji stanów, błędów i braku dostępności źródła w kontrakcie; szczegóły integracji i aktualizacji"
+    },
+    {
+      "id": "TBD-M02",
+      "status": "TBD",
+      "decisionOwner": "Project Owner",
+      "title": "Zachowanie przy braku sygnału systemowego",
+      "document": "COLOR-SYSTEM.md §5",
+      "partialDecisions": [
+        "D-20"
+      ],
+      "remainingOpen": "Brak otwartego zakresu merytorycznego; formalne zamknięcie pozycji wymaga potwierdzenia Project Ownera"
+    },
+    {
+      "id": "TBD-M03",
+      "status": "TBD",
+      "decisionOwner": "Project Owner",
+      "title": "Mechanizm zapisu preferencji użytkownika",
+      "document": "COLOR-SYSTEM.md §5",
+      "partialDecisions": [
+        "D-21"
+      ],
+      "remainingOpen": "Lokalizacja i format nośnika zapisu oraz obsługa nieprawidłowej zapisanej wartości `appearance.colorScheme`"
+    },
+    {
+      "id": "TBD-V01",
+      "status": "TBD",
+      "decisionOwner": "Project Owner",
+      "title": "Metoda i narzędzia walidacji w renderowanym UI (zrzuty, pomiar, testy z czytnikiem ekranu)",
+      "document": "COLOR-ACCESSIBILITY.md",
+      "partialDecisions": [],
+      "remainingOpen": "całość"
+    }
+  ]
+}
