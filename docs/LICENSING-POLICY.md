@@ -1,6 +1,6 @@
 # Polityka licencyjna TuxonUI
 
-Data: 2026-12-30. Podstawa: decyzja Project Ownera **PO-2**.
+Data: 2026-12-30. Podstawa: decyzja Project Ownera **PO-2** (CLOSED / ACCEPTED).
 
 Dokument opisuje zasady projektu. Nie jest poradą prawną, a w razie rozbieżności obowiązuje tekst licencji.
 
@@ -114,6 +114,7 @@ O licencji rozstrzyga wyłącznie Project Owner. Dotyczy to materiału spoza mac
 | 2026-12-30 | P-03: przykłady kodu w dokumentach według zasady z §2; **formalnie zatwierdzone** |
 | 2026-12-30 | przyjmowanie zewnętrznego kodu wstrzymane do uregulowania praw (§7) |
 | 2026-12-30 | P-04: właściciel praw to Michał Mazur (TuxonLabs) |
+| 2026-12-30 | PO-2 zamknięte i przyjęte po niezależnym audycie i publikacji |
 
 ## 11. Oficjalne teksty
 

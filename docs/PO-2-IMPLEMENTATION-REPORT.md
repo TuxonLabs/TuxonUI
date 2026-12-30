@@ -1,7 +1,7 @@
 # PO-2 — raport z wdrożenia polityki licencyjnej
 
 Data: 2026-12-30. Wykonawca: Claude Code
-Werdykt: **READY** (§12), gotowe do niezależnego audytu. Formalne zamknięcie PO-2 nastąpi po audycie Codexa i publikacji zmian.
+Status: **CLOSED / ACCEPTED** (§13)
 
 ## 1. Cel i zakres
 
@@ -146,7 +146,7 @@ Analiza techniczna, **nie opinia prawna**. Numery paragrafów dotyczą [LGPL 3.0
 
 ## 10. Problemy, ograniczenia i dokumenty wewnętrzne
 
-1. Zmiany nie są zacommitowane, więc publiczne repozytorium nadal pokazuje „licencji nie wybrano”.
+1. Zmiany opublikowano 2026-12-30 (§13).
 2. Teksty LGPL i GPL są obowiązkowym wymaganiem M55, nie warunkiem odbioru PO-2.
 3. Usunięty audyt nadal jest w publicznej historii Git. Usunięcie go stamtąd wymagałoby przepisania historii, czego nie zatwierdzono.
 
@@ -179,8 +179,15 @@ Kryteriów FAIL i NOT EXECUTED nie ma.
 
 **READY.** Wszystkie wykonalne kryteria są spełnione, oficjalne narzędzie potwierdza zgodność z REUSE 3.3, a tokeny i specyfikacje są nietknięte.
 
-Do decyzji Project Ownera:
+## 13. Zamknięcie
 
-1. zgoda na niezależny audyt Codexa;
-2. po audycie: zgoda na commit i push, bez których nowa licencja nie jest widoczna publicznie;
-3. formalne zamknięcie PO-2.
+**PO-2: CLOSED / ACCEPTED**, 2026-12-30, decyzja Project Ownera D-23.
+
+- Niezależny audyt Codexa z 2026-12-30: READY WITH CONDITIONS, przyjęty przez PO (D-19). W TuxonUI jedynym warunkiem była publikacja zmian.
+- Publikacja: commit `e6940f5` na gałęzi `main`; stan zdalny zgodny z lokalnym.
+- Tuż przed publikacją: `reuse lint` 30 z 30, walidator tokenów 13 PASS i 0 FAIL, testy 52 z 52.
+- Kryteria z §11 są spełnione; AC-03 i AC-05 pozostają N/A do M55.
+- Audytu z M54 Task 1 nie ma w opublikowanym drzewie. Jego wcześniejsza wersja pozostaje w historii Git, której nie przepisywano.
+- Dokumenty wewnętrzne (§10, P-05) pozostają poza repozytorium.
+
+Następny etap, M55, jest zatwierdzony (D-25) i gotowy do rozpoczęcia na podstawie osobnego zadania. Pierwszy plik biblioteki musi wejść razem z tekstami LGPL i GPL.
