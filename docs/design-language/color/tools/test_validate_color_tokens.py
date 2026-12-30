@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Michał Mazur (TuxonLabs)
+#
+# SPDX-License-Identifier: MIT
 """Tests for validate_color_tokens.py (stdlib unittest, no dependencies).
 
 Every test runs the validator as a subprocess against a temporary COPY of

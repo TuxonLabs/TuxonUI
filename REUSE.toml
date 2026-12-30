@@ -1,0 +1,25 @@
+# Licensing of files that carry no header of their own.
+# Policy: docs/LICENSING-POLICY.md
+#
+# There is deliberately no rule for all files. A file that no rule covers, for
+# example a third-party asset, has to be examined and marked by itself.
+
+version = 1
+
+# Documentation and specifications.
+[[annotations]]
+path = ["README.md", "docs/*.md", "docs/**/*.md"]
+SPDX-FileCopyrightText = "2026 Michał Mazur (TuxonLabs)"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# Design tokens. JSON cannot contain comments.
+[[annotations]]
+path = "docs/design-language/color/tokens/*.json"
+SPDX-FileCopyrightText = "2026 Michał Mazur (TuxonLabs)"
+SPDX-License-Identifier = "MIT"
+
+# Configuration.
+[[annotations]]
+path = ".gitignore"
+SPDX-FileCopyrightText = "2026 Michał Mazur (TuxonLabs)"
+SPDX-License-Identifier = "MIT"

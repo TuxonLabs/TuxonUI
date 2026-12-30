@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Michał Mazur (TuxonLabs)
+#
+# SPDX-License-Identifier: MIT
 """Tuxon Color System 1.0 — validation helper (stdlib only, read-only).
 
 Checks (each reported as PASS / WARNING / FAIL):

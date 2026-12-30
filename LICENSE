@@ -1,13 +1,23 @@
-TuxonUI — License Not Yet Selected
+TuxonUI — Licensing
 
-The license for TuxonUI has not been chosen yet. Selecting it is an open
-decision of the project owner (M54, decision D2).
+Copyright © 2026 Michał Mazur (TuxonLabs)
 
-Until a license is formally published in this file, no permission is granted
-to use, copy, modify, merge, publish, distribute, sublicense or sell any part
-of this repository, beyond what applicable law allows without a license
-(for example, viewing it on GitHub under GitHub's Terms of Service).
+TuxonUI uses different licenses for different kinds of material:
 
-Do not assume that any open source license applies.
+  Design tokens (JSON)                     MIT
+  Code examples, demo applications         MIT
+  Repository tools and configuration       MIT
+  Documentation and specifications         CC-BY-4.0
+  QML component library, its C++ code,
+  Qt Quick Controls 2 style                LGPL-3.0-or-later
+                                           (not in this repository yet)
 
-Copyright (c) 2026 TuxonLabs. All rights reserved.
+The license of each file is given in its header or in REUSE.toml.
+The full texts are in the LICENSES/ directory. The texts of LGPL-3.0-or-later
+and GPL-3.0-or-later will be added together with the first library code.
+
+Third-party material keeps its own license and copyright notices.
+
+These licenses grant no rights to the Tuxon name, trademarks or logos.
+
+Policy (in Polish): docs/LICENSING-POLICY.md

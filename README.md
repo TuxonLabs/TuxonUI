@@ -40,10 +40,27 @@ The **Tuxon Design Language (TDL)** — colours, typography, spacing, corner rad
 
 See [`docs/`](docs/README.md). Completed so far:
 
-- [M54 Task 1 — LingmoUI technical audit](docs/research/M54/LINGMOUI-AUDIT.md) (in Polish)
 - [Tuxon Color System 1.0](docs/design-language/color/COLOR-SYSTEM.md) — colour architecture, tokens (JSON source of truth), Adaptive Glass, system colour scheme, accessibility (in Polish)
 - [Launcher A — App Center](docs/design-language/components/LAUNCHER-APP-CENTER.md) — concept document for the Tuxon Launcher, variant A (App Center), with approved decisions on placement, default width and column proportions and a list of open questions. Not yet an approved component specification (in Polish)
 
+## Contributing
+
+Bug reports and feature proposals are welcome. External code is not accepted until the rules for granting rights to contributions are settled; see the [licensing policy, §7](docs/LICENSING-POLICY.md#7-kontrybucje-zewnętrzne) (in Polish).
+
 ## License
 
-**No license has been chosen yet.** See [`LICENSE`](LICENSE).
+Copyright © 2026 Michał Mazur (TuxonLabs)
+
+TuxonLabs is the brand under which the Tuxon products are developed, not a separate legal entity.
+
+Different kinds of material have different licenses (Project Owner decision PO-2):
+
+| Material | License |
+|---|---|
+| Design tokens (JSON), code examples, demo applications, repository tools | MIT |
+| Documentation and specifications | CC-BY-4.0 |
+| QML component library, its C++ code, Qt Quick Controls 2 style (from M55) | LGPL-3.0-or-later |
+
+Applications that use TuxonUI, including closed-source ones, may keep their own license as long as they meet the conditions of the LGPL. The licenses grant no rights to the Tuxon name or logos.
+
+The license of each file is given in its header or in [`REUSE.toml`](REUSE.toml), following the [REUSE](https://reuse.software/) specification; the texts are in [`LICENSES/`](LICENSES/). See [`LICENSE`](LICENSE) and the [licensing policy](docs/LICENSING-POLICY.md) (in Polish).
