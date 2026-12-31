@@ -1,7 +1,7 @@
 # Tuxon Launcher — wariant A: Centrum aplikacji (App Center)
 
 **Obszar:** Tuxon Design Language (TDL) → komponenty powłoki → Launcher
-**Status:** OPIS KONCEPCJI z zatwierdzonymi decyzjami położenia i szerokości (`D-LA-01`…`D-LA-03`, §2.6). Dokument opisuje istniejącą koncepcję projektową. Nie jest zatwierdzoną specyfikacją komponentu ani projektem implementacji.
+**Status:** OPIS KONCEPCJI z zatwierdzonymi decyzjami położenia, rozmiaru i układu (`D-LA-01`…`D-LA-11`, §2.6). Wartości liczbowe `D-LA-02` (25%) i `D-LA-03` (22/55/23) zastąpiły 2026-12-21 decyzje `D-LA-04` i `D-LA-06`; historia w §2.6 i §9.1. Dokument opisuje istniejącą koncepcję projektową. Nie jest zatwierdzoną specyfikacją komponentu ani projektem implementacji.
 **Data:** 2026-12-19 (aktualizacja: decyzje położenia i szerokości, 2026-12-19)
 **Materiał źródłowy:** jedna plansza koncepcyjna, `Nowoczesny launcher Tuxon na tle górskiego zachodu słońca.png` (katalog główny repozytorium, 1536×1024 px, plik nieśledzony przez git)
 **Dokumenty powiązane:** [Visual Baseline 1.0](../VISUAL-BASELINE.md) (propozycja), [Visual Surfaces 1.0](../VISUAL-SURFACES.md) (propozycja), [Color System 1.0](../color/COLOR-SYSTEM.md), [Color Tokens](../color/COLOR-TOKENS.md), [Adaptive Glass](../color/ADAPTIVE-GLASS.md), [Color Accessibility](../color/COLOR-ACCESSIBILITY.md)
@@ -21,7 +21,7 @@ Każde ustalenie ma jedną z klasyfikacji:
 Zasady opisu:
 
 1. Dokument opisuje to, co jest na planszy, oraz zatwierdzone decyzje `D-LA-xx`. Nie uzupełnia luk rozwiązaniami z Windows, macOS, GNOME ani KDE.
-2. **Plansza a decyzje.** Plansza jest wzorcem wyglądu i układu wewnętrznego Launchera. W zakresie **położenia na ekranie i szerokości** obowiązują decyzje `D-LA-01`…`D-LA-03` (§2.3–§2.6), także tam, gdzie plansza pokazuje coś innego.
+2. **Plansza a decyzje.** Plansza jest wzorcem wyglądu i układu wewnętrznego Launchera. W zakresie **położenia na ekranie, rozmiaru i proporcji kolumn** obowiązują decyzje z §2.6 (§2.3–§2.6), także tam, gdzie plansza pokazuje coś innego.
 3. Nie podaje wymiarów w pikselach jako specyfikacji. Wartości procentowe są wymaganiami tylko wtedy, gdy wynikają z decyzji `D-LA-xx`. Pozostałe proporcje zmierzone na planszy mają charakter orientacyjny.
 4. Nie wprowadza wartości HEX ani nowych tokenów. Gdy pojawia się nazwa tokenu z [Color System 1.0](../color/COLOR-TOKENS.md), jest to **kandydat** ([I]), a nie przypisanie.
 5. **Logo:** znak widoczny na planszy jest tymczasowy. Dokument **nie analizuje** go jako wzorca i nie wyciąga z niego wniosków o docelowym znaku Tuxona. Opisuje wyłącznie **miejsce na logo** (§3.1). Ta zasada obejmuje też ikonę przycisku Start na panelu.
@@ -45,7 +45,7 @@ Zasady opisu:
 
 ### 2.1 Schematy
 
-**Położenie na ekranie** (`D-LA-01`, `D-LA-02`, `D-LA-03`):
+**Położenie na ekranie** (`D-LA-01`, `D-LA-04`…`D-LA-08`):
 
 ```
 ┌─────────────────────────────────── ekran ────────────────────────────────────┐
@@ -53,12 +53,12 @@ Zasady opisu:
 │   ┌───────────────────┐                                                      │
 │   │ Launcher          │                                                      │
 │<->│ 3 kolumny         │      pulpit / tapeta                                 │
-│ m │ 22% │ 55% │ 23%   │                                                      │
+│ m │ 12% │ 63% │ 25%   │                                                      │
 │   │                   │                                                      │
 │   └───────────────────┘                                                      │
-│   |<--- 25% ekranu -->|  (domyślnie; użytkownik może zmienić)                │
+│   |<--- 33% ekranu -->|  (domyślnie; użytkownik może zmienić)                │
 │            ^                                                                 │
-│            | odstęp od panelu (TBD)                                          │
+│            | odstęp od panelu 16 px                                          │
 │            v                                                                 │
 │ ┌──────────────────────────────────────────────────────────────────────────┐ │
 │ │ [Start] | zadania …                      status | data i czas [dzwonek]  │ │
@@ -66,7 +66,7 @@ Zasady opisu:
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-`m` — odstęp od lewej krawędzi ekranu (wartość TBD, `LA-Q36`). Schemat pokazuje relacje, a nie skalę. Wysokość Launchera i położenie jego górnej krawędzi nie są ustalone (`LA-Q34`).
+`m` — odstęp od lewej krawędzi ekranu: 16 px (`D-LA-07`). Schemat pokazuje relacje, a nie skalę. Wysokość: domyślnie 65% obszaru roboczego, regulowana przez użytkownika; górna krawędź wynika z wysokości (`D-LA-08`).
 
 **Układ wewnętrzny** (zgodny z planszą):
 
@@ -87,7 +87,7 @@ Zasady opisu:
 └────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-Schemat układu wewnętrznego nie jest w skali. Obowiązujące proporcje kolumn: 22% / 55% / 23% (`D-LA-03`). `[*]` — ikona, `[P]` — przycisk zasilania, `[  ]` — kafel aplikacji.
+Schemat układu wewnętrznego nie jest w skali. Obowiązujące proporcje kolumn: 12% / 63% / 25% (`D-LA-06`; wcześniej 22% / 55% / 23%, `D-LA-03`). `[*]` — ikona, `[P]` — przycisk zasilania, `[  ]` — kafel aplikacji.
 
 ### 2.2 Kolumny i proporcje
 
@@ -96,22 +96,23 @@ Schemat układu wewnętrznego nie jest w skali. Obowiązujące proporcje kolumn:
 | Launcher to jedna prostokątna powierzchnia z dużym promieniem narożników i jasnym obrysem. | [C] |
 | Powierzchnia dzieli się na trzy kolumny: lewą (nawigacja), środkową (treść), prawą (powitanie i szybkie działania). | [C] |
 | Środkowa kolumna jest wyraźnie najszersza. Lewa i prawa mają zbliżoną szerokość. | [C] |
-| Podział szerokości Launchera na kolumny: **lewa 22%, środkowa 55%, prawa 23%**. Wartości pochodzą z pomiaru planszy i zostały zatwierdzone. Podział obowiązuje przy każdej szerokości Launchera (§2.4). | [C] — `D-LA-03` |
+| Podział szerokości Launchera na kolumny: **lewa 12%, środkowa 63%, prawa 25%**. Podział obowiązuje przy każdej szerokości Launchera (§2.4). | [C] — `D-LA-06` |
+| Historia: pierwotnie zatwierdzono podział 22% / 55% / 23% z pomiaru planszy (`D-LA-03`, 2026-12-19), następnie 16% / 64% / 20% (iteracja 2 Launchera A w TDE, 2026-12-21). Oba zastąpiła `D-LA-06`. | [C] — historia |
 | Na planszy Launcher zajmuje ≈ 87% szerokości i ≈ 72% wysokości obrazu. Plansza obejmuje cały ekran z panelem, ale nie wiadomo, jakiej rozdzielczości ekranu odpowiada. | [I] — pomiar na rastrze |
-| Szerokość z planszy **nie jest wymaganiem**. Domyślna szerokość to 25% szerokości ekranu (`D-LA-02`, §2.4). | [C] — `D-LA-02` |
-| Domyślna szerokość z `D-LA-02` jest około 3,5 raza mniejsza niż szerokość Launchera na planszy. Plansza nie pokazuje, czy zawartość (siatka 5 kolumn kafli, etykiety nawigacji, wiersze Szybkich działań, karta powitalna) pozostaje czytelna przy tej szerokości. | [I] / [O] `LA-Q39` |
+| Szerokość z planszy **nie jest wymaganiem**. Domyślna szerokość to 33% szerokości ekranu (`D-LA-04`, §2.4). | [C] — `D-LA-04` |
+| Domyślna szerokość z `D-LA-04` jest około 2,6 raza mniejsza niż szerokość Launchera na planszy. Plansza nie pokazuje, czy zawartość (siatka 5 kolumn kafli, etykiety nawigacji, wiersze Szybkich działań, karta powitalna) pozostaje czytelna przy tej szerokości. | [I] / [O] `LA-Q39` |
 | Środkowa kolumna wygląda jak osobna, wewnętrzna powierzchnia z własnym zaokrąglonym narożnikiem i delikatnie innym odcieniem. Lewa i prawa kolumna leżą bezpośrednio na powierzchni zewnętrznej. | [I] |
-| Wysokość Launchera, granice zmiany szerokości i zachowanie na małych oraz pionowych ekranach nie wynikają z planszy ani z decyzji. | [O] `LA-Q01` (częściowo rozstrzygnięte), `LA-Q02`, `LA-Q33`, `LA-Q34`, `LA-Q35` |
+| Wysokość i granice zmiany szerokości ustalają `D-LA-05` i `D-LA-08`. Zachowanie na małych oraz pionowych ekranach nie wynika z planszy ani z decyzji. | [C] — `D-LA-05`, `D-LA-08`; [O] `LA-Q02` |
 
 ### 2.3 Położenie i relacja z dolnym panelem
 
 | Ustalenie | Klasyfikacja |
 |---|---|
 | **Położenie:** Launcher znajduje się **po lewej stronie ekranu**. Zachowuje wyraźny odstęp od lewej krawędzi ekranu i odstęp od dolnego panelu Tuxona. Nie jest wyśrodkowany ani względem ekranu, ani względem panelu. Nie jest przyklejony do krawędzi ekranu ani do panelu. | [C] — `D-LA-01` (rozstrzyga `LA-Q03`) |
-| Dokładne wartości odstępów (od lewej krawędzi, od panelu) nie są ustalone. | [O] `LA-Q36` |
+| Odstępy: **16 px** od lewej krawędzi obszaru roboczego i **16 px** od panelu. Launcher stoi nad panelem; nie jest wyśrodkowany w pionie (wyśrodkowanie Project Owner odrzucił 2026-12-21). | [C] — `D-LA-07` (rozstrzyga `LA-Q36` w zakresie wartości) |
 | Plansza pokazuje Launcher unoszący się nad pulpitem, z wyraźnym odstępem od panelu. Ta cecha jest zgodna z `D-LA-01`. Położenie poziome widoczne na planszy nie jest wzorcem: obowiązuje `D-LA-01`. | [C] |
 | Launcher nie ma wizualnego łącznika z przyciskiem Start (brak „dzióbka”) i nie dotyka panelu. Jest to zgodne z `D-LA-01`. | [C] |
-| Relacja lewej krawędzi Launchera z lewą krawędzią panelu lub przycisku Start (wyrównanie czy niezależny odstęp). Panel na planszy także jest odsunięty od krawędzi ekranu. | [O] `LA-Q36` |
+| Relacja lewej krawędzi Launchera z lewą krawędzią panelu lub przycisku Start (wyrównanie czy niezależny odstęp). Panel na planszy także jest odsunięty od krawędzi ekranu. Decyzje ustalają same odstępy, nie regułę wyrównania. | [O] `LA-Q36` (część dotycząca wyrównania) |
 | Przycisk Start na panelu (skrajnie lewy) ma wyróżnione tło. Odczytuję to jako stan „otwarty” Launchera. | [I] |
 | Panel jest pływającym, zaokrąglonym paskiem odsuniętym od krawędzi ekranu. Ma ciemniejszy, granatowy materiał niż Launcher, a ikony statusu i tekst zegara są jasne. | [C] |
 | Panel zawiera: przycisk Start, separator, trzy ikony aplikacji (Pliki, Firefox z kreską pod ikoną, dokument tekstowy z wyróżnionym tłem), a po prawej Wi-Fi, głośność, baterię, separator, datę i godzinę oraz dzwonek powiadomień. | [C] |
@@ -124,35 +125,61 @@ Panel nie jest przedmiotem tej specyfikacji. Opisano go tylko w zakresie relacji
 
 | Ustalenie | Klasyfikacja |
 |---|---|
-| Domyślna szerokość Launchera wynosi **25% szerokości ekranu**. Jest to wartość domyślna, a nie sztywne ograniczenie. | [C] — `D-LA-02` |
+| Domyślna szerokość Launchera wynosi **33% szerokości ekranu**. Jest to wartość domyślna, a nie sztywne ograniczenie. Wartość 25% z `D-LA-02` została zastąpiona. | [C] — `D-LA-04` |
 | Użytkownik może samodzielnie dostosować szerokość Launchera. | [C] — `D-LA-02` |
-| Przy każdej szerokości kolumny zachowują proporcje 22% / 55% / 23% szerokości Launchera, niezależnie od tego, czy jest to szerokość domyślna, czy ustawiona przez użytkownika. | [C] — `D-LA-03` |
-| Czy zawartość wszystkich kolumn pozostaje czytelna przy szerokości domyślnej 25% i przy innych szerokościach, nie zostało zweryfikowane. Decyzje `D-LA-01`…`D-LA-03` nie zawierają wymagania dotyczącego czytelności. Czytelność jest kwestią otwartą, a nie zatwierdzonym wymaganiem. | [O] `LA-Q39` |
-| Zakres, w jakim użytkownik może zmieniać szerokość, nie jest ustalony. Proponowany zakres 20–40% szerokości ekranu **nie jest zatwierdzony**. | [O] `LA-Q33` |
-| Minimalna i maksymalna szerokość w pikselach nie są ustalone. | [O] `LA-Q35` |
-| Sposób zmiany szerokości (np. element przeciągania krawędzi, ustawienie w panelu sterowania) nie wynika z planszy ani z decyzji. Plansza nie pokazuje żadnego elementu zmiany rozmiaru. | [O] `LA-Q38` |
-| Pojęcie „szerokość ekranu” przy wielu monitorach i skalowaniu (output, na którym otwarto Launcher; piksele logiczne czy fizyczne) oraz sposób zapamiętywania szerokości dla wielu monitorów nie są ustalone. | [O] `LA-Q37` |
+| Przy każdej szerokości kolumny zachowują proporcje 12% / 63% / 25% szerokości Launchera, niezależnie od tego, czy jest to szerokość domyślna, czy ustawiona przez użytkownika. | [C] — `D-LA-06` (zasada niezmienności z `D-LA-03`) |
+| Czy zawartość wszystkich kolumn pozostaje czytelna przy szerokości domyślnej 33% i przy innych szerokościach, nie zostało potwierdzone decyzją. Implementacja TDE stosuje tymczasowe progi adaptacji (PROVISIONAL), które nie są decyzjami projektowymi. Decyzje z §2.6 nie zawierają wymagania dotyczącego czytelności. Czytelność jest kwestią otwartą, a nie zatwierdzonym wymaganiem. | [O] `LA-Q39` |
+| Użytkownik może zmieniać szerokość w zakresie **20–80% szerokości ekranu**. Wcześniejsza propozycja 20–40% nie została przyjęta. | [C] — `D-LA-05` (rozstrzyga `LA-Q33`) |
+| Granice szerokości są procentowe (`D-LA-05`). Minimalnej i maksymalnej szerokości w pikselach nie ustalono. | [O] `LA-Q35` (część dotycząca pikseli) |
+| Sposób zmiany szerokości (np. element przeciągania krawędzi, ustawienie w panelu sterowania) nie wynika z planszy ani z decyzji. Implementacja TDE używa przeciągania krawędzi, także górnej dla wysokości; to rozwiązanie implementacyjne, a grubość uchwytu jest tymczasowa (PROVISIONAL). | [O] `LA-Q38` |
+| Pojęcie „szerokość ekranu” przy wielu monitorach i skalowaniu (output, na którym otwarto Launcher; piksele logiczne czy fizyczne) oraz sposób zapamiętywania szerokości dla wielu monitorów nie są ustalone decyzją. Implementacja TDE tymczasowo zapisuje jedną wartość procentową wspólną dla monitorów. | [O] `LA-Q37` |
 | Konsekwencja do późniejszej decyzji: jeśli przy stałych proporcjach kolumn zawartość ma pozostać czytelna, trzeba będzie określić, czy i jak elementy dopasowują się do szerokości (np. liczba kolumn siatki, rozmiar kafli, etykiety). Dokument nie wybiera rozwiązania. Plansza pokazuje jeden układ, przy szerokości znacznie większej niż domyślna. | [O] `LA-Q39` |
 
 ### 2.5 Parametry nieustalone (TBD)
 
-Poniższe wartości **nie są wymaganiami**. Wartości w kolumnie „Propozycja” zostały zgłoszone, ale nie zatwierdzone.
+Tabela zestawia parametry, które były otwarte w pierwszej wersji dokumentu. Pozycje rozstrzygnięte wskazują decyzję; pozycje otwarte **nie są wymaganiami**.
 
-| Parametr | Propozycja (niezatwierdzona) | Pytanie |
+| Parametr | Stan | Pytanie |
 |---|---|---|
-| zakres zmiany szerokości | 20–40% szerokości ekranu | `LA-Q33` |
-| wysokość Launchera | 75% wysokości ekranu (na planszy ≈ 72% wysokości obrazu, pomiar orientacyjny) | `LA-Q34` |
-| minimalna i maksymalna szerokość w pikselach | brak | `LA-Q35` |
-| odstęp od lewej krawędzi ekranu i od panelu | brak | `LA-Q36` |
-| zapamiętywanie szerokości dla wielu monitorów | brak | `LA-Q37` |
+| zakres zmiany szerokości | **20–80% szerokości ekranu** (`D-LA-05`); propozycja 20–40% nieprzyjęta | `LA-Q33` RESOLVED |
+| wysokość Launchera | **domyślnie 65% obszaru roboczego, regulowana** (`D-LA-08`); propozycja 75%, przyjęta 2026-12-21, zastąpiona tego samego dnia | `LA-Q34` RESOLVED |
+| minimalna i maksymalna szerokość w pikselach | brak; granice procentowe w `D-LA-05` | `LA-Q35` OPEN (piksele) |
+| odstęp od lewej krawędzi ekranu i od panelu | **16 px** (`D-LA-07`); reguła wyrównania z panelem otwarta | `LA-Q36` częściowo |
+| zapamiętywanie szerokości dla wielu monitorów | brak decyzji; w TDE wartość tymczasowa | `LA-Q37` OPEN |
+| najmniejsza wysokość | brak decyzji; implementacja używa wartości tymczasowej (PROVISIONAL) | `LA-Q34` (szczegół) |
 
 ### 2.6 Zatwierdzone decyzje
 
 | ID | Decyzja | Data | Źródło | Rozstrzyga |
 |---|---|---|---|---|
 | `D-LA-01` | Launcher jest umieszczony po lewej stronie ekranu, z wyraźnym odstępem od lewej krawędzi ekranu i odstępem od dolnego panelu. Nie jest wyśrodkowany względem ekranu ani panelu. Nie jest przyklejony do krawędzi ekranu ani panelu. Dokładne wartości odstępów nie są ustalone. | 2026-12-19 | Project Owner | `LA-Q03` |
-| `D-LA-02` | Domyślna szerokość Launchera wynosi 25% szerokości ekranu. Użytkownik może ją zmieniać; 25% nie jest sztywnym ograniczeniem. Zakres regulacji, minimalna i maksymalna szerokość, sposób zmiany i zachowanie na wielu monitorach nie są ustalone (`LA-Q33`, `LA-Q35`, `LA-Q37`, `LA-Q38`). | 2026-12-19 | Project Owner | `LA-Q01` (częściowo) |
-| `D-LA-03` | Kolumny zachowują proporcje z projektu referencyjnego: lewa 22%, środkowa 55%, prawa 23%. Proporcje są niezmienne, niezależnie od szerokości Launchera. | 2026-12-19 | Project Owner | — (wcześniej pomiar orientacyjny [I]) |
+| `D-LA-02` | Domyślna szerokość Launchera wynosi 25% szerokości ekranu. Użytkownik może ją zmieniać; 25% nie jest sztywnym ograniczeniem. Zakres regulacji, minimalna i maksymalna szerokość, sposób zmiany i zachowanie na wielu monitorach nie są ustalone (`LA-Q33`, `LA-Q35`, `LA-Q37`, `LA-Q38`). **CZĘŚCIOWO ZASTĄPIONA:** wartość 25% zastąpiła `D-LA-04`; prawo użytkownika do zmiany szerokości obowiązuje. | 2026-12-19 | Project Owner | `LA-Q01` (częściowo) |
+| `D-LA-03` | Kolumny zachowują proporcje z projektu referencyjnego: lewa 22%, środkowa 55%, prawa 23%. Proporcje są niezmienne, niezależnie od szerokości Launchera. **CZĘŚCIOWO ZASTĄPIONA:** wartości zastąpiła `D-LA-06`; zasada niezmienności proporcji obowiązuje. | 2026-12-19 | Project Owner | — (wcześniej pomiar orientacyjny [I]) |
+### 2.6.1 Decyzje z odbioru Launchera A (2026-12-21)
+
+Decyzje podjął Project Owner przy odbiorze Launchera A w Tuxon Desktop. Źródłami są zapisy odbioru w dokumentacji Tuxon Desktop, a nie kod. Dokładne wskazania (dokument, sekcja) są w wewnętrznym rejestrze źródeł Tuxon Desktop. Kolumna „Źródło” podaje rodzaj zapisu.
+
+| ID | Decyzja | Podstawa zatwierdzenia | Źródło | Zastępuje | Stan |
+|---|---|---|---|---|---|
+| `D-LA-04` | Domyślna szerokość Launchera wynosi **33% szerokości ekranu**. | kryterium zlecenia PO dla iteracji 2; akceptacja PO po iteracji 3 („reszta OK”, z wymienioną szerokością 33%) | raporty iteracji 2 i 3 Launchera A | wartość 25% z `D-LA-02` | potwierdzone w źródle |
+| `D-LA-05` | Użytkownik może zmieniać szerokość w zakresie **20–80% szerokości ekranu**. Granic w pikselach nie ustalono. | zatwierdzenie PO 2026-12-21 (`LA-Q33`, `LA-Q35`) | raport implementacji Launchera A, tabela wartości zatwierdzonych | propozycja 20–40% (`LA-Q33`, nieprzyjęta) | potwierdzone w źródle |
+| `D-LA-06` | Kolumny: **lewa 12%, środkowa 63%, prawa 25%**, niezmienne przy każdej szerokości. | zgoda PO na punkt 5 poprawki `-7` | raport poprawki `-7` | 22/55/23 z `D-LA-03`; pośrednie 16/64/20 z iteracji 2 | potwierdzone w źródle |
+| `D-LA-07` | Odstęp **16 px** od lewej krawędzi obszaru roboczego i **16 px** od panelu. Launcher stoi nad panelem; nie jest wyśrodkowany w pionie. | zatwierdzenie PO 2026-12-21 (`LA-Q36`); odrzucenie wyśrodkowania przez PO po iteracji 2; odbiór iteracji 3 | raport implementacji (tabela wartości zatwierdzonych), raport iteracji 3 | — (`D-LA-01` bez wartości) | potwierdzone w źródle |
+| `D-LA-08` | Wysokość: domyślnie **65% obszaru roboczego**; użytkownik może ją zmieniać. Najmniejsza wysokość i sposób zmiany nie są decyzją. | kryterium zlecenia PO dla iteracji 2 (65%); polecenie PO po iteracji 2 („użytkownik ma ustawiać także wysokość”); odbiór iteracji 3 | raporty iteracji 2 i 3 | 75%, zatwierdzone wcześniej tego samego dnia (raport implementacji) | potwierdzone w źródle |
+| `D-LA-09` | Kolejność nawigacji: **Ulubione**, potem **Wszystkie aplikacje**, dalej kategorie bez zmian. | zgoda PO na punkt 6 poprawki `-7` | raport poprawki `-7` | kolejność z planszy (§3.1) | potwierdzone w źródle |
+| `D-LA-10` | **Kategorie** w nawigacji przełącza się **najechaniem kursorem**. | kryterium zlecenia PO dla iteracji 2; akceptacja PO po iteracji 3 | raporty iteracji 2 i 3 | — | kategorie: potwierdzone w źródle. **Wymaga weryfikacji:** objęcie tym samym zachowaniem pozycji „Wszystkie aplikacje” i „Ulubione” to rozwiązanie implementacyjne opisane w raporcie iteracji 2, bez odrębnego zatwierdzenia |
+| `D-LA-11` | Tło Launchera: rola **`surface.overlay`**. `TBD-G01` dla pozostałych powierzchni pozostaje otwarte. | zatwierdzenie PO 2026-12-21 po obejrzeniu na pulpicie | raport implementacji Launchera A | — (`TBD-G01` tylko w zakresie Launchera) | potwierdzone w źródle |
+
+**Nie są decyzjami PO** (rozwiązania implementacyjne lub wartości tymczasowe, PROVISIONAL), więc nie zostały tu wpisane:
+- sposób zmiany rozmiaru: przeciąganie krawędzi, w tym górnej dla wysokości;
+- najmniejsza wysokość;
+- grubość uchwytu;
+- progi adaptacji;
+- zapis rozmiaru wspólny dla monitorów;
+- obsługa kliknięcia, Enter i Spacji obok wyboru najechaniem;
+- rozmiary, promienie i czcionki.
+
+Identyfikatory `D-LA-04`…`D-LA-11` nadano 2026-12-31 przy synchronizacji dokumentu, jako czynność porządkową zaakceptowaną przez Project Ownera. Treść decyzji pochodzi z zapisów odbioru. Pozostałe ustalenia tego dokumentu (plansza, [I], [O]) nie zmieniły statusu.
 
 ## 3. Szczegółowy opis kolumn
 
@@ -173,14 +200,14 @@ Kolejność od góry: miejsce na logo → nawigacja → wolna przestrzeń → pr
 
 | Ustalenie | Klasyfikacja |
 |---|---|
-| Pozycje w kolejności: **Wszystkie aplikacje**, **Ulubione**, **Biuro**, **Multimedia**, **Internet**, **Grafika**, **Programowanie**, **Narzędzia**, **System**. | [C] |
+| Pozycje w kolejności: **Ulubione**, **Wszystkie aplikacje**, **Biuro**, **Multimedia**, **Internet**, **Grafika**, **Programowanie**, **Narzędzia**, **System**. | [C] |
 | Każda pozycja to ikona konturowa po lewej i etykieta tekstowa. Ikony nawigacji są monochromatyczne, w kolorze tekstu. | [C] |
 | Pozycje mają równe odstępy w pionie. Między „Ulubione” a kategoriami nie ma separatora, nagłówka ani dodatkowego odstępu. | [C] |
 | Funkcjonalnie lista ma dwie grupy: widoki globalne (Wszystkie aplikacje, Ulubione) i kategorie. Wizualnie grupy nie są rozdzielone. | [I] |
 | Czy grupy mają być wizualnie rozdzielone. | [O] `LA-Q05` |
 | **Stan aktywny** („Wszystkie aplikacje”): pozycja leży na wypukłej, zaokrąglonej powierzchni o szerokości kolumny, z delikatnym cieniem. Ikona jest w kolorze akcentu (niebieska), etykieta ma większą wagę. | [C] |
 | Stan aktywny nie ma paska ani innego wskaźnika kształtu. Rekomendacja R-08 Color System wymaga, by stan selected nie był przekazywany wyłącznie subtelnym tłem. Kolor ikony i waga tekstu mogą być takim wskaźnikiem, ale nie zostało to zweryfikowane. | [I] / [O] `LA-Q06` |
-| Stany hover, pressed i fokus klawiatury nie są pokazane. | [C] (brak) / [O] `LA-Q07` |
+| Najechanie kursorem na kategorię przełącza widok (`D-LA-10`; dla „Wszystkie aplikacje” i „Ulubione” wymaga weryfikacji). Wygląd stanów hover, pressed i fokusu klawiatury nie jest pokazany. | [C] `D-LA-10` / [O] `LA-Q07` (wygląd) |
 | Źródło i lista kategorii (stała lista, kategorie z wpisów aplikacji, konfiguracja użytkownika) oraz zachowanie kategorii bez aplikacji. | [O] `LA-Q08` |
 | Przy aktywnym „Wszystkie aplikacje” główny obszar pokazuje Ulubione i Ostatnio używane, a nie pełną listę aplikacji. Nie wiadomo, co pokazuje główny obszar po wyborze „Ulubione” lub kategorii. | [C] (stan na planszy) / [O] `LA-Q09` |
 
@@ -421,7 +448,7 @@ Elementy, które mają zastosowanie poza Launcherem (Quick Settings, ustawienia,
 
 | Element | Uzasadnienie |
 |---|---|
-| układ trzech kolumn Launchera, z podziałem 22% / 55% / 23% (`D-LA-03`) | kompozycja tylko tej powierzchni |
+| układ trzech kolumn Launchera, z podziałem 12% / 63% / 25% (`D-LA-06`) | kompozycja tylko tej powierzchni |
 | slot logo (stałe miejsce, wymienna zawartość) | wymaganie z korekty zlecenia; zawartość dostarczana z zewnątrz układu |
 | sekcja Ulubione (nagłówek, siatka 5 kolumn, łącze) | kompozycja wspólnych elementów |
 | sekcja Ostatnio używane | j.w. |
@@ -433,8 +460,8 @@ Elementy, które mają zastosowanie poza Launcherem (Quick Settings, ustawienia,
 
 | Element | Uwagi |
 |---|---|
-| umiejscowienie powierzchni (layer-shell, output, położenie względem panelu) | położenie zatwierdzone: `D-LA-01`; realizacja należy do TDE (D-INT-03); odstępy `LA-Q36` |
-| zastosowanie szerokości Launchera (domyślnej i wybranej przez użytkownika) przy umiejscowieniu | `D-LA-02`; definicja szerokości ekranu przy wielu monitorach `LA-Q37` |
+| umiejscowienie powierzchni (layer-shell, output, położenie względem panelu) | położenie zatwierdzone: `D-LA-01`, `D-LA-07`; realizacja należy do TDE (D-INT-03) |
+| zastosowanie szerokości Launchera (domyślnej i wybranej przez użytkownika) przy umiejscowieniu | `D-LA-02`, `D-LA-04`, `D-LA-05`; definicja szerokości ekranu przy wielu monitorach `LA-Q37` |
 | otwieranie i zamykanie, stan „otwarty” przycisku Start, wzajemne wykluczanie z innymi popupami | VB §6.3, §7 |
 | fokus klawiatury i globalne skróty (Super, „Ctrl + Space”, „Super + L”) | `LA-Q13` |
 | uruchamianie aplikacji i otwieranie plików oraz stron ustawień | |
@@ -468,11 +495,12 @@ Zestawienie najważniejszych ustaleń. Szczegóły w §2–§7.
 | # | Ustalenie | Status |
 |---|---|---|
 | 1 | Jedna powierzchnia z trzema kolumnami: nawigacja, treść, powitanie i działania | CONFIRMED |
-| 2 | Proporcje kolumn 22% / 55% / 23% szerokości Launchera, przy każdej szerokości | CONFIRMED (`D-LA-03`) |
+| 2 | Proporcje kolumn 12% / 63% / 25% szerokości Launchera, przy każdej szerokości | CONFIRMED (`D-LA-06`, zastępuje `D-LA-03`) |
 | 3 | Położenie po lewej stronie ekranu, z odstępem od lewej krawędzi i od panelu; nie wyśrodkowany, nie przyklejony | CONFIRMED (`D-LA-01`; `LA-Q03` RESOLVED) |
-| 4 | Wartości odstępów, wysokość, zakres zmiany szerokości, min/max w pikselach, zapamiętywanie dla wielu monitorów | OPEN (`LA-Q33`…`LA-Q37`) |
+| 4 | Domyślna szerokość 33%, zakres 20–80%, odstępy 16 px, wysokość domyślna 65% i regulowana | CONFIRMED (`D-LA-04`, `D-LA-05`, `D-LA-07`, `D-LA-08`) |
+| 4a | Min/max w pikselach, zapamiętywanie dla wielu monitorów, sposób zmiany rozmiaru, wyrównanie z panelem | OPEN (`LA-Q35`…`LA-Q38`) |
 | 5 | Slot logo: stałe miejsce, wymienna zawartość; obecny znak nie jest wzorcem | CONFIRMED (decyzja PO) |
-| 6 | Nawigacja: Wszystkie aplikacje, Ulubione, 7 kategorii, bez wizualnego rozdzielenia grup | CONFIRMED |
+| 6 | Nawigacja: Ulubione, Wszystkie aplikacje, 7 kategorii, bez wizualnego rozdzielenia grup; przełączanie kategorii najechaniem | CONFIRMED (kolejność `D-LA-09`, najechanie `D-LA-10`) |
 | 7 | Stan aktywny nawigacji: wypukłe tło, cień, ikona w akcencie, większa waga tekstu | CONFIRMED |
 | 8 | Zgodność stanu aktywnego z R-08 | OPEN (`LA-Q06`) |
 | 9 | Profil (awatar, nazwa) i przycisk zasilania na dole lewej kolumny | CONFIRMED |
@@ -497,7 +525,7 @@ Zestawienie najważniejszych ustaleń. Szczegóły w §2–§7.
 | 28 | Literówka „dizałania”, ucięty kafel, niespójne ikony i rozmiar tekstu w Ostatnio używanych — artefakty planszy | INFERRED |
 | 29 | Stany hover, pressed, fokus, pusty, ładowanie, brak wyników | OPEN (`LA-Q07`, `LA-Q12`) |
 | 30 | Podział na komponenty wspólne, specyficzne, TDE i dane | INFERRED (`LA-Q31`) |
-| 31 | Domyślna szerokość 25% ekranu; użytkownik może zmieniać szerokość (25% nie jest sztywnym ograniczeniem) | CONFIRMED (`D-LA-02`) |
+| 31 | Domyślna szerokość 33% ekranu (pierwotnie 25%, `D-LA-02`); użytkownik może zmieniać szerokość w zakresie 20–80% | CONFIRMED (`D-LA-02`, `D-LA-04`, `D-LA-05`) |
 | 32 | Czytelność zawartości wszystkich kolumn przy szerokości domyślnej (≈ 3,5 raza mniejszej niż na planszy) i przy innych szerokościach; nie jest zatwierdzonym wymaganiem | OPEN (`LA-Q39`) |
 | 33 | Sposób zmiany szerokości przez użytkownika | OPEN (`LA-Q38`) |
 
@@ -505,7 +533,7 @@ Zestawienie najważniejszych ustaleń. Szczegóły w §2–§7.
 
 | ID | Status | Pytanie | Dlaczego plansza tego nie rozstrzyga |
 |---|---|---|---|
-| `LA-Q01` | OPEN — częściowo rozstrzygnięte (`D-LA-02`) | Docelowy rozmiar Launchera względem ekranu. **Rozstrzygnięto:** domyślna szerokość 25% ekranu, zmienialna przez użytkownika (`D-LA-02`). **Pozostaje:** wysokość i limity — szczegóły w `LA-Q33`…`LA-Q35` | plansza nie ma skali ani rozdzielczości; obecny TDE: maks. 760×560 (VB §6.3) |
+| `LA-Q01` | **RESOLVED** 2026-12-21 → `D-LA-04`, `D-LA-05`, `D-LA-08` | Docelowy rozmiar Launchera względem ekranu. **Rozstrzygnięto:** domyślna szerokość 33% ekranu, zmienialna w zakresie 20–80% (`D-LA-04`, `D-LA-05`; wcześniej 25%, `D-LA-02`); wysokość domyślnie 65% obszaru roboczego, regulowana (`D-LA-08`). Granice w pikselach — `LA-Q35` | plansza nie ma skali ani rozdzielczości; obecny TDE: maks. 760×560 (VB §6.3) |
 | `LA-Q02` | OPEN | Zachowanie na małych (np. 1366×768) i pionowych ekranach: zwężanie, ukrywanie lub przenoszenie prawej kolumny, zmiana liczby kolumn siatki. `D-LA-03` ustala niezmienne proporcje trzech kolumn przy każdej szerokości Launchera. Nie rozstrzygnięto, czy na małych i pionowych ekranach obowiązuje ten sam układ trzech kolumn (co wykluczałoby ukrywanie lub przenoszenie kolumny) | jeden rozmiar na planszy |
 | `LA-Q03` | **RESOLVED** 2026-12-19 → `D-LA-01` | Położenie Launchera na ekranie. **Rozstrzygnięcie:** po lewej stronie ekranu, z wyraźnym odstępem od lewej krawędzi ekranu i od dolnego panelu; nie wyśrodkowany względem ekranu ani panelu; nie przyklejony do krawędzi ani panelu. Wartości odstępów — `LA-Q36` | pytanie dotyczyło rozbieżności między położeniem na planszy a sugestią zakotwiczenia w Visual Baseline (`VB-TBD-04`); rozstrzygnięte decyzją Project Ownera |
 | `LA-Q04` | OPEN | Zawartość slotu logo (znak, nazwa, oba) i jego warianty Light/Dark | logo tymczasowe |
@@ -537,13 +565,13 @@ Zestawienie najważniejszych ustaleń. Szczegóły w §2–§7.
 | `LA-Q30` | OPEN | Plansza Dark wariantu A | brak materiału |
 | `LA-Q31` | OPEN | Akceptacja podziału na komponenty wspólne, specyficzne, TDE i dane (§7) | klasyfikacja wywnioskowana |
 | `LA-Q32` | OPEN | Relacja wariantu A z Visual Baseline §6.3 (propozycja: wyszukiwanie + siatka + opcjonalna strefa dolna): czy wariant A ma zastąpić opis w VB po wyborze wariantu | VB opisuje inny, prostszy układ |
-| `LA-Q33` | OPEN | Zakres zmiany szerokości przez użytkownika. Propozycja 20–40% szerokości ekranu nie jest zatwierdzona | `D-LA-02` dopuszcza zmianę, ale nie określa granic |
-| `LA-Q34` | OPEN | Wysokość Launchera i położenie jego górnej krawędzi. Propozycja 75% wysokości ekranu nie jest zatwierdzona | na planszy ≈ 72% wysokości obrazu (pomiar orientacyjny); decyzje nie obejmują wysokości |
-| `LA-Q35` | OPEN | Minimalna i maksymalna szerokość w pikselach (logicznych) | brak w decyzjach i na planszy |
-| `LA-Q36` | OPEN | Wartości odstępu od lewej krawędzi ekranu i od panelu; czy lewa krawędź Launchera wyrównuje się z panelem lub przyciskiem Start | `D-LA-01` wymaga odstępów, ale nie podaje wartości |
+| `LA-Q33` | **RESOLVED** 2026-12-21 → `D-LA-05` | Zakres zmiany szerokości przez użytkownika. **Rozstrzygnięcie:** 20–80% szerokości ekranu; propozycja 20–40% nieprzyjęta | `D-LA-02` dopuszczała zmianę, ale nie określała granic |
+| `LA-Q34` | **RESOLVED** 2026-12-21 → `D-LA-08` | Wysokość Launchera i położenie jego górnej krawędzi. **Rozstrzygnięcie:** domyślnie 65% obszaru roboczego, regulowana przez użytkownika; propozycję 75% przyjęto i zastąpiono tego samego dnia. Najmniejsza wysokość i sposób regulacji nieustalone | na planszy ≈ 72% wysokości obrazu (pomiar orientacyjny); decyzje nie obejmują wysokości |
+| `LA-Q35` | OPEN — częściowo rozstrzygnięte (`D-LA-05`) | Minimalna i maksymalna szerokość w pikselach (logicznych). Granice procentowe ustala `D-LA-05` | brak w decyzjach i na planszy |
+| `LA-Q36` | OPEN — częściowo rozstrzygnięte (`D-LA-07`) | Wartości odstępu od lewej krawędzi ekranu i od panelu (**rozstrzygnięte:** 16 px, `D-LA-07`); czy lewa krawędź Launchera wyrównuje się z panelem lub przyciskiem Start (otwarte) | `D-LA-01` wymaga odstępów; wartości podaje `D-LA-07` |
 | `LA-Q37` | OPEN | Definicja „szerokości ekranu” przy wielu monitorach i skalowaniu; sposób zapamiętywania szerokości (wspólna czy per monitor) i właściciel zapisu preferencji | brak w decyzjach i na planszy |
 | `LA-Q38` | OPEN | Sposób zmiany szerokości przez użytkownika (element interfejsu, ustawienie, skrót) i jego wygląd | plansza nie pokazuje elementu zmiany rozmiaru |
-| `LA-Q39` | OPEN | Czy zawartość wszystkich kolumn pozostaje czytelna przy szerokości domyślnej 25% i przy innych szerokościach. Launcher na planszy zajmuje ≈ 87% szerokości ekranu, a domyślnie ma zajmować 25%. Jeśli czytelność ma zostać zachowana przy stałych proporcjach kolumn, trzeba rozstrzygnąć, czy i jak dopasowują się: liczba kolumn i rozmiar kafli, etykiety nawigacji (np. „Wszystkie aplikacje”, „Programowanie”), wiersze Szybkich działań z plakietką skrótu, karta powitalna | plansza pokazuje jeden układ, przy szerokości znacznie większej niż domyślna; decyzje `D-LA-01`…`D-LA-03` nie zawierają wymagania dotyczącego czytelności |
+| `LA-Q39` | OPEN | Czy zawartość wszystkich kolumn pozostaje czytelna przy szerokości domyślnej 33% (`D-LA-04`; pierwotnie 25%) i przy innych szerokościach. Launcher na planszy zajmuje ≈ 87% szerokości ekranu, a domyślnie ma zajmować 33%. Jeśli czytelność ma zostać zachowana przy stałych proporcjach kolumn, trzeba rozstrzygnąć, czy i jak dopasowują się: liczba kolumn i rozmiar kafli, etykiety nawigacji (np. „Wszystkie aplikacje”, „Programowanie”), wiersze Szybkich działań z plakietką skrótu, karta powitalna | plansza pokazuje jeden układ, przy szerokości znacznie większej niż domyślna; decyzje `D-LA-01`…`D-LA-03` nie zawierają wymagania dotyczącego czytelności |
 
 ### 9.1 Historia decyzji
 
@@ -554,6 +582,10 @@ Zestawienie najważniejszych ustaleń. Szczegóły w §2–§7.
 | 2026-12-19 | — | zatwierdzone | `D-LA-03` — proporcje kolumn 22% / 55% / 23%; wcześniej orientacyjny pomiar [I] (§2.6) |
 | 2026-12-19 | `LA-Q33`…`LA-Q39` | OPEN (nowe) | pytania wynikające z `D-LA-01`…`D-LA-03` |
 | 2026-12-19 | `LA-Q39` | OPEN (bez zmian) | korekta zapisu po audycie Codexa (F-02): z opisu `D-LA-02` usunięto niepotwierdzone zdanie „Zmiana szerokości nie może naruszać czytelności ani struktury trzech kolumn”. Czytelność pozostaje kwestią otwartą `LA-Q39`. Treść `D-LA-01`…`D-LA-03` bez zmian |
+| 2026-12-21 | `LA-Q01`, `LA-Q33`, `LA-Q34` | RESOLVED | `D-LA-04`, `D-LA-05`, `D-LA-08` — szerokość 33%, zakres 20–80%, wysokość 65% regulowana (§2.6.1) |
+| 2026-12-21 | `LA-Q35`, `LA-Q36` | częściowo rozstrzygnięte | `D-LA-05` (granice procentowe), `D-LA-07` (odstępy 16 px) |
+| 2026-12-21 | — | zatwierdzone | `D-LA-06` (kolumny 12/63/25, zastępuje `D-LA-03`), `D-LA-09` (kolejność nawigacji), `D-LA-10` (kategorie przełączane najechaniem), `D-LA-11` (`surface.overlay`) |
+| 2026-12-31 | — | synchronizacja dokumentu | nadanie identyfikatorów `D-LA-04`…`D-LA-11` decyzjom z odbioru Launchera A; `D-LA-02` i `D-LA-03` oznaczone jako częściowo zastąpione; ich pierwotna treść zachowana (§2.6) |
 
 ## 10. Gotowość do dalszego projektowania
 
@@ -566,7 +598,7 @@ Zestawienie najważniejszych ustaleń. Szczegóły w §2–§7.
 | Stany interakcji | **niska** | widoczny tylko stan aktywny nawigacji i przycisku Start |
 | Light / Dark | **niska** | tylko jeden motyw (`LA-Q30`) |
 | Zachowanie (wyszukiwanie, nawigacja, dane) | **niska** | plansza statyczna; kluczowe pytania `LA-Q09`, `LA-Q12`, `LA-Q17` |
-| Położenie i szerokość | średnia | położenie, szerokość domyślna i proporcje kolumn zatwierdzone (`D-LA-01`…`D-LA-03`); otwarte: odstępy, wysokość, zakres i sposób zmiany szerokości, wiele monitorów (`LA-Q33`…`LA-Q38`) |
+| Położenie i rozmiar | średnia | położenie, szerokość domyślna i jej zakres, odstępy, wysokość i proporcje kolumn zatwierdzone (§2.6); otwarte: granice w pikselach, wiele monitorów, sposób zmiany rozmiaru, wyrównanie z panelem (`LA-Q35`…`LA-Q38`) |
 | Responsywność | **niska** | `LA-Q02`, `LA-Q39`: czytelność zawartości przy szerokości domyślnej nie jest opisana |
 | Granica TuxonUI / TDE | średnia | klasyfikacja zgodna z D-16; wymaga potwierdzenia (`LA-Q31`) |
 
