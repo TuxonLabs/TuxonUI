@@ -108,6 +108,30 @@ add_test(NAME qml_aot_compilation
 add_test(NAME qmllint_tests
     COMMAND $<TARGET_FILE:Qt6::qmllint> -I ${CMAKE_BINARY_DIR}/qml ${CMAKE_CURRENT_SOURCE_DIR}/qml/tst_foundation.qml)
 set_tests_properties(qmllint_tests PROPERTIES FAIL_REGULAR_EXPRESSION "Warning|Error")
+# --- Tuxon.UI.Style (M55.3) ---------------------------------------------------
+add_executable(tst_style style/main.cpp)
+target_link_libraries(tst_style PRIVATE TuxonUI Qt6::QuickTest Qt6::Gui)
+add_dependencies(tst_style TuxonUIplugin TuxonUIStyle)
+tuxonui_test(tst_style COMMAND $<TARGET_FILE:tst_style> -input ${CMAKE_CURRENT_SOURCE_DIR}/style/tst_style.qml)
+set_tests_properties(tst_style PROPERTIES TIMEOUT 300)
+# Hover contract (M55.3A): the pointer stays over controls for 10 s.
+tuxonui_test(tst_style_hover COMMAND $<TARGET_FILE:tst_style> -input ${CMAKE_CURRENT_SOURCE_DIR}/style/tst_hover.qml)
+set_tests_properties(tst_style_hover PROPERTIES TIMEOUT 300)
+add_executable(tst_style_accessible style/tst_style_accessible.cpp)
+target_link_libraries(tst_style_accessible PRIVATE TuxonUI Qt6::Test Qt6::Qml Qt6::Quick)
+add_dependencies(tst_style_accessible TuxonUIplugin TuxonUIStyle)
+tuxonui_test(tst_style_accessible COMMAND $<TARGET_FILE:tst_style_accessible>)
+add_test(NAME qmllint_style COMMAND ${CMAKE_COMMAND} --build ${CMAKE_BINARY_DIR} --target TuxonUIStyle_qmllint)
+set_tests_properties(qmllint_style PROPERTIES FAIL_REGULAR_EXPRESSION "Warning|Error|warning|error")
+add_test(NAME qmllint_style_tests
+    COMMAND $<TARGET_FILE:Qt6::qmllint> -I ${CMAKE_BINARY_DIR}/qml ${CMAKE_CURRENT_SOURCE_DIR}/style/tst_style.qml
+            ${CMAKE_CURRENT_SOURCE_DIR}/style/tst_hover.qml)
+set_tests_properties(qmllint_style_tests PROPERTIES FAIL_REGULAR_EXPRESSION "Warning|Error")
+# No file of the style may be a copy of a Qt style (ARCHITECTURE §6).
+add_test(NAME style_not_copied
+    COMMAND Python3::Interpreter -I -B ${PROJECT_SOURCE_DIR}/tools/check_style_not_copied.py
+            ${PROJECT_SOURCE_DIR}/src/style ${QT6_INSTALL_PREFIX}/${QT6_INSTALL_QML}/QtQuick/Controls)
+
 # The literal check must reject a file with literals (guards against a check that finds nothing).
 add_test(NAME color_literals_detects_violations
     COMMAND Python3::Interpreter -I -B ${PROJECT_SOURCE_DIR}/tools/check_color_literals.py

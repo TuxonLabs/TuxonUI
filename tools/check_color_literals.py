@@ -77,7 +77,7 @@ def main(argv):
         print(__doc__, file=sys.stderr)
         return 2
     root = Path(argv[0])
-    paths = [root / p for p in (argv[1:] or ["src", "examples"])]
+    paths = [root / p for p in (argv[1:] or ["src", "examples", "gallery"])]
     findings, scanned = [], 0
     for base in paths:
         if not base.exists():

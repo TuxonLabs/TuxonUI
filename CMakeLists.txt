@@ -8,7 +8,7 @@ if(DEFINED BUILD_SHARED_LIBS AND NOT BUILD_SHARED_LIBS)
     message(FATAL_ERROR "TuxonUI is built only as a shared library (ARCHITECTURE §5.3)")
 endif()
 
-find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui Qml Quick DBus)
+find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui Qml Quick QuickControls2 QuickTemplates2 DBus)
 qt_standard_project_setup(REQUIRES 6.8)
 find_package(Python3 3.11 REQUIRED COMPONENTS Interpreter)
 include(GNUInstallDirs)

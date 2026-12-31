@@ -4,7 +4,8 @@
 # SPDX-License-Identifier: MIT
 # Builds TuxonUI, installs it into a PRIVATE prefix (never a system path),
 # builds the install check and the foundation demo against that prefix and runs
-# them offscreen on a private D-Bus session.
+# them offscreen on a private D-Bus session. Then builds TuxonUI Gallery
+# against the prefix, installs it into the same prefix and saves its pages.
 #   run_install_check.sh WORKDIR
 set -eu
 src=$(cd "$(dirname "$0")/../.." && pwd)
@@ -13,13 +14,16 @@ case "$work" in /usr*|/opt*|/etc*|/) echo "refusing system path $work" >&2; exit
 prefix=$work/prefix
 mkdir -p "$work"
 cmake -S "$src" -B "$work/build" -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_INSTALL_PREFIX="$prefix" -DTUXONUI_BUILD_TESTS=OFF
-cmake --build "$work/build" -j8
+cmake --build "$work/build" -j"${JOBS:-4}"
 cmake --install "$work/build"
 ( cd "$prefix" && find . -type f -o -type l | sort ) > "$work/installed-files.txt"
 cmake -S "$src/tests/install" -B "$work/build-check" -DCMAKE_PREFIX_PATH="$prefix"
 cmake --build "$work/build-check"
 cmake -S "$src/examples/foundation-demo" -B "$work/build-demo" -DCMAKE_PREFIX_PATH="$prefix"
-cmake --build "$work/build-demo" -j8
+cmake --build "$work/build-demo" -j"${JOBS:-4}"
+cmake -S "$src/gallery" -B "$work/build-gallery" -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_PREFIX_PATH="$prefix" -DCMAKE_INSTALL_PREFIX="$prefix"
+cmake --build "$work/build-gallery" -j"${JOBS:-4}"
+cmake --install "$work/build-gallery"
 libdir=$(cd "$prefix" && ls -d lib*/ | head -n1)
 export QML_IMPORT_PATH="$prefix/${libdir}qml" QT_QPA_PLATFORM=offscreen
 # The private session hides the user's data directory; this read-only
@@ -41,4 +45,8 @@ for m in light dark; do
   $run "$work/build-demo/tuxonui-foundation-demo" --mode $m --tinted-capability --text-scale 2 --screenshot "$work/demo-$m-tinted-200.png"
 done
 $run "$work/build-demo/tuxonui-foundation-demo" --screenshot "$work/demo-system.png"
+# Gallery from the prefix, without QML_IMPORT_PATH: it finds TuxonUI by itself.
+mkdir -p "$work/gallery-offscreen"
+env -u QML_IMPORT_PATH $run "$prefix/bin/tuxonui-gallery" --screenshot "$work/gallery-offscreen"
+test "$(ls "$work/gallery-offscreen" | wc -l)" -eq 32
 echo "install check: PASS"

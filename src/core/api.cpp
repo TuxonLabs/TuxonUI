@@ -10,6 +10,8 @@
 #include <TuxonUI/runtime.h>
 #include <TuxonUI/version.h>
 
+#include <QtQuickControls2/QQuickStyle>
+
 namespace TuxonUI {
 
 using Internal::ThemeRuntime;
@@ -76,6 +78,16 @@ void setReducedMotion(bool reduced)
 {
     if (auto *rt = ThemeRuntime::instance())
         rt->setReducedMotion(reduced);
+}
+
+QString styleName() { return QStringLiteral("Tuxon.UI.Style"); }
+
+bool initializeStyle()
+{
+    if (qEnvironmentVariableIsSet("QT_QUICK_CONTROLS_STYLE"))
+        return false;
+    QQuickStyle::setStyle(styleName());
+    return true;
 }
 
 ColorScheme resolvedScheme()
