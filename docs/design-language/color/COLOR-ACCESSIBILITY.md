@@ -1,9 +1,9 @@
-# Color Accessibility & Validation 1.0
+# Color Accessibility & Validation 1.1
 
-**Część:** [Tuxon Color System 1.0](COLOR-SYSTEM.md)
+**Część:** [Tuxon Color System 1.1](COLOR-SYSTEM.md)
 **Wymaganie docelowe:** WCAG 2.2, poziom **AA** (ZATWIERDZONE)
 **Status walidacji:** obliczono kontrast par tokenów; **walidacja w renderowanym UI: NOT VALIDATED**
-**Data dokumentu:** 2026-12-18
+**Data dokumentu:** 2026-12-18; wersja 1.1: 2026-12-31 (pary dla tokenów uzupełnionych w D-24)
 
 ## 1. Zasady
 
@@ -51,7 +51,7 @@ Legenda kolumn:
 
 Kategorie: **A** tekst na tłach/powierzchniach · **B** tekst na stanach i `accent.subtle` · **C** akcent · **D** statusy · **E** obramowania · **F** fokus · **G** wypełnienie akcentowe jako element UI · **H** wskazanie stanu tłem (tło stanu vs `surface.base`) · **I** disabled · **J** para odwrócona (brak tokenu powierzchni odwróconej, `TBD-C05`).
 
-Pary z tokenami zdefiniowanymi tylko w jednym motywie (`accent.strong`, `accent.bright`, `accent.pressed`) występują tylko w tym motywie.
+W wersji 1.1 `accent.strong`, `accent.bright` i `accent.pressed` mają wartości w obu motywach (D-24); macierz zawiera ich pary z `accent.foreground` w obu motywach.
 
 
 ### 4.1 Modern Light — pary nieprzezroczyste
@@ -88,6 +88,7 @@ Pary z tokenami zdefiniowanymi tylko w jednym motywie (`accent.strong`, `accent.
 | C accent | `accent.foreground` #FFFFFF | `accent.strong` #185FA8 | 6.48:1 | 4.5:1 | PASS | NOT VALIDATED |
 | C accent | `accent.foreground` #FFFFFF | `accent.primary` #2676D2 | 4.56:1 | 4.5:1 | PASS | NOT VALIDATED |
 | C accent | `accent.foreground` #FFFFFF | `accent.hover` #1F6FC1 | 5.12:1 | 4.5:1 | PASS | NOT VALIDATED |
+| C accent | `accent.foreground` #FFFFFF | `accent.pressed` #185FA8 | 6.48:1 | 4.5:1 | PASS | NOT VALIDATED |
 | C accent | `accent.foreground` #FFFFFF | `accent.bright` #3698E6 | 3.09:1 | 4.5:1 | FAIL | NOT VALIDATED |
 | C accent | `accent.text` #185FA8 | `background.primary` #F4F8FC | 6.07:1 | 4.5:1 | PASS | NOT VALIDATED |
 | C accent | `accent.text` #185FA8 | `surface.base` #FFFFFF | 6.48:1 | 4.5:1 | PASS | NOT VALIDATED |
@@ -170,9 +171,11 @@ Pary z tokenami zdefiniowanymi tylko w jednym motywie (`accent.strong`, `accent.
 | B text/state | `text.primary` #F3F7FC | `accent.subtle` #183957 | 11.08:1 | 4.5:1 | PASS | NOT VALIDATED |
 | B text/state | `text.secondary` #C0CDDC | `accent.subtle` #183957 | 7.38:1 | 4.5:1 | PASS | NOT VALIDATED |
 | B text/state | `state.selection.foreground` #FFFFFF | `state.selection.background` #244A70 | 9.18:1 | 4.5:1 | PASS | NOT VALIDATED |
+| C accent | `accent.foreground` #0F1B2C | `accent.strong` #65B4F5 | 7.75:1 | 4.5:1 | PASS | NOT VALIDATED |
 | C accent | `accent.foreground` #0F1B2C | `accent.primary` #3698E6 | 5.60:1 | 4.5:1 | PASS | NOT VALIDATED |
 | C accent | `accent.foreground` #0F1B2C | `accent.hover` #55A9EF | 6.85:1 | 4.5:1 | PASS | NOT VALIDATED |
 | C accent | `accent.foreground` #0F1B2C | `accent.pressed` #2676D2 | 3.79:1 | 4.5:1 | FAIL | NOT VALIDATED |
+| C accent | `accent.foreground` #0F1B2C | `accent.bright` #55A9EF | 6.85:1 | 4.5:1 | PASS | NOT VALIDATED |
 | C accent | `accent.text` #65B4F5 | `background.primary` #0F1B2C | 7.75:1 | 4.5:1 | PASS | NOT VALIDATED |
 | C accent | `accent.text` #65B4F5 | `surface.base` #182A40 | 6.51:1 | 4.5:1 | PASS | NOT VALIDATED |
 | C accent | `accent.text` #65B4F5 | `surface.raised` #223A54 | 5.22:1 | 4.5:1 | PASS | NOT VALIDATED |
@@ -263,7 +266,6 @@ Kompozycja *source-over* `glass.surface` na podłożu (bez blur, przestrzeń sRG
 | Tinted Surface (tint bez blur) na rzeczywistych podłożach | znane tylko granice analityczne (§4.3); rzeczywiste podłoża — po implementacji |
 | `surface.backdrop` z kryciem | krycie niezdefiniowane (`TBD-C04`) |
 | Tekst na powierzchni odwróconej | brak tokenu powierzchni (`TBD-C05`) |
-| `accent.strong` / `accent.bright` w Dark, `accent.pressed` w Light | brak wartości (`TBD-C01`…`TBD-C03`) |
 | Wskaźnik fokusu jako całość (grubość ≥ 2 px, odstęp, kształt) | parametry geometryczne poza Color System; wymaga specyfikacji komponentów |
 | Wskaźnik fokusu na wypełnieniu akcentowym | Light: `state.focus` = `accent.primary` (`#2676D2`) — kontrast 1:1 wobec przycisku akcentowego; widoczność zależy od odstępu (offset) między pierścieniem a wypełnieniem — R-05 |
 

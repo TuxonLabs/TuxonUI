@@ -1,9 +1,9 @@
-# Tuxon Color Tokens 1.0
+# Tuxon Color Tokens 1.1
 
-**Część:** [Tuxon Color System 1.0](COLOR-SYSTEM.md)
-**Status:** wartości **ZATWIERDZONE** przez Project Ownera; brakujące odpowiedniki oznaczone `TBD`
-**Data dokumentu:** 2026-12-18 (konsolidacja F-02: 2026-12-18)
-**Źródło prawdy:** [tokens/tuxon-color-tokens-1.0.json](tokens/tuxon-color-tokens-1.0.json) (D-15). Tabele poniżej przedstawiają wartości z JSON; walidator sprawdza ich zgodność.
+**Część:** [Tuxon Color System 1.1](COLOR-SYSTEM.md)
+**Status:** wartości **ZATWIERDZONE** przez Project Ownera; wszystkie tokeny nieprzezroczyste mają wartość w obu motywach (D-24)
+**Data dokumentu:** 2026-12-18 (konsolidacja F-02: 2026-12-18); wersja 1.1: 2026-12-31 (D-24)
+**Źródło prawdy:** [tokens/tuxon-color-tokens-1.1.json](tokens/tuxon-color-tokens-1.1.json) (D-15). Wersja 1.0 pozostaje dostępna bez zmian: [tokens/tuxon-color-tokens-1.0.json](tokens/tuxon-color-tokens-1.0.json). Tabele poniżej przedstawiają wartości z JSON; walidator sprawdza ich zgodność.
 
 ## Konwencje
 
@@ -45,18 +45,18 @@
 
 | Token | Modern Light | Dark Elegant | Rola |
 |---|---|---|---|
-| `accent.strong` | `#185FA8` | — (`TBD-C01`) | akcent o najwyższej sile |
+| `accent.strong` | `#185FA8` | `#65B4F5` | akcent o najwyższej sile |
 | `accent.primary` | `#2676D2` | `#3698E6` | podstawowy kolor akcentu |
 | `accent.hover` | `#1F6FC1` | `#55A9EF` | akcent w stanie hover |
-| `accent.pressed` | — (`TBD-C03`) | `#2676D2` | akcent w stanie pressed |
-| `accent.bright` | `#3698E6` | — (`TBD-C02`) | jasny wariant akcentu |
+| `accent.pressed` | `#185FA8` | `#2676D2` | akcent w stanie pressed |
+| `accent.bright` | `#3698E6` | `#55A9EF` | jasny wariant akcentu |
 | `accent.subtle` | `#E3F0FF` | `#183957` | subtelne tło akcentowe |
 | `accent.foreground` | `#FFFFFF` | `#0F1B2C` | tekst/ikona na wypełnieniu akcentowym |
 | `accent.text` | `#185FA8` | `#65B4F5` | tekst w kolorze akcentu (np. link) na zwykłych powierzchniach |
 
 **Decyzja D-13:** Dark `accent.foreground` = `#0F1B2C` (ciemny), a nie biały — celowo, dla kontrastu z jasnym akcentem `#3698E6` (obliczony kontrast 5.60:1; biały na `#3698E6` daje 3.09:1).
 
-**Asymetria akcentu:** Light definiuje `accent.strong` i `accent.bright`, których nie ma w Dark; Dark definiuje `accent.pressed`, którego nie ma w Light. Nie wolno zakładać, że brakujący token jest aliasem innego (np. że Light `accent.pressed` = `accent.strong`) — wymaga to decyzji (`TBD-C01`…`TBD-C03`).
+**Asymetria akcentu rozstrzygnięta (D-24, wersja 1.1):** trzy brakujące wartości uzupełniono wartościami już zatwierdzonymi w rampie akcentu. Dark `accent.strong` = `accent.text` (`#65B4F5`), Dark `accent.bright` = stopień jaśniejszy od `accent.primary` (`#55A9EF`), Light `accent.pressed` = `accent.strong` (`#185FA8`). Pozostałe wartości są identyczne z wersją 1.0. Dawne pozycje `TBD-C01`…`TBD-C03`: [COLOR-SYSTEM.md §6.1](COLOR-SYSTEM.md#61-pozycje-zamknięte).
 
 ## 5. State
 
@@ -102,17 +102,14 @@ Tokeny `glass.surface` i `glass.border` mają kanał alfa i są zdefiniowane w [
 
 | Motyw | Tokeny nieprzezroczyste | Tokeny glass | Razem |
 |---|---:|---:|---:|
-| Modern Light | 38 | 2 | 40 |
-| Dark Elegant | 37 | 2 | 39 |
+| Modern Light | 39 | 2 | 41 |
+| Dark Elegant | 39 | 2 | 41 |
 
-Różnica wynika wyłącznie z asymetrii akcentu (Light: +`accent.strong`, +`accent.bright`; Dark: +`accent.pressed`).
+W wersji 1.1 oba motywy mają ten sam zestaw tokenów (D-24). Wersja 1.0: Light 38 + 2, Dark 37 + 2.
 
 | ID | Token | Motyw bez wartości | Potrzebna decyzja |
 |---|---|---|---|
-| `TBD-C01` | `accent.strong` | Dark Elegant | wartość dla Dark albo jawna decyzja, że token nie istnieje w Dark (i jak komponenty mają się wtedy zachować) |
-| `TBD-C02` | `accent.bright` | Dark Elegant | j.w. |
-| `TBD-C03` | `accent.pressed` | Modern Light | wartość dla Light, alias do istniejącego tokenu albo jawna decyzja o braku |
 | `TBD-C04` | `surface.backdrop` | — (wartości są) | krycie warstwy zaciemniającej i zakres zastosowań; wartość koloru pozostaje bez zmian |
 | `TBD-C05` | powierzchnia dla `text.inverse` | oba | czy potrzebny jest token powierzchni odwróconej (np. dla tooltipów) i jakie ma wartości |
 
-**Rekomendacja (do potwierdzenia przez Project Ownera, nie decyzja):** ze względu na D-3/D-4 komponenty nie powinny korzystać z tokenów `accent.strong`, `accent.bright` ani `accent.pressed` do czasu rozstrzygnięcia `TBD-C01`…`TBD-C03`, ponieważ zachowanie w drugim motywie jest nieokreślone.
+**Stosowanie tokenów uzupełnionych w 1.1:** zalecenia R-02 i R-03 ([COLOR-ACCESSIBILITY.md §5](COLOR-ACCESSIBILITY.md#5-rekomendacje-dla-project-ownera)) nadal obowiązują: Light `accent.bright` i Dark `accent.pressed` nie spełniają 4.5:1 z `accent.foreground`. Kontrast obliczony dla pary tokenów nie dowodzi zgodności renderowanej kontrolki z WCAG.

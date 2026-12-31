@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: 2026 Michał Mazur (TuxonLabs)
 #
 # SPDX-License-Identifier: MIT
-"""Tuxon Color System 1.0 — validation helper (stdlib only, read-only).
+"""Tuxon Color System 1.1 — validation helper (stdlib only, read-only).
 
 Checks (each reported as PASS / WARNING / FAIL):
   input     the JSON and Markdown sources exist and the JSON parses
@@ -18,8 +18,9 @@ Checks (each reported as PASS / WARNING / FAIL):
             (asymmetry is allowed — it is never forced to be symmetric)
   tbd       TBD manifest COLOR-SYSTEM.md §6 == JSON "pending": completeness,
             uniqueness, verbatim title / partial decisions / remaining scope,
-            referenced documents; partial decisions exist in §2; every TBD id
-            used anywhere is defined in the manifest
+            referenced documents; partial decisions exist in §2; closed items
+            (§6.1) are unique, not pending and cite a decision from §2; every
+            TBD id used anywhere is defined in §6 or §6.1
   paths     no '.' inside keys (hierarchy must be nested), no object/leaf
             collisions, unique semantic names, 'value' nodes listed in
             COLOR-SYSTEM.md §3.3
@@ -28,6 +29,9 @@ Checks (each reported as PASS / WARNING / FAIL):
             (COLOR-TOKENS.md §9) and token/HEX/ratio cells of the contrast
             matrix (COLOR-ACCESSIBILITY.md §4.1–4.2) agree with the JSON
   links     relative links and #anchors between the colour documents resolve
+  legacy    the previous version tokens/tuxon-color-tokens-1.0.json is kept:
+            it parses and passes the schema, every 1.0 token has the identical
+            value in 1.1, and TBD items removed from "pending" are closed (§6.1)
 
 Token names: the semantic name of a colour is its JSON path without a
 trailing '.value' (status.success.value -> status.success). Tables, the
@@ -38,9 +42,9 @@ colours in running text are never treated as tokens.
 
 Usage:
   python3 validate_color_tokens.py [--root DIR] [--matrix]
-    --root DIR  directory holding COLOR-*.md, ADAPTIVE-GLASS.md and
-                tokens/tuxon-color-tokens-1.0.json (default: this tool's
-                parent directory)
+    --root DIR  directory holding COLOR-*.md, ADAPTIVE-GLASS.md,
+                tokens/tuxon-color-tokens-1.1.json and the kept 1.0 file
+                (default: this tool's parent directory)
     --matrix    additionally print the contrast matrix (Markdown)
 
 Exit codes: 0 = no FAIL (warnings allowed), 1 = at least one FAIL,
@@ -54,7 +58,10 @@ import re
 import sys
 from pathlib import Path
 
-JSON_REL = Path("tokens") / "tuxon-color-tokens-1.0.json"
+JSON_REL = Path("tokens") / "tuxon-color-tokens-1.1.json"
+LEGACY_REL = Path("tokens") / "tuxon-color-tokens-1.0.json"
+VERSION = "1.1.0"
+LEGACY_VERSION = "1.0.0"
 SYSTEM_MD = "COLOR-SYSTEM.md"
 TOKENS_MD = "COLOR-TOKENS.md"
 GLASS_MD = "ADAPTIVE-GLASS.md"
@@ -373,8 +380,16 @@ def parse_tbd_manifest(text):
     sec = section(text, r"^## 6\.", r"^## ")
     if sec is None:
         return None
+    sec = re.split(r"^### 6\.1", sec, maxsplit=1, flags=re.M)[0]
     return re.findall(r"^\|\s*`(TBD-[A-Z]\d{2})`\s*\|\s*(.+?)\s*\|\s*(.+?)\s*\|"
                       r"\s*(.+?)\s*\|\s*(.+?)\s*\|\s*$", sec, re.M)
+
+
+def parse_tbd_closed(text):
+    """Closed TBD items, COLOR-SYSTEM.md §6.1: [(id, title, closed, decision)]."""
+    sec = section(text, r"^### 6\.1", r"^##") or ""
+    return re.findall(r"^\|\s*`(TBD-[A-Z]\d{2})`\s*\|\s*(.+?)\s*\|\s*(.+?)\s*\|"
+                      r"\s*(.+?)\s*\|\s*$", sec, re.M)
 
 
 def parse_decisions(text):
@@ -501,8 +516,22 @@ def check_tbd(data, docs, rep):
         if e.get("document") != doc_ref(ref):
             rep.fail(area, f"{i}: JSON document {e.get('document')!r} != "
                            f"{doc_ref(ref)!r} from {SYSTEM_MD} §6")
+    # closed items (§6.1): unique, not open, not pending, decided in §2
+    closed = parse_tbd_closed(docs[SYSTEM_MD])
+    closed_ids = [c[0] for c in closed]
+    for i in sorted({i for i in closed_ids if closed_ids.count(i) > 1}):
+        rep.fail(area, f"{SYSTEM_MD} §6.1: {i} listed {closed_ids.count(i)} times")
+    for i, _title, _when, dec in closed:
+        if i in doc_ids:
+            rep.fail(area, f"{i}: listed both as open (§6) and closed (§6.1)")
+        if i in json_ids:
+            rep.fail(area, f"{i}: closed in {SYSTEM_MD} §6.1 but still in JSON pending")
+        cited = re.findall(r"D-\d+", dec)
+        if not cited or any(d not in decisions for d in cited):
+            rep.fail(area, f"{SYSTEM_MD} §6.1 {i}: closing decision {cited or dec!r} "
+                           f"is not defined in {SYSTEM_MD} §2")
     # every TBD id referenced anywhere must be defined in the manifest
-    defined = set(doc_ids)
+    defined = set(doc_ids) | set(closed_ids)
     for name, text in docs.items():
         for n, line in enumerate(text.splitlines(), 1):
             for i in TBD_RE.findall(line):
@@ -512,7 +541,7 @@ def check_tbd(data, docs, rep):
     if not rep.area_failed(area):
         rep.ok(area, f"{len(doc_ids)} TBD ids — {SYSTEM_MD} §6 == JSON pending "
                      "(complete, unique, title / partial decisions / remaining scope verbatim, "
-                     "all references defined)")
+                     f"all references defined); {len(closed_ids)} closed in §6.1")
 
 
 def check_paths(tok, docs, rep):
@@ -884,6 +913,46 @@ def parse_args(argv):
     return root, show_matrix
 
 
+def check_legacy(root, data, flat, docs, rep):
+    """The previous version stays available and is a subset of the current one."""
+    area = "legacy"
+    path = root / LEGACY_REL
+    if not path.is_file():
+        rep.fail(area, f"{LEGACY_REL}: missing (version 1.0 must stay available)")
+        return
+    try:
+        old = load_json(path)
+    except InputError as e:
+        rep.fail(area, str(e))
+        return
+    sub = Report()
+    otok = check_schema(old, sub, str(LEGACY_REL))
+    if otok is None or sub.count("FAIL"):
+        rep.fail(area, f"{LEGACY_REL}: schema check failed")
+        return
+    if old.get("version") != LEGACY_VERSION:
+        rep.fail(area, f"{LEGACY_REL}: version {old.get('version')!r} != {LEGACY_VERSION!r}")
+    if data.get("version") != VERSION:
+        rep.fail(area, f"{JSON_REL}: version {data.get('version')!r} != {VERSION!r}")
+    added = []
+    for t in THEMES:
+        for token, value in otok.flat[t].items():
+            if flat[t].get(token) != value:
+                rep.fail(area, f"{t} {token}: 1.0 value {value} != 1.1 value "
+                               f"{flat[t].get(token)} (existing values must not change)")
+        added += [f"{t} {k} {v}" for k, v in flat[t].items() if k not in otok.flat[t]]
+    old_ids = {e.get("id") for e in old.get("pending", []) if isinstance(e, dict)}
+    new_ids = {e.get("id") for e in data.get("pending", []) if isinstance(e, dict)}
+    closed_ids = {c[0] for c in parse_tbd_closed(docs[SYSTEM_MD])}
+    for i in sorted(new_ids - old_ids):
+        rep.fail(area, f"{i}: pending in 1.1 but not in 1.0 (new items need a decision record)")
+    for i in sorted((old_ids - new_ids) - closed_ids):
+        rep.fail(area, f"{i}: removed from pending in 1.1 but not closed in {SYSTEM_MD} §6.1")
+    if not rep.area_failed(area):
+        rep.ok(area, f"{LEGACY_REL} kept (schema PASS, version {LEGACY_VERSION}); every 1.0 "
+                     f"value identical in 1.1; added in 1.1: {'; '.join(added) or 'none'}")
+
+
 def run(root, show_matrix=False):
     rep = Report()
     if not root.is_dir():
@@ -901,6 +970,7 @@ def run(root, show_matrix=False):
     check_paths(tok, docs, rep)
     check_docs(tok, docs, manifest, rep)
     check_links(root, docs, rep)
+    check_legacy(root, data, tok.flat, docs, rep)
     return rep, tok.flat
 
 
