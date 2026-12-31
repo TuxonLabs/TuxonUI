@@ -1,9 +1,9 @@
-# Tuxon Color Tokens 1.1
+# Tuxon Color Tokens 1.2
 
-**Część:** [Tuxon Color System 1.1](COLOR-SYSTEM.md)
-**Status:** wartości **ZATWIERDZONE** przez Project Ownera; wszystkie tokeny nieprzezroczyste mają wartość w obu motywach (D-24)
-**Data dokumentu:** 2026-12-18 (konsolidacja F-02: 2026-12-18); wersja 1.1: 2026-12-31 (D-24)
-**Źródło prawdy:** [tokens/tuxon-color-tokens-1.1.json](tokens/tuxon-color-tokens-1.1.json) (D-15). Wersja 1.0 pozostaje dostępna bez zmian: [tokens/tuxon-color-tokens-1.0.json](tokens/tuxon-color-tokens-1.0.json). Tabele poniżej przedstawiają wartości z JSON; walidator sprawdza ich zgodność.
+**Część:** [Tuxon Color System 1.2](COLOR-SYSTEM.md)
+**Status:** wartości **ZATWIERDZONE** przez Project Ownera; wszystkie tokeny nieprzezroczyste mają wartość w obu motywach (D-24, D-25)
+**Data dokumentu:** 2026-12-18 (konsolidacja F-02: 2026-12-18); wersja 1.1: 2026-12-31 (D-24); wersja 1.2: 2026-12-31 (D-25)
+**Źródło prawdy:** [tokens/tuxon-color-tokens-1.2.json](tokens/tuxon-color-tokens-1.2.json) (D-15). Wersje 1.1 i 1.0 pozostają dostępne bez zmian: [tokens/tuxon-color-tokens-1.1.json](tokens/tuxon-color-tokens-1.1.json), [tokens/tuxon-color-tokens-1.0.json](tokens/tuxon-color-tokens-1.0.json). Tabele poniżej przedstawiają wartości z JSON; walidator sprawdza ich zgodność.
 
 ## Konwencje
 
@@ -62,10 +62,11 @@
 
 | Token | Modern Light | Dark Elegant | Rola |
 |---|---|---|---|
-| `state.hover` | `#E8F1FA` | `#29425F` | tło elementu w stanie hover |
-| `state.pressed` | `#DCEAF8` | `#304B6A` | tło elementu w stanie pressed |
+| `state.hover` | `#C4DDF7` | `#365979` | tło elementu w stanie hover (1.2, D-25) |
+| `state.pressed` | `#ACCEF0` | `#42668A` | tło elementu w stanie pressed (1.2, D-25) |
 | `state.selected` | `#DCEBFC` | `#1D4164` | tło elementu zaznaczonego |
 | `state.focus` | `#2676D2` | `#55A9EF` | kolor wskaźnika fokusu |
+| `state.indicator` | `#185FA8` | `#91CCFA` | wskaźnik zaznaczenia i fokusu na neutralnych powierzchniach stanów selected, hover i pressed; nie na wypełnieniach akcentowych i destrukcyjnych (1.2, D-25) |
 | `state.disabled` | `#E9EDF2` | `#263548` | tło elementu nieaktywnego |
 | `state.selection.background` | `#D5E8FC` | `#244A70` | tło zaznaczenia tekstu |
 | `state.selection.foreground` | `#17283A` | `#FFFFFF` | tekst zaznaczony |
@@ -102,10 +103,10 @@ Tokeny `glass.surface` i `glass.border` mają kanał alfa i są zdefiniowane w [
 
 | Motyw | Tokeny nieprzezroczyste | Tokeny glass | Razem |
 |---|---:|---:|---:|
-| Modern Light | 39 | 2 | 41 |
-| Dark Elegant | 39 | 2 | 41 |
+| Modern Light | 40 | 2 | 42 |
+| Dark Elegant | 40 | 2 | 42 |
 
-W wersji 1.1 oba motywy mają ten sam zestaw tokenów (D-24). Wersja 1.0: Light 38 + 2, Dark 37 + 2.
+W wersjach 1.1 i 1.2 oba motywy mają ten sam zestaw tokenów (D-24, D-25). Wersja 1.2 dodaje `state.indicator`. Wersja 1.1: 39 + 2 w każdym motywie; wersja 1.0: Light 38 + 2, Dark 37 + 2.
 
 | ID | Token | Motyw bez wartości | Potrzebna decyzja |
 |---|---|---|---|
@@ -113,3 +114,5 @@ W wersji 1.1 oba motywy mają ten sam zestaw tokenów (D-24). Wersja 1.0: Light 
 | `TBD-C05` | powierzchnia dla `text.inverse` | oba | czy potrzebny jest token powierzchni odwróconej (np. dla tooltipów) i jakie ma wartości |
 
 **Stosowanie tokenów uzupełnionych w 1.1:** zalecenia R-02 i R-03 ([COLOR-ACCESSIBILITY.md §5](COLOR-ACCESSIBILITY.md#5-rekomendacje-dla-project-ownera)) nadal obowiązują: Light `accent.bright` i Dark `accent.pressed` nie spełniają 4.5:1 z `accent.foreground`. Kontrast obliczony dla pary tokenów nie dowodzi zgodności renderowanej kontrolki z WCAG.
+
+**Stosowanie tokenów zmienionych w 1.2:** `text.primary` zachowuje AA na `state.hover` i `state.pressed` w obu motywach; `text.secondary` nie osiąga 4.5:1 na Light `state.hover` (4.29:1) i `state.pressed` (3.67:1) oraz Dark `state.pressed` (3.72:1) — R-10 ([COLOR-ACCESSIBILITY.md §5](COLOR-ACCESSIBILITY.md#5-rekomendacje-dla-project-ownera)). `state.indicator` służy wyłącznie wskaźnikom na neutralnych powierzchniach stanów (kat. K macierzy).

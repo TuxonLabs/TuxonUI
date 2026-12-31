@@ -40,7 +40,7 @@ int main(int argc, char **argv)
     // others (CheckBox) from the Basic fallback.
     QQmlComponent controls(&engine);
     controls.setData("import QtQuick\nimport QtQuick.Controls\nColumn {"
-                     " property string button: String(b); property color fill: b.background.children[0].color;"
+                     " property string button: String(b); property color fill: b.background.fill.color;"
                      " Label {} Button { id: b; text: 'OK' } ToolButton {} TextField {} ScrollView {}"
                      " ItemDelegate {} CheckBox { id: fallback } property bool basic: fallback.indicator !== null }",
                      QUrl());

@@ -1,17 +1,18 @@
-# Tuxon Color System 1.1 — specyfikacja
+# Tuxon Color System 1.2 — specyfikacja
 
 **Obszar:** Tuxon Design Language (TDL) → kolor
-**Wersja:** 1.1 (2026-12-31: uzupełnienie trzech tokenów akcentu, D-24); wersja 1.0: 2026-12-18
+**Wersja:** 1.2 (2026-12-31: kolory stanów hover i pressed oraz token `state.indicator`, D-25); wersja 1.1: 2026-12-31 (uzupełnienie trzech tokenów akcentu, D-24); wersja 1.0: 2026-12-18
 **Status:** zatwierdzone przez Project Ownera (wartości, zasady, struktura JSON, kontrakt Adaptive Glass, kontrakt trybów); kwestie otwarte oznaczone `TBD`
 **Data dokumentu:** 2026-12-18 (konsolidacja F-02 / F-03 / F-06: 2026-12-18)
 **Charakter:** formalizacja decyzji projektowych podjętych przez Project Ownera. Dokument nie wprowadza nowych kolorów, tokenów ani decyzji.
 
-## Dokumenty Color System 1.1
+## Dokumenty Color System 1.2
 
 | Dokument | Zawartość |
 |---|---|
 | **COLOR-SYSTEM.md** (ten plik) | architektura, format JSON i mapowanie na QML, kontrakt trybów motywu, lista kwestii otwartych |
-| [tokens/tuxon-color-tokens-1.1.json](tokens/tuxon-color-tokens-1.1.json) | **źródło prawdy** definicji kolorów (D-15) i maszynowy manifest TBD (wersja 1.1.0) |
+| [tokens/tuxon-color-tokens-1.2.json](tokens/tuxon-color-tokens-1.2.json) | **źródło prawdy** definicji kolorów (D-15) i maszynowy manifest TBD (wersja 1.2.0) |
+| [tokens/tuxon-color-tokens-1.1.json](tokens/tuxon-color-tokens-1.1.json) | artefakt wersji 1.1.0, **zachowany bez zmian** dla dotychczasowych konsumentów; w 1.2 zmieniono wyłącznie wartości wymienione w D-25 (sprawdza walidator) |
 | [tokens/tuxon-color-tokens-1.0.json](tokens/tuxon-color-tokens-1.0.json) | artefakt wersji 1.0.0, **zachowany bez zmian** dla dotychczasowych konsumentów; wszystkie jego wartości występują identycznie w 1.1 (sprawdza walidator) |
 | [COLOR-TOKENS.md](COLOR-TOKENS.md) | tabele tokenów Modern Light i Dark Elegant (prezentacja wartości z JSON) |
 | [ADAPTIVE-GLASS.md](ADAPTIVE-GLASS.md) | Adaptive Glass: wartości alfa, kontrakt Opaque / Tinted / Full Glass, rozstrzyganie efektów |
@@ -37,7 +38,7 @@ Kierunek wizualny — **Clean Modern + Soft Glass** — jest ustalony. Color Sys
 
 ## 2. Decyzje zatwierdzone
 
-Poniższe decyzje są obowiązujące (status: **ZATWIERDZONE**). D-14…D-22 zostały zatwierdzone przez Project Ownera na etapie konsolidacji (findingi F-02, F-03, F-06 audytu Codexa); D-23 — przy rozstrzyganiu sprzężenia zwrotnego portalu (`TBD-M01`); D-24 — przy wersji 1.1 (2026-12-31).
+Poniższe decyzje są obowiązujące (status: **ZATWIERDZONE**). D-14…D-22 zostały zatwierdzone przez Project Ownera na etapie konsolidacji (findingi F-02, F-03, F-06 audytu Codexa); D-23 — przy rozstrzyganiu sprzężenia zwrotnego portalu (`TBD-M01`); D-24 — przy wersji 1.1 (2026-12-31); D-25 — przy wersji 1.2 (2026-12-31, po ocenie wizualnej w TuxonUI Gallery).
 
 | # | Decyzja |
 |---|---|
@@ -49,7 +50,7 @@ Poniższe decyzje są obowiązujące (status: **ZATWIERDZONE**). D-14…D-22 zos
 | D-6 | Komponenty korzystają z **tokenów semantycznych**, nie z prymitywów palety. |
 | D-7 | Motyw musi być **zmienialny bez restartu** aplikacji. |
 | D-8 | System kolorów ma **cztery warstwy** (§3). |
-| D-9 | Zatwierdzone palety: **Modern Light** i **Dark Elegant** — wartości w [JSON](tokens/tuxon-color-tokens-1.1.json), prezentowane w [COLOR-TOKENS.md](COLOR-TOKENS.md). |
+| D-9 | Zatwierdzone palety: **Modern Light** i **Dark Elegant** — wartości w [JSON](tokens/tuxon-color-tokens-1.2.json), prezentowane w [COLOR-TOKENS.md](COLOR-TOKENS.md). |
 | D-10 | **Adaptive Glass** jest elementem języka wizualnego; wstępnie zatwierdzone wartości `glass.surface` i `glass.border` — [ADAPTIVE-GLASS.md](ADAPTIVE-GLASS.md). |
 | D-11 | Tryby motywu: **Light, Dark, System**; kolejność prac projektowych: Light → Dark → System (§5). |
 | D-12 | Wymaganie docelowe dostępności: **WCAG 2.2 AA** — [COLOR-ACCESSIBILITY.md](COLOR-ACCESSIBILITY.md). |
@@ -65,6 +66,7 @@ Poniższe decyzje są obowiązujące (status: **ZATWIERDZONE**). D-14…D-22 zos
 | D-22 | Zmiana preferencji środowiska aktualizuje motyw **bez restartu** aplikacji i sesji, wyłącznie w trybie `system` (§5.8). |
 | D-23 | **TDE Appearance Service jest jedynym wewnętrznym źródłem prawdy** o `colorScheme`, `environmentPreference` i `resolvedScheme`. XDG Desktop Portal Settings jest **interfejsem publikacji** motywu wynikowego dla aplikacji zewnętrznych; TDE **nie odczytuje własnej publikacji** jako preferencji środowiska. `environmentPreference` pochodzi z **niezależnego źródła**; jego brak = No preference; fallback `light`. Portal publikuje zawsze `2` (`light`) lub `1` (`dark`), nigdy `0` jako tryb `system`. Zmiana wyboru użytkownika lub niezależnej preferencji aktualizuje motyw i publikację bez restartu (§5.2–§5.9). |
 | D-24 | **Uzupełnienie asymetrii akcentu (wersja 1.1, 2026-12-31):** Dark `accent.strong` = `#65B4F5`, Dark `accent.bright` = `#55A9EF`, Light `accent.pressed` = `#185FA8`. Są to wartości już zatwierdzone w rampie akcentu; żadna istniejąca wartość się nie zmienia. Zamyka `TBD-C01`…`TBD-C03` (§6.1). Kontrast par z `accent.foreground`: [COLOR-ACCESSIBILITY.md §4](COLOR-ACCESSIBILITY.md#4-macierz-walidacji--wyniki-obliczeń). |
+| D-25 | **Stany interakcji (wersja 1.2, 2026-12-31):** `state.hover` = Light `#C4DDF7`, Dark `#365979` (było `#E8F1FA`, `#29425F`); `state.pressed` = Light `#ACCEF0`, Dark `#42668A` (było `#DCEAF8`, `#304B6A`). Nowy token **`state.indicator`** = Light `#185FA8`, Dark `#91CCFA`: kolor wskaźników zaznaczenia i fokusu rysowanych na neutralnych powierzchniach stanów selected, hover i pressed (np. pasek zaznaczenia i pierścień fokusu wewnątrz wiersza listy). Nie zastępuje `accent.primary` ani `state.focus` i nie jest używany na wypełnieniach akcentowych ani destrukcyjnych (tam nie osiąga 3:1). Pozostałe wartości bez zmian. Kontrast: [COLOR-ACCESSIBILITY.md §4](COLOR-ACCESSIBILITY.md#4-macierz-walidacji--wyniki-obliczeń) (kat. B, H, K). |
 
 Termin „publikacja” w D-23 oznacza udostępnienie wartości przez implementację backendu `org.freedesktop.impl.portal.Settings`, a nie zapis przez read-only interfejs klienta `org.freedesktop.portal.Settings` (§5.5).
 
@@ -122,14 +124,14 @@ Wszystkie powyższe ścieżki istnieją w obu motywach (sprawdza walidator).
 | `surface` | powierzchnie komponentów i warstw (karty, panele, menu, nakładki, tło zaciemniające) |
 | `text` | kolory tekstu i ikon tekstowych |
 | `accent` | Tuxon Blue: akcent, wypełnienia akcentowe, tekst akcentowy |
-| `state` | stany interakcji: hover, pressed, selected, focus, disabled, zaznaczenie tekstu |
+| `state` | stany interakcji: hover, pressed, selected, focus, wskaźnik na powierzchniach stanów (`state.indicator`, od 1.2), disabled, zaznaczenie tekstu |
 | `status` | komunikaty statusu: success, warning, error, info (kolor + powierzchnia) |
 | `border` | obramowania i separatory |
 | `glass` | powierzchnie Adaptive Glass (kolory z kanałem alfa) |
 
 ### 3.3 Format JSON i mapowanie na QML (D-14, D-15)
 
-Struktura pliku [tokens/tuxon-color-tokens-1.1.json](tokens/tuxon-color-tokens-1.1.json) (identyczna w wersji 1.0):
+Struktura pliku [tokens/tuxon-color-tokens-1.2.json](tokens/tuxon-color-tokens-1.2.json) (identyczna w wersjach 1.0 i 1.1):
 
 ```
 {
@@ -173,7 +175,7 @@ Tokeny, których nazwa semantyczna różni się od ścieżki JSON/QML (pełna li
 
 Pozostałe tokeny mają ścieżkę identyczną z nazwą semantyczną (np. `state.selection.background`, `background.primary`).
 
-Token bez wartości w danym motywie nie występuje w drzewie tego motywu; plik nie zawiera `null` ani wartości zastępczych. W wersji 1.0 dotyczyło to `TBD-C01`…`TBD-C03`; w wersji 1.1 wszystkie tokeny nieprzezroczyste mają wartości w obu motywach (D-24). Reguła obowiązuje dla przyszłych tokenów. Zachowanie API dla takich ścieżek należy do `TBD-A01`.
+Token bez wartości w danym motywie nie występuje w drzewie tego motywu; plik nie zawiera `null` ani wartości zastępczych. W wersji 1.0 dotyczyło to `TBD-C01`…`TBD-C03`; w wersjach 1.1 i 1.2 wszystkie tokeny nieprzezroczyste mają wartości w obu motywach (D-24, D-25). Reguła obowiązuje dla przyszłych tokenów. Zachowanie API dla takich ścieżek należy do `TBD-A01`.
 
 ## 4. Zasady stosowania
 

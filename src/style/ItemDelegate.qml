@@ -98,7 +98,7 @@ T.ItemDelegate {
             radius: width / 2
             x: row.x + (control.mirrored ? row.width - width : 0)
             y: (row.height - height) / 2
-            color: control.enabled ? Theme.colors.accent.primary : Theme.colors.text.disabled
+            color: control.enabled ? Theme.colors.state.indicator : Theme.colors.text.disabled
         }
 
         // Focus ring inside the row: its outer edge is the edge of the row
@@ -112,6 +112,9 @@ T.ItemDelegate {
             height: parent.height - 2 * offset
         }
         FocusIndicator {
+            // Drawn on the row fill (selected, hover, pressed): state.indicator
+            // keeps 3:1 on those surfaces (Color System 1.2, D-25).
+            border.color: Theme.colors.state.indicator
             target: ringTarget
             targetRadius: Math.max(0, row.radius - ringTarget.offset)
             active: control.visualFocus

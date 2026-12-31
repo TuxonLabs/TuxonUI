@@ -10,7 +10,7 @@ SPDX-License-Identifier: CC-BY-4.0
 **Status:** **PROJEKT DO OCENY WIZUALNEJ** Project Ownera w Gallery (etap M55.3). Zestawienie tokenów, geometrii i rozróżnialności stanów jest propozycją wykonawczą. Nie jest decyzją Project Ownera.
 
 Powiązane:
-- [Color System 1.1](../color/COLOR-SYSTEM.md), [tokeny kolorów](../color/COLOR-TOKENS.md), [dostępność kolorów](../color/COLOR-ACCESSIBILITY.md);
+- [Color System 1.2](../color/COLOR-SYSTEM.md), [tokeny kolorów](../color/COLOR-TOKENS.md), [dostępność kolorów](../color/COLOR-ACCESSIBILITY.md);
 - [Foundation Tokens 1.0](../foundation/FOUNDATION-TOKENS.md), [Typography System 1.0](../typography/TYPOGRAPHY-SYSTEM.md);
 - [Visual Surfaces](../VISUAL-SURFACES.md) (§6: stany interakcji);
 - [komponenty TuxonUI](../../architecture/COMPONENTS.md) (K-01…K-11).
@@ -19,7 +19,7 @@ Powiązane:
 
 - Dokument jest **niezależny od technologii**. Wystarcza do odtworzenia stanów w stylu Qt Widgets i w motywie GTK bez czytania kodu QML. Styl QML (`Tuxon.UI.Style`) stosuje te tabele, a nie odwrotnie.
 - W komórkach są wyłącznie **nazwy tokenów** z plików tokenów:
-  - kolory: ścieżki Color System 1.1, np. `text.primary`;
+  - kolory: ścieżki Color System 1.2, np. `text.primary`;
   - wymiary: ścieżki Foundation Tokens 1.0, np. `space.sm`.
 - **„brak”** oznacza, że element nie jest rysowany (brak wypełnienia lub obramowania). Nie jest to kolor.
 - Rola tokenu nie różni się między Light i Dark, chyba że tabela mówi inaczej. Różnią się tylko wartości tokenów.
@@ -190,14 +190,14 @@ Wymiary:
 | normal | brak | `text.primary` | brak |
 | hover | `state.hover` | `text.primary` | brak |
 | pressed | `state.pressed` | `text.primary` | brak |
-| selected (bieżący element listy, zaznaczony) | `state.selected` | `text.primary` | `accent.primary` |
-| selected + hover | `state.hover` | `text.primary` | `accent.primary` |
-| selected + pressed | `state.pressed` | `text.primary` | `accent.primary` |
+| selected (bieżący element listy, zaznaczony) | `state.selected` | `text.primary` | `state.indicator` |
+| selected + hover | `state.hover` | `text.primary` | `state.indicator` |
+| selected + pressed | `state.pressed` | `text.primary` | `state.indicator` |
 | disabled | brak | `text.disabled` | brak |
 | disabled + selected | `state.disabled` | `text.disabled` | `text.disabled` |
 | focus (klawiatura) | jak stan bazowy | jak stan bazowy | pierścień fokusu wpisany w tło wiersza (§2) |
 
-Zaznaczenie nie jest przekazywane wyłącznie tłem (R-08). Pasek `accent.primary` na `state.selected` daje 3,76:1 (Light) i 3,41:1 (Dark).
+Zaznaczenie nie jest przekazywane wyłącznie tłem (R-08). Pasek zaznaczenia i pierścień fokusu rysowany wewnątrz wiersza mają kolor `state.indicator` (Color System 1.2, D-25), bo leżą na wypełnieniu wiersza: na `state.selected` / `state.hover` / `state.pressed` daje to 5,35 / 4,64 / 3,96:1 (Light) i 6,13 / 4,27 / 3,49:1 (Dark). `state.indicator` nie jest używany na wypełnieniach akcentowych ani destrukcyjnych (tam < 3:1); pierścień fokusu wokół kontrolki (na powierzchni) pozostaje `state.focus`. Geometria paska i pierścienia bez zmian.
 
 ## 9. Popup (baza)
 
@@ -244,10 +244,11 @@ Dymek nie używa powierzchni odwróconej, bo Color System jej nie definiuje (`TB
 
 | ID | Kwestia | Stan w M55.3 |
 |---|---|---|
-| `M55.3-Q-01` | Czy zmiana jasności tła wystarcza do rozróżnienia hover i pressed (K-03), czy potrzebny jest dodatkowy sygnał | zmiana jasności tła; w kontrolkach z obramowaniem także zmiana obramowania |
+| `M55.3-Q-01` | Czy zmiana jasności tła wystarcza do rozróżnienia hover i pressed (K-03), czy potrzebny jest dodatkowy sygnał | **zamknięte (Color System 1.2, D-25):** wyraźniejsze `state.hover` i `state.pressed` zatwierdzone po ocenie w Gallery; w kontrolkach z obramowaniem także zmiana obramowania |
 | `M55.3-Q-02` | R-03: Dark `accent.foreground` na `accent.pressed` 3,79:1 w przycisku akcentowym (pressed) | tokeny bez zmian; wynik pomiaru w raporcie |
 | `M55.3-Q-03` | R-04: granica pól i przycisków w Light poniżej 3:1 | dodatkowe wypełnienie `surface.inset` w polu tekstowym |
 | `M55.3-Q-04` | Brak tokenów cieni i elewacji (`VB-TBD-05`); w Light popup na `surface.base` oddziela tylko obramowanie | `border.default` |
 | `M55.3-Q-05` | Brak tokenu opóźnienia ToolTip | systemowe opóźnienie interakcji Qt |
+| `M55.3-Q-06` | R-10: `text.secondary` na `state.hover` / `state.pressed` poniżej 4,5:1 (Light 4,29 / 3,67; Dark pressed 3,72) | kontrolki P0 używają na tych stanach `text.primary` (≥ 5,58:1) |
 | `TBD-C04` | Krycie `surface.backdrop` | popup modalny bez przyciemnienia |
 | `TBD-C05` | Powierzchnia odwrócona (np. dla dymków) | dymek na `surface.overlay` |

@@ -1,9 +1,9 @@
-# Color Accessibility & Validation 1.1
+# Color Accessibility & Validation 1.2
 
-**Część:** [Tuxon Color System 1.1](COLOR-SYSTEM.md)
+**Część:** [Tuxon Color System 1.2](COLOR-SYSTEM.md)
 **Wymaganie docelowe:** WCAG 2.2, poziom **AA** (ZATWIERDZONE)
 **Status walidacji:** obliczono kontrast par tokenów; **walidacja w renderowanym UI: NOT VALIDATED**
-**Data dokumentu:** 2026-12-18; wersja 1.1: 2026-12-31 (pary dla tokenów uzupełnionych w D-24)
+**Data dokumentu:** 2026-12-18; wersja 1.1: 2026-12-31 (pary dla tokenów uzupełnionych w D-24); wersja 1.2: 2026-12-31 (D-25: nowe wartości `state.hover`/`state.pressed`, kategoria K dla `state.indicator`)
 
 ## 1. Zasady
 
@@ -49,9 +49,11 @@ Legenda kolumn:
 - **Wynik obliczeń** — `PASS`/`FAIL` wobec progu; `info` — para informacyjna.
 - **Walidacja w UI** — `NOT VALIDATED` dla wszystkich pozycji (brak implementacji).
 
-Kategorie: **A** tekst na tłach/powierzchniach · **B** tekst na stanach i `accent.subtle` · **C** akcent · **D** statusy · **E** obramowania · **F** fokus · **G** wypełnienie akcentowe jako element UI · **H** wskazanie stanu tłem (tło stanu vs `surface.base`) · **I** disabled · **J** para odwrócona (brak tokenu powierzchni odwróconej, `TBD-C05`).
+Kategorie: **A** tekst na tłach/powierzchniach · **B** tekst na stanach i `accent.subtle` · **C** akcent · **D** statusy · **E** obramowania · **F** fokus · **G** wypełnienie akcentowe jako element UI · **H** wskazanie stanu tłem (tło stanu vs `surface.base`) · **I** disabled · **J** para odwrócona (brak tokenu powierzchni odwróconej, `TBD-C05`) · **K** wskaźnik na powierzchniach stanów (`state.indicator`, od 1.2).
 
 W wersji 1.1 `accent.strong`, `accent.bright` i `accent.pressed` mają wartości w obu motywach (D-24); macierz zawiera ich pary z `accent.foreground` w obu motywach.
+
+W wersji 1.2 (D-25) pary z `state.hover` i `state.pressed` przeliczono dla nowych wartości. Tło stanów jest wyraźniej widoczne (kat. H: Light 1.40–1.64:1, Dark 1.98–2.42:1, wcześniej 1.14–1.22 i 1.41–1.62), a `text.secondary` na tych stanach traci AA w trzech parach (R-10). Kategoria K: `state.indicator` na `state.selected`/`hover`/`pressed` i na tłach — co najmniej 3.49:1. Na wypełnieniach akcentowych (`accent.primary`/`hover`/`pressed`) i `status.error` `state.indicator` daje 1.00–2.65:1, dlatego nie jest tam stosowany; wskaźniki przy takich wypełnieniach pozostają `state.focus` z odstępem (R-05).
 
 
 ### 4.1 Modern Light — pary nieprzezroczyste
@@ -76,10 +78,10 @@ W wersji 1.1 `accent.strong`, `accent.bright` i `accent.pressed` mają wartości
 | A text/surface | `text.tertiary` #65788D | `surface.raised` #EAF1F8 | 3.99:1 | 4.5:1 | FAIL | NOT VALIDATED |
 | A text/surface | `text.tertiary` #65788D | `surface.inset` #E6EDF5 | 3.85:1 | 4.5:1 | FAIL | NOT VALIDATED |
 | A text/surface | `text.tertiary` #65788D | `surface.overlay` #FFFFFF | 4.54:1 | 4.5:1 | PASS | NOT VALIDATED |
-| B text/state | `text.primary` #17283A | `state.hover` #E8F1FA | 13.13:1 | 4.5:1 | PASS | NOT VALIDATED |
-| B text/state | `text.secondary` #52657A | `state.hover` #E8F1FA | 5.25:1 | 4.5:1 | PASS | NOT VALIDATED |
-| B text/state | `text.primary` #17283A | `state.pressed` #DCEAF8 | 12.25:1 | 4.5:1 | PASS | NOT VALIDATED |
-| B text/state | `text.secondary` #52657A | `state.pressed` #DCEAF8 | 4.90:1 | 4.5:1 | PASS | NOT VALIDATED |
+| B text/state | `text.primary` #17283A | `state.hover` #C4DDF7 | 10.73:1 | 4.5:1 | PASS | NOT VALIDATED |
+| B text/state | `text.secondary` #52657A | `state.hover` #C4DDF7 | 4.29:1 | 4.5:1 | FAIL | NOT VALIDATED |
+| B text/state | `text.primary` #17283A | `state.pressed` #ACCEF0 | 9.17:1 | 4.5:1 | PASS | NOT VALIDATED |
+| B text/state | `text.secondary` #52657A | `state.pressed` #ACCEF0 | 3.67:1 | 4.5:1 | FAIL | NOT VALIDATED |
 | B text/state | `text.primary` #17283A | `state.selected` #DCEBFC | 12.37:1 | 4.5:1 | PASS | NOT VALIDATED |
 | B text/state | `text.secondary` #52657A | `state.selected` #DCEBFC | 4.95:1 | 4.5:1 | PASS | NOT VALIDATED |
 | B text/state | `text.primary` #17283A | `accent.subtle` #E3F0FF | 12.97:1 | 4.5:1 | PASS | NOT VALIDATED |
@@ -132,9 +134,14 @@ W wersji 1.1 `accent.strong`, `accent.bright` i `accent.pressed` mają wartości
 | F focus | `border.focus` #2676D2 | `state.selected` #DCEBFC | 3.76:1 | 3.0:1 | PASS | NOT VALIDATED |
 | G component | `accent.primary` #2676D2 | `background.primary` #F4F8FC | 4.27:1 | 3.0:1 | PASS | NOT VALIDATED |
 | G component | `accent.primary` #2676D2 | `surface.base` #FFFFFF | 4.56:1 | 3.0:1 | PASS | NOT VALIDATED |
-| H state indication | `state.hover` #E8F1FA | `surface.base` #FFFFFF | 1.14:1 | 3.0:1 | FAIL | NOT VALIDATED |
-| H state indication | `state.pressed` #DCEAF8 | `surface.base` #FFFFFF | 1.22:1 | 3.0:1 | FAIL | NOT VALIDATED |
+| H state indication | `state.hover` #C4DDF7 | `surface.base` #FFFFFF | 1.40:1 | 3.0:1 | FAIL | NOT VALIDATED |
+| H state indication | `state.pressed` #ACCEF0 | `surface.base` #FFFFFF | 1.64:1 | 3.0:1 | FAIL | NOT VALIDATED |
 | H state indication | `state.selected` #DCEBFC | `surface.base` #FFFFFF | 1.21:1 | 3.0:1 | FAIL | NOT VALIDATED |
+| K indicator | `state.indicator` #185FA8 | `state.selected` #DCEBFC | 5.35:1 | 3.0:1 | PASS | NOT VALIDATED |
+| K indicator | `state.indicator` #185FA8 | `state.hover` #C4DDF7 | 4.64:1 | 3.0:1 | PASS | NOT VALIDATED |
+| K indicator | `state.indicator` #185FA8 | `state.pressed` #ACCEF0 | 3.96:1 | 3.0:1 | PASS | NOT VALIDATED |
+| K indicator | `state.indicator` #185FA8 | `background.secondary` #EDF3F9 | 5.80:1 | 3.0:1 | PASS | NOT VALIDATED |
+| K indicator | `state.indicator` #185FA8 | `surface.base` #FFFFFF | 6.48:1 | 3.0:1 | PASS | NOT VALIDATED |
 | I disabled | `text.disabled` #8796A7 | `surface.base` #FFFFFF | 3.02:1 | — | info | NOT VALIDATED |
 | I disabled | `text.disabled` #8796A7 | `state.disabled` #E9EDF2 | 2.57:1 | — | info | NOT VALIDATED |
 | J inverse | `text.inverse` #F3F7FC | `text.primary` #17283A | 13.93:1 | — | info | NOT VALIDATED |
@@ -162,10 +169,10 @@ W wersji 1.1 `accent.strong`, `accent.bright` i `accent.pressed` mają wartości
 | A text/surface | `text.tertiary` #A8B8CC | `surface.raised` #223A54 | 5.77:1 | 4.5:1 | PASS | NOT VALIDATED |
 | A text/surface | `text.tertiary` #A8B8CC | `surface.inset` #101F32 | 8.22:1 | 4.5:1 | PASS | NOT VALIDATED |
 | A text/surface | `text.tertiary` #A8B8CC | `surface.overlay` #1B304A | 6.63:1 | 4.5:1 | PASS | NOT VALIDATED |
-| B text/state | `text.primary` #F3F7FC | `state.hover` #29425F | 9.57:1 | 4.5:1 | PASS | NOT VALIDATED |
-| B text/state | `text.secondary` #C0CDDC | `state.hover` #29425F | 6.38:1 | 4.5:1 | PASS | NOT VALIDATED |
-| B text/state | `text.primary` #F3F7FC | `state.pressed` #304B6A | 8.34:1 | 4.5:1 | PASS | NOT VALIDATED |
-| B text/state | `text.secondary` #C0CDDC | `state.pressed` #304B6A | 5.56:1 | 4.5:1 | PASS | NOT VALIDATED |
+| B text/state | `text.primary` #F3F7FC | `state.hover` #365979 | 6.82:1 | 4.5:1 | PASS | NOT VALIDATED |
+| B text/state | `text.secondary` #C0CDDC | `state.hover` #365979 | 4.54:1 | 4.5:1 | PASS | NOT VALIDATED |
+| B text/state | `text.primary` #F3F7FC | `state.pressed` #42668A | 5.58:1 | 4.5:1 | PASS | NOT VALIDATED |
+| B text/state | `text.secondary` #C0CDDC | `state.pressed` #42668A | 3.72:1 | 4.5:1 | FAIL | NOT VALIDATED |
 | B text/state | `text.primary` #F3F7FC | `state.selected` #1D4164 | 9.80:1 | 4.5:1 | PASS | NOT VALIDATED |
 | B text/state | `text.secondary` #C0CDDC | `state.selected` #1D4164 | 6.53:1 | 4.5:1 | PASS | NOT VALIDATED |
 | B text/state | `text.primary` #F3F7FC | `accent.subtle` #183957 | 11.08:1 | 4.5:1 | PASS | NOT VALIDATED |
@@ -218,9 +225,14 @@ W wersji 1.1 `accent.strong`, `accent.bright` i `accent.pressed` mają wartości
 | F focus | `border.focus` #55A9EF | `state.selected` #1D4164 | 4.17:1 | 3.0:1 | PASS | NOT VALIDATED |
 | G component | `accent.primary` #3698E6 | `background.primary` #0F1B2C | 5.60:1 | 3.0:1 | PASS | NOT VALIDATED |
 | G component | `accent.primary` #3698E6 | `surface.base` #182A40 | 4.70:1 | 3.0:1 | PASS | NOT VALIDATED |
-| H state indication | `state.hover` #29425F | `surface.base` #182A40 | 1.41:1 | 3.0:1 | FAIL | NOT VALIDATED |
-| H state indication | `state.pressed` #304B6A | `surface.base` #182A40 | 1.62:1 | 3.0:1 | FAIL | NOT VALIDATED |
+| H state indication | `state.hover` #365979 | `surface.base` #182A40 | 1.98:1 | 3.0:1 | FAIL | NOT VALIDATED |
+| H state indication | `state.pressed` #42668A | `surface.base` #182A40 | 2.42:1 | 3.0:1 | FAIL | NOT VALIDATED |
 | H state indication | `state.selected` #1D4164 | `surface.base` #182A40 | 1.38:1 | 3.0:1 | FAIL | NOT VALIDATED |
+| K indicator | `state.indicator` #91CCFA | `state.selected` #1D4164 | 6.13:1 | 3.0:1 | PASS | NOT VALIDATED |
+| K indicator | `state.indicator` #91CCFA | `state.hover` #365979 | 4.27:1 | 3.0:1 | PASS | NOT VALIDATED |
+| K indicator | `state.indicator` #91CCFA | `state.pressed` #42668A | 3.49:1 | 3.0:1 | PASS | NOT VALIDATED |
+| K indicator | `state.indicator` #91CCFA | `background.secondary` #14243A | 9.10:1 | 3.0:1 | PASS | NOT VALIDATED |
+| K indicator | `state.indicator` #91CCFA | `surface.base` #182A40 | 8.46:1 | 3.0:1 | PASS | NOT VALIDATED |
 | I disabled | `text.disabled` #77899F | `surface.base` #182A40 | 4.06:1 | — | info | NOT VALIDATED |
 | I disabled | `text.disabled` #77899F | `state.disabled` #263548 | 3.48:1 | — | info | NOT VALIDATED |
 | J inverse | `text.inverse` #17283A | `text.primary` #F3F7FC | 13.93:1 | — | info | NOT VALIDATED |
@@ -282,7 +294,8 @@ Status: **PROPOZYCJE — nie zmieniają palety.** Każda wymaga decyzji Project 
 | R-05 | Light `state.focus` = `accent.primary` = `#2676D2`. Na tłach 3.76–4.56:1 (PASS 3:1), ale wobec wypełnienia akcentowego 1:1. | Pierścień fokusu przylegający do przycisku akcentowego jest niewidoczny. | Specyfikacja komponentów: pierścień z odstępem (offset) w kolorze tła; alternatywnie osobny kolor fokusu dla elementów akcentowych. |
 | R-06 | Glass Light: na najciemniejszym podłożu `text.secondary` 3.93:1 i `text.tertiary` 2.97:1 (FAIL); na `background.primary` `text.tertiary` 4.49:1 (FAIL). | Na glass w Light tylko `text.primary` ma gwarantowany kontrast AA niezależnie od podłoża. | (a) dopuścić na glass tylko `text.primary` (i tekst duży); (b) ustalić wyższe krycie/fallback dla powierzchni z tekstem drugorzędnym (`TBD-G01`, `TBD-G04`); (c) gwarantować podłoże przez blur kompozytora — niezgodne z G-3, więc niezalecane. |
 | R-07 | Glass Dark: na najjaśniejszym podłożu `text.tertiary` 4.07:1 (FAIL); `text.primary` i `text.secondary` PASS. | Na glass w Dark `text.tertiary` nie ma gwarancji AA. | jak R-06 (a)/(b) dla `text.tertiary`. |
-| R-08 | Wskazanie stanu tłem: `state.hover`/`pressed`/`selected` vs `surface.base` — Light 1.14–1.22:1, Dark 1.38–1.62:1. | Hover/pressed nie podlegają wymogowi 3:1, ale **stan selected**, jeśli jest informacją, nie może być przekazany wyłącznie subtelnym tłem (1.4.1, 1.4.11). | Specyfikacje komponentów: stan selected z dodatkowym wskaźnikiem (np. pasek `accent.primary`, ikona, pogrubienie). Paleta bez zmian. |
+| R-08 | Wskazanie stanu tłem: `state.hover`/`pressed`/`selected` vs `surface.base` — wersja 1.2: Light 1.21–1.64:1, Dark 1.38–2.42:1 (1.1: Light 1.14–1.22, Dark 1.38–1.62). | Hover/pressed nie podlegają wymogowi 3:1, ale **stan selected**, jeśli jest informacją, nie może być przekazany wyłącznie subtelnym tłem (1.4.1, 1.4.11). | Specyfikacje komponentów: stan selected z dodatkowym wskaźnikiem (pasek, ikona, pogrubienie). **Od 1.2 (D-25):** wskaźnik zaznaczenia i fokusu na powierzchniach stanów ma kolor `state.indicator` (kat. K, ≥ 3.49:1). |
+| R-10 | Wersja 1.2 (D-25): `text.secondary` na Light `state.hover` 4.29:1 i `state.pressed` 3.67:1 oraz na Dark `state.pressed` 3.72:1 (FAIL 4.5:1; w 1.1: 5.25, 4.90 i 5.56 — PASS). `text.primary` na tych stanach: ≥ 5.58:1. | Tekst drugorzędny w elemencie hover/pressed (np. opis w wierszu listy) nie spełnia AA dla zwykłego tekstu. Kontrolki P0 TuxonUI używają na tych stanach `text.primary`. | (a) w specyfikacjach komponentów: na `state.hover`/`state.pressed` tylko `text.primary`; (b) osobny token tekstu drugorzędnego na stanach; (c) świadome przyjęcie dla stanów chwilowych. |
 | R-09 | `text.disabled` (Light 3.02:1, Dark 4.06:1 na `surface.base`) — brak wymogu WCAG. | Brak naruszenia; informacyjnie. | Brak działania wymaganego. |
 
 Pozycje PASS nie wymagają decyzji, ale pozostają `NOT VALIDATED` w UI do czasu walidacji V-10.

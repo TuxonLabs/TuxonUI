@@ -117,6 +117,10 @@ set_tests_properties(tst_style PROPERTIES TIMEOUT 300)
 # Hover contract (M55.3A): the pointer stays over controls for 10 s.
 tuxonui_test(tst_style_hover COMMAND $<TARGET_FILE:tst_style> -input ${CMAKE_CURRENT_SOURCE_DIR}/style/tst_hover.qml)
 set_tests_properties(tst_style_hover PROPERTIES TIMEOUT 300)
+# State matrix: Button, ToolButton, ItemDelegate on surface.base and in a side
+# navigation, Light and Dark; distinct states and indicator contrast.
+tuxonui_test(tst_style_states COMMAND $<TARGET_FILE:tst_style> -input ${CMAKE_CURRENT_SOURCE_DIR}/style/tst_state_matrix.qml)
+set_tests_properties(tst_style_states PROPERTIES TIMEOUT 900)
 add_executable(tst_style_accessible style/tst_style_accessible.cpp)
 target_link_libraries(tst_style_accessible PRIVATE TuxonUI Qt6::Test Qt6::Qml Qt6::Quick)
 add_dependencies(tst_style_accessible TuxonUIplugin TuxonUIStyle)
@@ -125,7 +129,8 @@ add_test(NAME qmllint_style COMMAND ${CMAKE_COMMAND} --build ${CMAKE_BINARY_DIR}
 set_tests_properties(qmllint_style PROPERTIES FAIL_REGULAR_EXPRESSION "Warning|Error|warning|error")
 add_test(NAME qmllint_style_tests
     COMMAND $<TARGET_FILE:Qt6::qmllint> -I ${CMAKE_BINARY_DIR}/qml ${CMAKE_CURRENT_SOURCE_DIR}/style/tst_style.qml
-            ${CMAKE_CURRENT_SOURCE_DIR}/style/tst_hover.qml)
+            ${CMAKE_CURRENT_SOURCE_DIR}/style/tst_hover.qml
+            ${CMAKE_CURRENT_SOURCE_DIR}/style/tst_state_matrix.qml)
 set_tests_properties(qmllint_style_tests PROPERTIES FAIL_REGULAR_EXPRESSION "Warning|Error")
 # No file of the style may be a copy of a Qt style (ARCHITECTURE §6).
 add_test(NAME style_not_copied

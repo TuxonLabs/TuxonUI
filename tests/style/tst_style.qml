@@ -505,8 +505,9 @@ TestCase {
             rows.push({ tag: "normal-" + scheme, scheme: scheme, state: "normal", bg: "surface.base", fg: "text.primary", mark: "" })
             rows.push({ tag: "hover-" + scheme, scheme: scheme, state: "hover", bg: "state.hover", fg: "text.primary", mark: "" })
             rows.push({ tag: "pressed-" + scheme, scheme: scheme, state: "pressed", bg: "state.pressed", fg: "text.primary", mark: "" })
-            rows.push({ tag: "selected-" + scheme, scheme: scheme, state: "selected", bg: "state.selected", fg: "text.primary", mark: "accent.primary" })
-            rows.push({ tag: "selected-hover-" + scheme, scheme: scheme, state: "selected-hover", bg: "state.hover", fg: "text.primary", mark: "accent.primary" })
+            rows.push({ tag: "selected-" + scheme, scheme: scheme, state: "selected", bg: "state.selected", fg: "text.primary", mark: "state.indicator" })
+            rows.push({ tag: "selected-hover-" + scheme, scheme: scheme, state: "selected-hover", bg: "state.hover", fg: "text.primary", mark: "state.indicator" })
+            rows.push({ tag: "selected-pressed-" + scheme, scheme: scheme, state: "selected-pressed", bg: "state.pressed", fg: "text.primary", mark: "state.indicator" })
             rows.push({ tag: "disabled-" + scheme, scheme: scheme, state: "disabled", bg: "surface.base", fg: "text.disabled", mark: "" })
         }
         return rows
@@ -514,7 +515,8 @@ TestCase {
     function test_60_delegate(data) {
         setScheme(data.scheme)
         const item = createTemporaryObject(delegateComponent, stage, { x: 20, y: 40, highlighted: data.state.startsWith("selected") })
-        applyState(item, data.state === "selected-hover" ? "hover" : data.state)
+        const action = data.state === "selected-hover" ? "hover" : data.state === "selected-pressed" ? "pressed" : data.state
+        applyState(item, action)
         const image = grabImage(item)
         const bg = image.pixel(item.width - item.rightPadding / 2, item.height / 2)
         verifyColor(bg, tok(data.bg), "row background")
@@ -533,7 +535,7 @@ TestCase {
             report("ItemDelegate", data.state, fg, bg, ratio, 4.5)
             verify(ratio >= 4.5, "text contrast " + ratio.toFixed(2))
         }
-        releaseState(item, data.state)
+        releaseState(item, action)
     }
 
     function test_61_delegateFocusRingInside() {
@@ -542,7 +544,7 @@ TestCase {
         waitForRendering(item)
         const image = grabImage(item)
         // The ring's outer edge is the row edge: top pixel rows of the row.
-        verifyColor(image.pixel(item.width / 2, 0), tok("state.focus"), "ring at the row edge")
+        verifyColor(image.pixel(item.width / 2, 0), tok("state.indicator"), "ring at the row edge")
         verifyColor(image.pixel(item.width / 2, Theme.foundation.focus.width + Theme.foundation.focus.gap / 2), tok("surface.base"), "gap")
         // Nothing outside the row.
         verifyColor(grabImage(stage).pixel(item.x + item.width / 2, item.y - 1), tok("surface.base"), "no ring outside")

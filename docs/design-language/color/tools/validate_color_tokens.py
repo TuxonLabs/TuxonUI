@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: 2026 Michał Mazur (TuxonLabs)
 #
 # SPDX-License-Identifier: MIT
-"""Tuxon Color System 1.1 — validation helper (stdlib only, read-only).
+"""Tuxon Color System 1.2 — validation helper (stdlib only, read-only).
 
 Checks (each reported as PASS / WARNING / FAIL):
   input     the JSON and Markdown sources exist and the JSON parses
@@ -29,9 +29,12 @@ Checks (each reported as PASS / WARNING / FAIL):
             (COLOR-TOKENS.md §9) and token/HEX/ratio cells of the contrast
             matrix (COLOR-ACCESSIBILITY.md §4.1–4.2) agree with the JSON
   links     relative links and #anchors between the colour documents resolve
-  legacy    the previous version tokens/tuxon-color-tokens-1.0.json is kept:
-            it parses and passes the schema, every 1.0 token has the identical
-            value in 1.1, and TBD items removed from "pending" are closed (§6.1)
+  legacy    the previous versions tokens/tuxon-color-tokens-1.1.json and
+            tokens/tuxon-color-tokens-1.0.json are kept: they parse and pass
+            the schema; every 1.0 token has the identical value in 1.1; every
+            1.1 token has the identical value in 1.2 except the values changed
+            by decision D-25 (CHANGED_IN_CURRENT, old and new value checked);
+            TBD items removed from "pending" are closed (§6.1)
 
 Token names: the semantic name of a colour is its JSON path without a
 trailing '.value' (status.success.value -> status.success). Tables, the
@@ -43,7 +46,7 @@ colours in running text are never treated as tokens.
 Usage:
   python3 validate_color_tokens.py [--root DIR] [--matrix]
     --root DIR  directory holding COLOR-*.md, ADAPTIVE-GLASS.md,
-                tokens/tuxon-color-tokens-1.1.json and the kept 1.0 file
+                tokens/tuxon-color-tokens-1.2.json and the kept 1.1 and 1.0 files
                 (default: this tool's parent directory)
     --matrix    additionally print the contrast matrix (Markdown)
 
@@ -58,10 +61,21 @@ import re
 import sys
 from pathlib import Path
 
-JSON_REL = Path("tokens") / "tuxon-color-tokens-1.1.json"
+JSON_REL = Path("tokens") / "tuxon-color-tokens-1.2.json"
+VERSION = "1.2.0"
+PREVIOUS_REL = Path("tokens") / "tuxon-color-tokens-1.1.json"
+PREVIOUS_VERSION = "1.1.0"
 LEGACY_REL = Path("tokens") / "tuxon-color-tokens-1.0.json"
-VERSION = "1.1.0"
 LEGACY_VERSION = "1.0.0"
+# Values of the previous version changed in the current one, approved by the
+# Project Owner (decision D-25): (theme, token) -> (previous value, new value).
+# Any other change of an existing value is a FAIL.
+CHANGED_IN_CURRENT = {
+    ("light", "state.hover"): ("#E8F1FA", "#C4DDF7"),
+    ("light", "state.pressed"): ("#DCEAF8", "#ACCEF0"),
+    ("dark", "state.hover"): ("#29425F", "#365979"),
+    ("dark", "state.pressed"): ("#304B6A", "#42668A"),
+}
 SYSTEM_MD = "COLOR-SYSTEM.md"
 TOKENS_MD = "COLOR-TOKENS.md"
 GLASS_MD = "ADAPTIVE-GLASS.md"
@@ -724,7 +738,7 @@ def check_links(root, docs, rep):
 
 
 MATRIX_ROW = re.compile(
-    r"^\|\s*([A-J]) [^|]*\|\s*`([a-z.]+)`\s+(#[0-9A-Fa-f]+)\s*\|\s*`([a-z.]+)`\s+"
+    r"^\|\s*([A-K]) [^|]*\|\s*`([a-z.]+)`\s+(#[0-9A-Fa-f]+)\s*\|\s*`([a-z.]+)`\s+"
     r"(#[0-9A-Fa-f]+)\s*\|\s*([\d.]+):1\s*\|\s*([^|]+?)\s*\|\s*(PASS|FAIL|info)\s*\|")
 
 
@@ -838,6 +852,9 @@ def pairs(t):
         p.append(("accent.primary", bg, 3.0, "G component"))
     for s in ["state.hover", "state.pressed", "state.selected"]:
         p.append((s, "surface.base", 3.0, "H state indication"))
+    for bg in ["state.selected", "state.hover", "state.pressed",
+               "background.secondary", "surface.base"]:
+        p.append(("state.indicator", bg, 3.0, "K indicator"))
     p.append(("text.disabled", "surface.base", None, "I disabled"))
     p.append(("text.disabled", "state.disabled", None, "I disabled"))
     # No 'inverse surface' token exists (usage TBD); the inverted pair is
@@ -913,44 +930,69 @@ def parse_args(argv):
     return root, show_matrix
 
 
-def check_legacy(root, data, flat, docs, rep):
-    """The previous version stays available and is a subset of the current one."""
-    area = "legacy"
-    path = root / LEGACY_REL
+def load_kept(root, rel, version, rep, area):
+    """A kept earlier version: present, parses, passes the schema, right version."""
+    path = root / rel
+    label = version.rsplit(".", 1)[0]
     if not path.is_file():
-        rep.fail(area, f"{LEGACY_REL}: missing (version 1.0 must stay available)")
-        return
+        rep.fail(area, f"{rel}: missing (version {label} must stay available)")
+        return None, None
     try:
         old = load_json(path)
     except InputError as e:
         rep.fail(area, str(e))
-        return
+        return None, None
     sub = Report()
-    otok = check_schema(old, sub, str(LEGACY_REL))
+    otok = check_schema(old, sub, str(rel))
     if otok is None or sub.count("FAIL"):
-        rep.fail(area, f"{LEGACY_REL}: schema check failed")
-        return
-    if old.get("version") != LEGACY_VERSION:
-        rep.fail(area, f"{LEGACY_REL}: version {old.get('version')!r} != {LEGACY_VERSION!r}")
+        rep.fail(area, f"{rel}: schema check failed")
+        return None, None
+    if old.get("version") != version:
+        rep.fail(area, f"{rel}: version {old.get('version')!r} != {version!r}")
+    return old, otok
+
+
+def check_legacy(root, data, flat, docs, rep):
+    """Earlier versions stay available; existing values change only by decision."""
+    area = "legacy"
     if data.get("version") != VERSION:
         rep.fail(area, f"{JSON_REL}: version {data.get('version')!r} != {VERSION!r}")
-    added = []
+    legacy, ltok = load_kept(root, LEGACY_REL, LEGACY_VERSION, rep, area)
+    prev, ptok = load_kept(root, PREVIOUS_REL, PREVIOUS_VERSION, rep, area)
+    if ltok is not None and ptok is not None:
+        for t in THEMES:
+            for token, value in ltok.flat[t].items():
+                if ptok.flat[t].get(token) != value:
+                    rep.fail(area, f"{t} {token}: 1.0 value {value} != 1.1 value "
+                                   f"{ptok.flat[t].get(token)} (version 1.1 must stay unchanged)")
+    if ptok is None:
+        return
+    added, changed = [], []
     for t in THEMES:
-        for token, value in otok.flat[t].items():
-            if flat[t].get(token) != value:
-                rep.fail(area, f"{t} {token}: 1.0 value {value} != 1.1 value "
-                               f"{flat[t].get(token)} (existing values must not change)")
-        added += [f"{t} {k} {v}" for k, v in flat[t].items() if k not in otok.flat[t]]
-    old_ids = {e.get("id") for e in old.get("pending", []) if isinstance(e, dict)}
+        for token, value in ptok.flat[t].items():
+            now = flat[t].get(token)
+            allowed = CHANGED_IN_CURRENT.get((t, token))
+            if allowed is not None:
+                if (value, now) != allowed:
+                    rep.fail(area, f"{t} {token}: 1.1 {value} -> 1.2 {now}, decision D-25 "
+                                   f"approves {allowed[0]} -> {allowed[1]}")
+                else:
+                    changed.append(f"{t} {token} {value}->{now}")
+            elif now != value:
+                rep.fail(area, f"{t} {token}: 1.1 value {value} != 1.2 value {now} "
+                               "(existing values must not change)")
+        added += [f"{t} {k} {v}" for k, v in flat[t].items() if k not in ptok.flat[t]]
+    old_ids = {e.get("id") for e in prev.get("pending", []) if isinstance(e, dict)}
     new_ids = {e.get("id") for e in data.get("pending", []) if isinstance(e, dict)}
     closed_ids = {c[0] for c in parse_tbd_closed(docs[SYSTEM_MD])}
     for i in sorted(new_ids - old_ids):
-        rep.fail(area, f"{i}: pending in 1.1 but not in 1.0 (new items need a decision record)")
+        rep.fail(area, f"{i}: pending in 1.2 but not in 1.1 (new items need a decision record)")
     for i in sorted((old_ids - new_ids) - closed_ids):
-        rep.fail(area, f"{i}: removed from pending in 1.1 but not closed in {SYSTEM_MD} §6.1")
+        rep.fail(area, f"{i}: removed from pending in 1.2 but not closed in {SYSTEM_MD} §6.1")
     if not rep.area_failed(area):
-        rep.ok(area, f"{LEGACY_REL} kept (schema PASS, version {LEGACY_VERSION}); every 1.0 "
-                     f"value identical in 1.1; added in 1.1: {'; '.join(added) or 'none'}")
+        rep.ok(area, f"{LEGACY_REL} and {PREVIOUS_REL} kept (schema PASS); every 1.0 value "
+                     f"identical in 1.1; changed in 1.2 (D-25): {'; '.join(changed) or 'none'}; "
+                     f"added in 1.2: {'; '.join(added) or 'none'}")
 
 
 def run(root, show_matrix=False):

@@ -34,7 +34,7 @@ int main(int argc, char **argv)
 | `ToolButton` | płaski, kwadratowy dla samej ikony; przycisk z samą ikoną pokazuje `text` w dymku i ma go jako nazwę dostępności |
 | `TextField` | powierzchnia inset; fokus edycji; pierścień przy fokusie z klawiatury; obramowanie `status.error`, gdy walidator odrzuca tekst |
 | `ScrollBar`, `ScrollView` | pasek widoczny, gdy treść się nie mieści; uchwyt pogrubia się po wskazaniu |
-| `ItemDelegate` | wiersz listy; bieżący lub zaznaczony ma tło `state.selected` i pasek akcentu |
+| `ItemDelegate` | wiersz listy; bieżący lub zaznaczony ma tło `state.selected` i pasek zaznaczenia `state.indicator`; pierścień fokusu wewnątrz wiersza także `state.indicator` |
 | `ToolTip` | `surface.overlay`, rola `caption` |
 | `Popup` | `surface.overlay`, obramowanie, promień `radius.card`; popup modalny nie przyciemnia tła (TBD-C04) |
 
@@ -48,6 +48,7 @@ Właściwości o nazwach zaczynających się od `_tuxon` są wewnętrzne i nie n
 - Wymiary są minimalne, a nie stałe: kontrolka rośnie z tekstem (`Theme.textScale`) i ze skalą Qt.
 - `Theme.reducedMotion` wyłącza przejścia kolorów i animacje popupów.
 - Podświetlenie hover jest osobną warstwą nad stanem spoczynkowym; animowane jest tylko jej krycie (wejście `motion.fast`, wyjście `motion.normal`), a warstwa pressed jest natychmiastowa. Kontrakt sprawdza `tests/style/tst_hover.qml` (m.in. wskaźnik nad kontrolką przez 10 s).
+- Rozróżnialność stanów normal / hover / pressed / selected / focused / disabled i kontrast wskaźników (≥ 3:1) sprawdza macierz `tests/style/tst_state_matrix.qml` (Button, ToolButton, ItemDelegate na `surface.base` i w nawigacji, Light i Dark).
 - Zmiana motywu działa na żywo, bez ponownego tworzenia kontrolek.
 - Styl jest napisany od podstaw na `QtQuick.Templates`. Nie kopiuje stylów Qt (sprawdza to `tools/check_style_not_copied.py`) i nie zależy od KDE, Plasmy, GTK ani Wayfire.
 
