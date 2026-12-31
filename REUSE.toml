@@ -18,6 +18,12 @@ path = "docs/design-language/color/tokens/*.json"
 SPDX-FileCopyrightText = "2026 Michał Mazur (TuxonLabs)"
 SPDX-License-Identifier = "MIT"
 
+# Foundation Tokens. JSON cannot contain comments.
+[[annotations]]
+path = "docs/design-language/foundation/*.json"
+SPDX-FileCopyrightText = "2026 Michał Mazur (TuxonLabs)"
+SPDX-License-Identifier = "MIT"
+
 # Configuration.
 [[annotations]]
 path = ".gitignore"

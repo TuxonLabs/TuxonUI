@@ -1,0 +1,105 @@
+# SPDX-FileCopyrightText: 2026 Michał Mazur (TuxonLabs)
+#
+# SPDX-License-Identifier: MIT
+
+# --- generated tokens (stage 1: validation, stage 2: C++ emitter) ---------------
+set(TOKENS_TOOL ${PROJECT_SOURCE_DIR}/tools/tokens)
+set(GEN_DIR ${CMAKE_CURRENT_BINARY_DIR}/gen)
+set(GEN_HEADER ${GEN_DIR}/tuxonui_tokens_gen.h)
+add_custom_command(OUTPUT ${GEN_HEADER}
+    COMMAND Python3::Interpreter -I -B ${TOKENS_TOOL}/generate_tokens.py
+            --colors ${TUXONUI_COLOR_TOKENS} --foundation ${TUXONUI_FOUNDATION_TOKENS}
+            --emitter cpp --output ${GEN_HEADER}
+    DEPENDS ${TOKENS_TOOL}/generate_tokens.py ${TOKENS_TOOL}/tuxon_tokens/__init__.py
+            ${TOKENS_TOOL}/tuxon_tokens/model.py ${TOKENS_TOOL}/tuxon_tokens/emit_cpp.py
+            ${TUXONUI_COLOR_TOKENS} ${TUXONUI_FOUNDATION_TOKENS}
+    COMMENT "Generating TuxonUI tokens" VERBATIM)
+
+configure_file(include/TuxonUI/version.h.in ${CMAKE_CURRENT_BINARY_DIR}/include/TuxonUI/version.h @ONLY)
+
+set(PUBLIC_HEADERS
+    include/TuxonUI/global.h
+    include/TuxonUI/appearancesource.h
+    include/TuxonUI/effectssource.h
+    include/TuxonUI/runtime.h
+    ${CMAKE_CURRENT_BINARY_DIR}/include/TuxonUI/version.h)
+
+set(QML_OUT ${CMAKE_BINARY_DIR}/qml)
+
+# Plugins in <qmldir>/Tuxon/UI must find libTuxonUI in <libdir> of a private prefix.
+file(RELATIVE_PATH PLUGIN_TO_LIB /${TUXONUI_QML_INSTALL_DIR}/Tuxon/UI /${CMAKE_INSTALL_LIBDIR})
+
+qt_add_qml_module(TuxonUI
+    URI Tuxon.UI
+    VERSION 1.0
+    SHARED
+    OUTPUT_DIRECTORY ${QML_OUT}/Tuxon/UI
+    PLUGIN_TARGET TuxonUIplugin
+    SOURCES
+        ${PUBLIC_HEADERS}
+        ${GEN_HEADER}
+        core/internal.h
+        core/api.cpp
+        core/resolver.h core/resolver.cpp
+        core/portalsettingssource.h core/portalsettingssource.cpp
+        core/stylehintssource.h core/stylehintssource.cpp
+        core/effectsresolver.h core/effectsresolver.cpp
+        core/fontselection.h core/fontselection.cpp
+        core/themeruntime.h core/themeruntime.cpp
+        qml/qmltheme.h qml/qmltheme.cpp
+        qml/qmltypography.h qml/qmltypography.cpp
+        qml/qmleffects.h qml/qmleffects.cpp
+        qml/iconitem.h qml/iconitem.cpp
+    QML_FILES
+        qml/Surface.qml
+        qml/FocusIndicator.qml
+        qml/Separator.qml
+    DEPENDENCIES QtQuick)
+
+target_compile_definitions(TuxonUI PRIVATE TUXONUI_LIBRARY QT_NO_CAST_FROM_ASCII)
+target_include_directories(TuxonUI
+    PUBLIC
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/include>
+        $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
+    PRIVATE ${GEN_DIR} core qml)
+target_link_libraries(TuxonUI
+    PUBLIC Qt6::Core Qt6::Gui
+    PRIVATE Qt6::Qml Qt6::Quick Qt6::DBus)
+set_target_properties(TuxonUI PROPERTIES
+    VERSION ${PROJECT_VERSION}
+    SOVERSION 0
+    CXX_VISIBILITY_PRESET hidden
+    VISIBILITY_INLINES_HIDDEN ON)
+# Report how many bindings qmlcachegen compiles to C++ (.aotstats next to the generated code).
+set_target_properties(TuxonUI PROPERTIES QT_QMLCACHEGEN_ARGUMENTS "--verbose")
+set_target_properties(TuxonUIplugin PROPERTIES
+    INSTALL_RPATH "$ORIGIN/${PLUGIN_TO_LIB}")
+target_include_directories(TuxonUIplugin PRIVATE ${GEN_DIR} core qml)
+
+# --- install ---------------------------------------------------------------
+include(CMakePackageConfigHelpers)
+install(TARGETS TuxonUI EXPORT TuxonUITargets
+    LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+    INCLUDES DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+install(TARGETS TuxonUIplugin LIBRARY DESTINATION ${TUXONUI_QML_INSTALL_DIR}/Tuxon/UI)
+install(FILES ${QML_OUT}/Tuxon/UI/qmldir ${QML_OUT}/Tuxon/UI/TuxonUI.qmltypes
+    DESTINATION ${TUXONUI_QML_INSTALL_DIR}/Tuxon/UI)
+# Sources of the compiled QML, as listed in qmldir, for qmllint and qmlls of
+# consumers. At run time the compiled copies are used ("prefer" in qmldir).
+install(FILES qml/Surface.qml qml/FocusIndicator.qml qml/Separator.qml
+    DESTINATION ${TUXONUI_QML_INSTALL_DIR}/Tuxon/UI/qml)
+install(FILES ${PUBLIC_HEADERS} DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/TuxonUI)
+install(FILES ${TUXONUI_COLOR_TOKENS} ${TUXONUI_FOUNDATION_TOKENS}
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/tuxonui/tokens)
+
+set(CONFIG_DIR ${CMAKE_INSTALL_LIBDIR}/cmake/TuxonUI)
+install(EXPORT TuxonUITargets NAMESPACE TuxonUI:: DESTINATION ${CONFIG_DIR})
+configure_package_config_file(${PROJECT_SOURCE_DIR}/cmake/TuxonUIConfig.cmake.in
+    ${CMAKE_CURRENT_BINARY_DIR}/TuxonUIConfig.cmake INSTALL_DESTINATION ${CONFIG_DIR}
+    PATH_VARS TUXONUI_QML_INSTALL_DIR)
+# 0.x: only the same minor version is compatible (ARCHITECTURE §5.3).
+write_basic_package_version_file(${CMAKE_CURRENT_BINARY_DIR}/TuxonUIConfigVersion.cmake
+    COMPATIBILITY SameMinorVersion)
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/TuxonUIConfig.cmake ${CMAKE_CURRENT_BINARY_DIR}/TuxonUIConfigVersion.cmake
+    DESTINATION ${CONFIG_DIR})

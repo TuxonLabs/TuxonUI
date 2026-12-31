@@ -27,7 +27,7 @@ Moduły:
 
 | ID | Kryterium |
 |---|---|
-| K-01 | Wyłącznie tokeny semantyczne: brak literałów kolorów, `Qt.rgba`, `Qt.lighter` i podobnych (Color System D-5, D-6); sprawdza test statyczny |
+| K-01 | Wyłącznie tokeny semantyczne: brak literałów kolorów, `Qt.rgba`, `Qt.lighter` i podobnych (Color System D-5, D-6); sprawdza test statyczny. Jedyny wyjątek: `"transparent"` jako techniczne oznaczenie braku wypełnienia ([FOUNDATION-API §5](../library/FOUNDATION-API.md#5-rozstrzygnięcia-project-ownera-2026-12-31-odbiór-m552), decyzja PO z 2026-12-31) |
 | K-02 | Poprawny wygląd w Light i Dark; przełączenie w locie bez ostrzeżeń i `undefined` |
 | K-03 | Stany disabled, hovered, pressed, focused (i checked lub selected, jeśli dotyczy) są rozróżnialne nie tylko kolorem |
 | K-04 | Obsługa klawiaturą zgodna z semantyką Templates; `FocusIndicator` przy `visualFocus` |

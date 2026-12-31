@@ -12,9 +12,9 @@ Dokument opisuje zasady projektu. Nie jest poradą prawną, a w razie rozbieżno
 | Dokumentacja i specyfikacje | `CC-BY-4.0` | w repozytorium |
 | Narzędzia i konfiguracja repozytorium (walidator, jego testy, `.gitignore`) | `MIT` | w repozytorium; uzupełnienie PO z 2026-12-30 |
 | Przykłady kodu | `MIT` | na razie tylko w dokumentach (§2) |
-| Aplikacje demonstracyjne | `MIT` | jeszcze nie istnieją |
-| Biblioteka komponentów QML | `LGPL-3.0-or-later` | jeszcze nie istnieje (M55) |
-| Kod C++ biblioteki | `LGPL-3.0-or-later` | jeszcze nie istnieje (M55) |
+| Aplikacje demonstracyjne | `MIT` | `examples/foundation-demo` (M55.2) |
+| Biblioteka komponentów QML | `LGPL-3.0-or-later` | `src/` (M55.2: fundamenty) |
+| Kod C++ biblioteki | `LGPL-3.0-or-later` | `src/` (M55.2) |
 | Styl Qt Quick Controls 2 | `LGPL-3.0-or-later` | jeszcze nie istnieje (M55) |
 
 **Właściciel praw** do własnych materiałów: **Michał Mazur (TuxonLabs)**. TuxonLabs jest marką i planowaną nazwą przyszłej organizacji, a dziś nie jest odrębnym podmiotem prawnym. Oznaczenie nie obejmuje materiałów zewnętrznych.
@@ -55,7 +55,7 @@ Stosujemy [REUSE 3.3](https://reuse.software/spec-3.3/). Każdy plik ma właści
 2. **Bez nagłówka** są pliki, które nie mogą mieć komentarzy (JSON), oraz dokumenty Markdown. Opisuje je [`REUSE.toml`](../REUSE.toml). Dla pojedynczego pliku binarnego można użyć `nazwa.rozszerzenie.license`.
 3. **Rok** to rok powstania pliku. Nie wpisuje się nieznanych dat ani autorów.
 4. **Nowy typ pliku** wymaga nowej, wąskiej reguły. Reguły dla całego repozytorium celowo nie ma, żeby nie objęła cudzych materiałów.
-5. **Pierwszy plik biblioteki (M55)** musi wejść razem z `LICENSES/LGPL-3.0-or-later.txt` i tekstem GPL 3.0, bez którego LGPL jest niepełna. Teraz ich nie ma, bo REUSE zabrania trzymać w `LICENSES/` licencji, których nie używa żaden plik (decyzja PO z 2026-12-30). FAQ REUSE opisuje, jak uniknąć zgłoszenia nieużywanej GPL; wybór rozwiązania należy do PO.
+5. **Pierwszy plik biblioteki (M55.2)** wchodzi razem z `LICENSES/LGPL-3.0-or-later.txt` i pełnym tekstem GPL 3.0 w `COPYING`, bez którego LGPL jest niepełna (D14). REUSE 3.3 traktuje `COPYING` jako plik licencji, więc nieużywana GPL nie trafia do `LICENSES/`.
 6. **Cytowane noty** o prawach autorskich trzeba osłonić znacznikami `REUSE-IgnoreStart` i `REUSE-IgnoreEnd` albo regułą `override`. Inaczej narzędzia uznają je za noty tego pliku.
 
 ## 4. Materiały zewnętrzne

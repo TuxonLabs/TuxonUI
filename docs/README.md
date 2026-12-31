@@ -5,6 +5,7 @@ This directory holds the design and engineering documentation of TuxonUI. Areas 
 | Area | Purpose | Status |
 |---|---|---|
 | `architecture/` | library architecture: module layout, QML/C++ split, Qt Quick Controls 2 style, components, packaging, roadmap | active (M55: architecture approved; M55.1 closed, M55.2 approved) |
+| `library/` | API of the implemented library and state-to-token mapping (in Polish) | active (M55.2, awaiting acceptance) |
 | `design-language/` | Tuxon Design Language (TDL): design tokens, colour, typography, spacing, radii, surfaces, elevation, motion, states, effect quality levels, accessibility rules | active (colour: Color System 1.1; foundation tokens and Typography System 1.0 — approved; Visual Baseline 1.0 — proposal; components: Launcher A concept) |
 | `audits/` | reports on completed documentation and design tasks: what was produced, how it was checked, open decisions | active |
 | `research/` | audits and analyses of existing projects and of the current TDE UI that inform decisions; organised per milestone | no documents at present |

@@ -14,7 +14,7 @@ Powiązane:
 | wartości | **ZATWIERDZONE**; ruch jako **WARTOŚĆ ROBOCZA** |
 | nazwy grup `space`, `radius`, `size`, `type`, `typeWeight`, `typeLineHeight`; ścieżka pliku | **ZATWIERDZONE** |
 | ścieżki `border.width`, `focus.width`, `focus.gap`, `motion.fast`, `motion.normal`; reguły walidacji (§5) | specyfikacja wykonawcza, zgodna z zatwierdzonymi wartościami |
-| plik JSON | powstaje w M55.2 |
+| plik JSON | [`tuxon-foundation-tokens-1.0.json`](tuxon-foundation-tokens-1.0.json) (M55.2); walidator [`tools/validate_foundation_tokens.py`](tools/validate_foundation_tokens.py) |
 
 ## 1. Cel i granice
 
@@ -134,6 +134,6 @@ Walidację wykona narzędzie na licencji MIT, rozszerzające istniejący walidat
 
 | Pozycja | Kiedy |
 |---|---|
-| plik JSON, reguła REUSE, walidator | M55.2 |
+| plik JSON, reguła REUSE, walidator | wykonane w M55.2 |
 | ocena wymiarów, wag i interlinii | Gallery; zmiana wartości wymaga decyzji Project Ownera |
 | końcowe wartości ruchu | po ocenie w Gallery i decyzji Project Ownera |
