@@ -26,17 +26,22 @@ from pathlib import Path
 TOOLS = Path(__file__).resolve().parent
 COLOR_DIR = TOOLS.parent
 VALIDATOR = TOOLS / "validate_color_tokens.py"
-JSON_REL = Path("tokens") / "tuxon-color-tokens-1.0.json"
+JSON_REL = Path("tokens") / "tuxon-color-tokens-1.1.json"
+LEGACY_REL = Path("tokens") / "tuxon-color-tokens-1.0.json"
 # SHA-256 of the canonical semantic palette ("theme:token=HEX" lines, sorted),
-# computed from the values approved by the Project Owner (79 entries).
+# computed from the values approved by the Project Owner.
 # This is a regression guard, NOT a second source of token definitions: the
 # JSON stays the source of truth. Changing any colour requires a Project
-# Owner decision; only then may this digest be updated.
+# Owner decision; only then may a digest be updated.
+# Version 1.0 (79 entries) is kept unchanged; its digest must never change.
 APPROVED_PALETTE_SHA256 = "3cbdb655eb787af45c90c474cfc3d87ec8d370ae68358dbf519c3009b3740793"
 APPROVED_PALETTE_SIZE = 79
+# Version 1.1 (82 entries): 1.0 plus the three values of decision D-24.
+APPROVED_PALETTE_11_SHA256 = "c6f158741270205284d2d5c219b3e42e12b9b5f6b09ac292a2670c2ee8e2ebb1"
+APPROVED_PALETTE_11_SIZE = 82
 
 SOURCES = ["COLOR-SYSTEM.md", "COLOR-TOKENS.md", "ADAPTIVE-GLASS.md",
-           "COLOR-ACCESSIBILITY.md", str(JSON_REL)]
+           "COLOR-ACCESSIBILITY.md", str(JSON_REL), str(LEGACY_REL)]
 
 
 def digest():
@@ -123,8 +128,10 @@ class ValidatorTests(unittest.TestCase):
         code, out = self.fx.run()
         self.assertEqual(code, 0, out)
         self.assertIn("FAIL=0", out)
-        self.assertIn("17 TBD ids", out)
-        self.assertIn("JSON tokens: light=40 dark=39", out)
+        self.assertIn("14 TBD ids", out)
+        self.assertIn("3 closed in §6.1", out)
+        self.assertIn("JSON tokens: light=41 dark=41", out)
+        self.assertIn("PASS    [legacy]", out)
         self.assertIn("WARNING=0", out)
 
     def test_01b_real_repository_files(self):
@@ -175,18 +182,24 @@ class ValidatorTests(unittest.TestCase):
         self.assertFail(out, "light text.secondary: missing in JSON")
 
     def test_03b_unexpected_token(self):
-        self.fx.edit_json(lambda d: d["themes"]["dark"]["colors"]["accent"].update(strong="#185FA8"))
+        # JSON has a value that the documentation marks as missing
+        self.fx.replace("COLOR-TOKENS.md", "| `accent.strong` | `#185FA8` | `#65B4F5` |",
+                        "| `accent.strong` | `#185FA8` | — (`TBD-C01`) |")
         code, out = self.fx.run()
         self.assertEqual(code, 1, out)
         self.assertFail(out, "dark accent.strong: present in JSON")
 
+    def test_03b2_token_not_in_docs(self):
+        self.fx.edit_json(lambda d: d["themes"]["dark"]["colors"]["accent"].update(extra="#185FA8"))
+        code, out = self.fx.run()
+        self.assertEqual(code, 1, out)
+        self.assertFail(out, "dark accent.extra: unexpected token")
+
     def test_03c_asymmetric_token_without_tbd_coverage(self):
-        def drop(d):
-            for e in d["pending"]:
-                if e["id"] == "TBD-C03":
-                    e.pop("relatedTokens")
-                    e.pop("missingIn")
-        self.fx.edit_json(drop)
+        # TBD-C03 is closed (§6.1), so it can no longer cover a missing value
+        self.fx.edit_json(lambda d: d["themes"]["light"]["colors"]["accent"].pop("pressed"))
+        self.fx.replace("COLOR-TOKENS.md", "| `accent.pressed` | `#185FA8` |",
+                        "| `accent.pressed` | — (`TBD-C03`) |")
         code, out = self.fx.run()
         self.assertEqual(code, 1, out)
         self.assertFail(out, "accent.pressed: present only in dark")
@@ -283,7 +296,8 @@ class ValidatorTests(unittest.TestCase):
 
     # 8 ------------------------------------------------------------------
     def test_08_duplicate_tbd_id_in_json(self):
-        self.fx.edit_json(lambda d: d["pending"].append(dict(d["pending"][7])))
+        self.fx.edit_json(lambda d: d["pending"].append(
+            dict([e for e in d["pending"] if e["id"] == "TBD-G01"][0])))
         code, out = self.fx.run()
         self.assertEqual(code, 1, out)
         self.assertFail(out, "JSON pending: TBD-G01 listed 2 times")
@@ -329,7 +343,7 @@ class ValidatorTests(unittest.TestCase):
         self.assertFail(out, "docs 4.26:1 PASS, calculated 4.26:1 FAIL")
 
     def test_09d_token_count_table_mismatch(self):
-        self.fx.replace("COLOR-TOKENS.md", "| Dark Elegant | 37 | 2 | 39 |",
+        self.fx.replace("COLOR-TOKENS.md", "| Dark Elegant | 39 | 2 | 41 |",
                         "| Dark Elegant | 38 | 2 | 40 |")
         code, out = self.fx.run()
         self.assertEqual(code, 1, out)
@@ -430,8 +444,9 @@ class ValidatorTests(unittest.TestCase):
         self.assertIn("object holds only 'value'", out)
 
     # 13 — palette preservation ------------------------------------------
-    def test_13_approved_palette_preserved(self):
-        d = json.loads((COLOR_DIR / JSON_REL).read_text(encoding="utf-8"))
+    @staticmethod
+    def palette_lines(rel):
+        d = json.loads((COLOR_DIR / rel).read_text(encoding="utf-8"))
 
         def walk(node, path, out):
             for k, v in node.items():
@@ -447,28 +462,49 @@ class ValidatorTests(unittest.TestCase):
             for g, node in d["themes"][t]["colors"].items():
                 walk(node, g, flat)
             lines += [f"{t}:{k}={v}" for k, v in sorted(flat.items())]
+        return lines
+
+    def test_13_approved_palette_preserved(self):
+        lines = self.palette_lines(LEGACY_REL)
         self.assertEqual(len(lines), APPROVED_PALETTE_SIZE)
         self.assertEqual(hashlib.sha256("\n".join(lines).encode()).hexdigest(),
                          APPROVED_PALETTE_SHA256,
-                         "approved palette changed — requires a Project Owner decision")
+                         "approved 1.0 palette changed — version 1.0 must stay unchanged")
+
+    def test_13a_approved_palette_11(self):
+        lines = self.palette_lines(JSON_REL)
+        self.assertEqual(len(lines), APPROVED_PALETTE_11_SIZE)
+        self.assertEqual(hashlib.sha256("\n".join(lines).encode()).hexdigest(),
+                         APPROVED_PALETTE_11_SHA256,
+                         "approved 1.1 palette changed — requires a Project Owner decision")
+        added = sorted(set(lines) - set(self.palette_lines(LEGACY_REL)))
+        self.assertEqual(added, ["dark:accent.bright=#55A9EF", "dark:accent.strong=#65B4F5",
+                                 "light:accent.pressed=#185FA8"])
 
     def test_13b_codex_report_values_not_present(self):
+        old = json.loads((COLOR_DIR / LEGACY_REL).read_text(encoding="utf-8"))
+        self.assertNotIn("pressed", old["themes"]["light"]["colors"]["accent"])  # 1.0 kept
         d = json.loads((COLOR_DIR / JSON_REL).read_text(encoding="utf-8"))
         light, dark = d["themes"]["light"]["colors"], d["themes"]["dark"]["colors"]
         self.assertEqual(light["accent"]["hover"], "#1F6FC1")
-        self.assertNotIn("pressed", light["accent"])  # TBD-C03
+        self.assertEqual(light["accent"]["pressed"], "#185FA8")  # D-24
         self.assertEqual(dark["accent"]["hover"], "#55A9EF")
-        text = (COLOR_DIR / JSON_REL).read_text(encoding="utf-8")
-        for wrong in ("#2F86D8", "#1F68BD", "#49A8F0"):
-            self.assertNotIn(wrong, text)
+        for rel in (JSON_REL, LEGACY_REL):
+            text = (COLOR_DIR / rel).read_text(encoding="utf-8")
+            for wrong in ("#2F86D8", "#1F68BD", "#49A8F0"):
+                self.assertNotIn(wrong, text)
 
     # 14 — TBD manifest details and links ---------------------------------
-    def test_14_all_17_tbd_ids_in_both_sources(self):
+    def test_14_all_14_open_tbd_ids_in_both_sources(self):
         d = json.loads((COLOR_DIR / JSON_REL).read_text(encoding="utf-8"))
         ids = [e["id"] for e in d["pending"]]
-        md = (COLOR_DIR / "COLOR-SYSTEM.md").read_text(encoding="utf-8").split("## 6.")[1]
-        doc_ids = re.findall(r"^\| `(TBD-[A-Z]\d{2})` \|", md, re.M)
-        self.assertEqual(len(ids), 17)
+        text = (COLOR_DIR / "COLOR-SYSTEM.md").read_text(encoding="utf-8")
+        md = re.split(r"^## 6\.", text, flags=re.M)[1]
+        md_open, md_closed = re.split(r"^### 6\.1", md, flags=re.M)
+        doc_ids = re.findall(r"^\| `(TBD-[A-Z]\d{2})` \|", md_open, re.M)
+        closed = re.findall(r"^\| `(TBD-[A-Z]\d{2})` \|", md_closed.split("\n## ")[0], re.M)
+        self.assertEqual(closed, ["TBD-C01", "TBD-C02", "TBD-C03"])
+        self.assertEqual(len(ids), 14)
         self.assertEqual(ids, doc_ids)
         self.assertTrue(all(e["status"] == "TBD" for e in d["pending"]))
 
@@ -511,6 +547,50 @@ class ValidatorTests(unittest.TestCase):
         self.assertFail(out, "anchor '#33-zly-anchor", "link target 'COLOR-SYSTEMX.md' not found")
 
     # 11 -----------------------------------------------------------------
+    # 15 — Color System 1.1: kept 1.0 artefact and closed TBD items ------
+    def test_15_legacy_file_missing(self):
+        (self.fx.root / LEGACY_REL).unlink()
+        code, out = self.fx.run()
+        self.assertEqual(code, 1, out)
+        self.assertFail(out, "version 1.0 must stay available")
+
+    def test_15b_existing_value_changed_in_11(self):
+        self.fx.edit_json(lambda d: d["themes"]["light"]["colors"]["accent"].update(primary="#2676D3"))
+        self.fx.replace("COLOR-TOKENS.md", "| `accent.primary` | `#2676D2` |",
+                        "| `accent.primary` | `#2676D3` |")
+        code, out = self.fx.run()
+        self.assertEqual(code, 1, out)
+        self.assertFail(out, "light accent.primary: 1.0 value #2676D2 != 1.1 value #2676D3")
+
+    def test_15c_closed_item_still_pending(self):
+        old = json.loads((self.fx.root / LEGACY_REL).read_text(encoding="utf-8"))
+        c01 = [e for e in old["pending"] if e["id"] == "TBD-C01"][0]
+        self.fx.edit_json(lambda d: d["pending"].append(c01))
+        code, out = self.fx.run()
+        self.assertEqual(code, 1, out)
+        self.assertFail(out, "TBD-C01: closed in COLOR-SYSTEM.md §6.1 but still in JSON pending")
+
+    def test_15d_item_removed_without_closing(self):
+        self.fx.edit_json(lambda d: d.update(pending=[e for e in d["pending"]
+                                                      if e["id"] != "TBD-C04"]))
+        self.fx.replace("COLOR-SYSTEM.md", "| `TBD-C04` |", "| `TBD-X04` |")
+        code, out = self.fx.run()
+        self.assertEqual(code, 1, out)
+        self.assertFail(out, "TBD-C04: removed from pending in 1.1 but not closed")
+
+    def test_15e_closing_decision_must_exist(self):
+        self.fx.replace("COLOR-SYSTEM.md", "| 2026-12-31, wersja 1.1 | D-24: Dark `#65B4F5` |",
+                        "| 2026-12-31, wersja 1.1 | D-99: Dark `#65B4F5` |")
+        code, out = self.fx.run()
+        self.assertEqual(code, 1, out)
+        self.assertFail(out, "TBD-C01: closing decision")
+
+    def test_15f_legacy_version_label(self):
+        self.fx.edit_json(lambda d: d.update(version="1.0.0"))
+        code, out = self.fx.run()
+        self.assertEqual(code, 1, out)
+        self.assertFail(out, "version '1.0.0' != '1.1.0'")
+
     def test_11_missing_json_file(self):
         (self.fx.root / JSON_REL).unlink()
         code, out = self.fx.run()

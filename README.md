@@ -46,7 +46,7 @@ The **Tuxon Design Language (TDL)** is the technology-independent visual standar
 See [`docs/`](docs/README.md). Completed so far:
 
 - [Visual Consistency Principle](docs/design-language/VISUAL-CONSISTENCY-PRINCIPLE.md) (`D-VC-01`) — the binding, ecosystem-wide principle of visual consistency (in Polish)
-- [Tuxon Color System 1.0](docs/design-language/color/COLOR-SYSTEM.md) — colour architecture, tokens (JSON source of truth), Adaptive Glass, system colour scheme, accessibility (in Polish)
+- [Tuxon Color System 1.1](docs/design-language/color/COLOR-SYSTEM.md) — colour architecture, tokens (JSON source of truth), Adaptive Glass, system colour scheme, accessibility (in Polish)
 - [Launcher A — App Center](docs/design-language/components/LAUNCHER-APP-CENTER.md) — concept document for the Tuxon Launcher, variant A (App Center), with approved decisions on placement, size and column proportions (synchronised with the Launcher A acceptance in Tuxon Desktop) and a list of open questions. Not yet an approved component specification (in Polish)
 
 ## Contributing

@@ -1,9 +1,9 @@
 # Adaptive Glass — specyfikacja 1.0
 
-**Część:** [Tuxon Color System 1.0](COLOR-SYSTEM.md)
+**Część:** [Tuxon Color System 1.1](COLOR-SYSTEM.md)
 **Status:** zasady i kontrakt wariantów **ZATWIERDZONE** (D-17, D-18); wartości `glass.surface` i `glass.border` **WSTĘPNIE ZATWIERDZONE** (baza); pozostałe parametry `TBD`
 **Data dokumentu:** 2026-12-18 (konsolidacja F-03: 2026-12-18)
-**Źródło wartości:** [tokens/tuxon-color-tokens-1.0.json](tokens/tuxon-color-tokens-1.0.json) — grupa `glass` (D-15)
+**Źródło wartości:** [tokens/tuxon-color-tokens-1.1.json](tokens/tuxon-color-tokens-1.1.json) — grupa `glass` (D-15); wartości glass są identyczne w wersji 1.0
 
 ## 1. Czym jest Adaptive Glass
 

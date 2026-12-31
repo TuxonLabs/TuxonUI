@@ -1,17 +1,18 @@
-# Tuxon Color System 1.0 — specyfikacja
+# Tuxon Color System 1.1 — specyfikacja
 
 **Obszar:** Tuxon Design Language (TDL) → kolor
-**Wersja:** 1.0
+**Wersja:** 1.1 (2026-12-31: uzupełnienie trzech tokenów akcentu, D-24); wersja 1.0: 2026-12-18
 **Status:** zatwierdzone przez Project Ownera (wartości, zasady, struktura JSON, kontrakt Adaptive Glass, kontrakt trybów); kwestie otwarte oznaczone `TBD`
 **Data dokumentu:** 2026-12-18 (konsolidacja F-02 / F-03 / F-06: 2026-12-18)
 **Charakter:** formalizacja decyzji projektowych podjętych przez Project Ownera. Dokument nie wprowadza nowych kolorów, tokenów ani decyzji.
 
-## Dokumenty Color System 1.0
+## Dokumenty Color System 1.1
 
 | Dokument | Zawartość |
 |---|---|
 | **COLOR-SYSTEM.md** (ten plik) | architektura, format JSON i mapowanie na QML, kontrakt trybów motywu, lista kwestii otwartych |
-| [tokens/tuxon-color-tokens-1.0.json](tokens/tuxon-color-tokens-1.0.json) | **źródło prawdy** definicji kolorów (D-15) i maszynowy manifest TBD |
+| [tokens/tuxon-color-tokens-1.1.json](tokens/tuxon-color-tokens-1.1.json) | **źródło prawdy** definicji kolorów (D-15) i maszynowy manifest TBD (wersja 1.1.0) |
+| [tokens/tuxon-color-tokens-1.0.json](tokens/tuxon-color-tokens-1.0.json) | artefakt wersji 1.0.0, **zachowany bez zmian** dla dotychczasowych konsumentów; wszystkie jego wartości występują identycznie w 1.1 (sprawdza walidator) |
 | [COLOR-TOKENS.md](COLOR-TOKENS.md) | tabele tokenów Modern Light i Dark Elegant (prezentacja wartości z JSON) |
 | [ADAPTIVE-GLASS.md](ADAPTIVE-GLASS.md) | Adaptive Glass: wartości alfa, kontrakt Opaque / Tinted / Full Glass, rozstrzyganie efektów |
 | [COLOR-ACCESSIBILITY.md](COLOR-ACCESSIBILITY.md) | wymagania WCAG 2.2 AA, macierz walidacji, wyniki obliczeń |
@@ -36,7 +37,7 @@ Kierunek wizualny — **Clean Modern + Soft Glass** — jest ustalony. Color Sys
 
 ## 2. Decyzje zatwierdzone
 
-Poniższe decyzje są obowiązujące (status: **ZATWIERDZONE**). D-14…D-22 zostały zatwierdzone przez Project Ownera na etapie konsolidacji (findingi F-02, F-03, F-06 audytu Codexa); D-23 — przy rozstrzyganiu sprzężenia zwrotnego portalu (`TBD-M01`).
+Poniższe decyzje są obowiązujące (status: **ZATWIERDZONE**). D-14…D-22 zostały zatwierdzone przez Project Ownera na etapie konsolidacji (findingi F-02, F-03, F-06 audytu Codexa); D-23 — przy rozstrzyganiu sprzężenia zwrotnego portalu (`TBD-M01`); D-24 — przy wersji 1.1 (2026-12-31).
 
 | # | Decyzja |
 |---|---|
@@ -48,7 +49,7 @@ Poniższe decyzje są obowiązujące (status: **ZATWIERDZONE**). D-14…D-22 zos
 | D-6 | Komponenty korzystają z **tokenów semantycznych**, nie z prymitywów palety. |
 | D-7 | Motyw musi być **zmienialny bez restartu** aplikacji. |
 | D-8 | System kolorów ma **cztery warstwy** (§3). |
-| D-9 | Zatwierdzone palety: **Modern Light** i **Dark Elegant** — wartości w [JSON](tokens/tuxon-color-tokens-1.0.json), prezentowane w [COLOR-TOKENS.md](COLOR-TOKENS.md). |
+| D-9 | Zatwierdzone palety: **Modern Light** i **Dark Elegant** — wartości w [JSON](tokens/tuxon-color-tokens-1.1.json), prezentowane w [COLOR-TOKENS.md](COLOR-TOKENS.md). |
 | D-10 | **Adaptive Glass** jest elementem języka wizualnego; wstępnie zatwierdzone wartości `glass.surface` i `glass.border` — [ADAPTIVE-GLASS.md](ADAPTIVE-GLASS.md). |
 | D-11 | Tryby motywu: **Light, Dark, System**; kolejność prac projektowych: Light → Dark → System (§5). |
 | D-12 | Wymaganie docelowe dostępności: **WCAG 2.2 AA** — [COLOR-ACCESSIBILITY.md](COLOR-ACCESSIBILITY.md). |
@@ -63,6 +64,7 @@ Poniższe decyzje są obowiązujące (status: **ZATWIERDZONE**). D-14…D-22 zos
 | D-21 | **Trwale zapisywany jest wybór użytkownika** (`appearance.colorScheme`), nigdy motyw wynikowy; wybór przetrwa restart TDE, wylogowanie i restart komputera (§5.7). |
 | D-22 | Zmiana preferencji środowiska aktualizuje motyw **bez restartu** aplikacji i sesji, wyłącznie w trybie `system` (§5.8). |
 | D-23 | **TDE Appearance Service jest jedynym wewnętrznym źródłem prawdy** o `colorScheme`, `environmentPreference` i `resolvedScheme`. XDG Desktop Portal Settings jest **interfejsem publikacji** motywu wynikowego dla aplikacji zewnętrznych; TDE **nie odczytuje własnej publikacji** jako preferencji środowiska. `environmentPreference` pochodzi z **niezależnego źródła**; jego brak = No preference; fallback `light`. Portal publikuje zawsze `2` (`light`) lub `1` (`dark`), nigdy `0` jako tryb `system`. Zmiana wyboru użytkownika lub niezależnej preferencji aktualizuje motyw i publikację bez restartu (§5.2–§5.9). |
+| D-24 | **Uzupełnienie asymetrii akcentu (wersja 1.1, 2026-12-31):** Dark `accent.strong` = `#65B4F5`, Dark `accent.bright` = `#55A9EF`, Light `accent.pressed` = `#185FA8`. Są to wartości już zatwierdzone w rampie akcentu; żadna istniejąca wartość się nie zmienia. Zamyka `TBD-C01`…`TBD-C03` (§6.1). Kontrast par z `accent.foreground`: [COLOR-ACCESSIBILITY.md §4](COLOR-ACCESSIBILITY.md#4-macierz-walidacji--wyniki-obliczeń). |
 
 Termin „publikacja” w D-23 oznacza udostępnienie wartości przez implementację backendu `org.freedesktop.impl.portal.Settings`, a nie zapis przez read-only interfejs klienta `org.freedesktop.portal.Settings` (§5.5).
 
@@ -127,7 +129,7 @@ Wszystkie powyższe ścieżki istnieją w obu motywach (sprawdza walidator).
 
 ### 3.3 Format JSON i mapowanie na QML (D-14, D-15)
 
-Struktura pliku [tokens/tuxon-color-tokens-1.0.json](tokens/tuxon-color-tokens-1.0.json):
+Struktura pliku [tokens/tuxon-color-tokens-1.1.json](tokens/tuxon-color-tokens-1.1.json) (identyczna w wersji 1.0):
 
 ```
 {
@@ -171,7 +173,7 @@ Tokeny, których nazwa semantyczna różni się od ścieżki JSON/QML (pełna li
 
 Pozostałe tokeny mają ścieżkę identyczną z nazwą semantyczną (np. `state.selection.background`, `background.primary`).
 
-Token bez wartości w danym motywie (`TBD-C01`…`TBD-C03`) nie występuje w drzewie tego motywu; plik nie zawiera `null` ani wartości zastępczych. Zachowanie API dla takich ścieżek należy do `TBD-A01`.
+Token bez wartości w danym motywie nie występuje w drzewie tego motywu; plik nie zawiera `null` ani wartości zastępczych. W wersji 1.0 dotyczyło to `TBD-C01`…`TBD-C03`; w wersji 1.1 wszystkie tokeny nieprzezroczyste mają wartości w obu motywach (D-24). Reguła obowiązuje dla przyszłych tokenów. Zachowanie API dla takich ścieżek należy do `TBD-A01`.
 
 ## 4. Zasady stosowania
 
@@ -385,9 +387,6 @@ Status wszystkich pozycji: **TBD — wymaga decyzji Project Ownera.** Kolumna �
 |---|---|---|---|---|
 | `TBD-A01` | Ostateczna postać kontraktu API `TuxonTheme.colors.*` (w tym konwencja dla tokenów z wariantami potomnymi) | §3.1 | D-14 | Realizacja typu QML (obiekt motywu, typy właściwości, sposób podmiany Resolved Theme) oraz zachowanie ścieżek tokenów bez wartości w jednym motywie (`TBD-C01`…`TBD-C03`) |
 | `TBD-A02` | Czy wprowadzić osobną, nazwaną warstwę prymitywów palety (rampy), czy prymitywami pozostają wartości HEX tokenów | §3 | — | całość |
-| `TBD-C01` | `accent.strong` — brak odpowiednika w Dark Elegant | [COLOR-TOKENS.md](COLOR-TOKENS.md) | — | całość |
-| `TBD-C02` | `accent.bright` — brak odpowiednika w Dark Elegant | [COLOR-TOKENS.md](COLOR-TOKENS.md) | — | całość |
-| `TBD-C03` | `accent.pressed` — brak odpowiednika w Modern Light | [COLOR-TOKENS.md](COLOR-TOKENS.md) | — | całość |
 | `TBD-C04` | `surface.backdrop` — sposób użycia (krycie warstwy zaciemniającej, zakres zastosowań) | [COLOR-TOKENS.md](COLOR-TOKENS.md) | — | całość |
 | `TBD-C05` | `text.inverse` — brak sparowanej „powierzchni odwróconej” | [COLOR-TOKENS.md](COLOR-TOKENS.md) | — | całość |
 | `TBD-G01` | Nieprzezroczysty fallback powierzchni glass | [ADAPTIVE-GLASS.md](ADAPTIVE-GLASS.md) | D-17 | Kolor Opaque Surface dla Light i Dark (przypisanie istniejącego tokenu nieprzezroczystego albo inna wartość; wspólny dla wszystkich powierzchni czy per rodzaj powierzchni) |
@@ -402,6 +401,16 @@ Status wszystkich pozycji: **TBD — wymaga decyzji Project Ownera.** Kolumna �
 | `TBD-V01` | Metoda i narzędzia walidacji w renderowanym UI (zrzuty, pomiar, testy z czytnikiem ekranu) | [COLOR-ACCESSIBILITY.md](COLOR-ACCESSIBILITY.md) | — | całość |
 
 Rekomendacje dostępności wynikające z obliczeń kontrastu (np. `text.tertiary` w Light) są opisane osobno w [COLOR-ACCESSIBILITY.md §5](COLOR-ACCESSIBILITY.md#5-rekomendacje-dla-project-ownera) jako `R-xx`. Są to propozycje, nie zmiany palety.
+
+### 6.1 Pozycje zamknięte
+
+Pozycje zamknięte decyzją Project Ownera. Nie należą do manifestu otwartych pozycji ani do JSON `pending`; ich identyfikatory pozostają zarezerwowane.
+
+| ID | Kwestia | Zamknięcie | Decyzja |
+|---|---|---|---|
+| `TBD-C01` | `accent.strong` — brak odpowiednika w Dark Elegant | 2026-12-31, wersja 1.1 | D-24: Dark `#65B4F5` |
+| `TBD-C02` | `accent.bright` — brak odpowiednika w Dark Elegant | 2026-12-31, wersja 1.1 | D-24: Dark `#55A9EF` |
+| `TBD-C03` | `accent.pressed` — brak odpowiednika w Modern Light | 2026-12-31, wersja 1.1 | D-24: Light `#185FA8` |
 
 ## 7. Poza zakresem wersji 1.0
 
