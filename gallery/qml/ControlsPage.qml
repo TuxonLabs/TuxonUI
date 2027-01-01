@@ -65,7 +65,7 @@ GalleryPage {
 
     GallerySection {
         title: "TextField"
-        description: qsTr("Pole na powierzchni inset. Fokus edycji: obramowanie border.focus; fokus z klawiatury dodaje pierścień.")
+        description: qsTr("Pole na powierzchni inset z granicą border.control; hover pogrubia granicę. Fokus edycji: obramowanie border.focus; fokus z klawiatury dodaje pierścień.")
         GridLayout {
             Layout.fillWidth: true
             columns: 2

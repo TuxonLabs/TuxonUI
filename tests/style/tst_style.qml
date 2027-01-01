@@ -181,11 +181,11 @@ TestCase {
 
     readonly property var buttonTable: ({
         "standard": {
-            normal: ["surface.base", "text.primary", "border.default"],
-            hover: ["state.hover", "text.primary", "border.strong"],
-            pressed: ["state.pressed", "text.primary", "border.strong"],
+            normal: ["surface.base", "text.primary", "border.control"],
+            hover: ["state.hover", "text.primary", "border.control"],
+            pressed: ["state.pressed", "text.primary", "border.control"],
             disabled: ["state.disabled", "text.disabled", "border.subtle"],
-            focus: ["surface.base", "text.primary", "border.default"],
+            focus: ["surface.base", "text.primary", "border.control"],
             checked: ["accent.primary", "accent.foreground", ""]
         },
         "accent": {
@@ -196,11 +196,11 @@ TestCase {
             focus: ["accent.primary", "accent.foreground", ""]
         },
         "destructive": {
-            normal: ["surface.base", "status.error.value", "border.default"],
-            hover: ["status.error.surface", "status.error.value", "border.default"],
+            normal: ["surface.base", "status.error.value", "border.control"],
+            hover: ["status.error.surface", "status.error.value", "border.control"],
             pressed: ["status.error.surface", "status.error.value", "status.error.value"],
             disabled: ["state.disabled", "text.disabled", "border.subtle"],
-            focus: ["surface.base", "status.error.value", "border.default"]
+            focus: ["surface.base", "status.error.value", "border.control"]
         },
         "flat": {
             normal: ["surface.base", "text.primary", ""],
@@ -254,12 +254,109 @@ TestCase {
         if (data.state !== "disabled") {
             const ratio = contrast(fg, bg)
             report("Button/" + data.variant, data.state, fg, bg, ratio, 4.5)
-            // Known open TDL issue R-03 (M55.3-Q-02): Dark accent.foreground on accent.pressed.
-            if (data.variant === "accent" && data.state === "pressed" && data.scheme === "dark")
-                expectFail(data.tag, "R-03: Dark accent.foreground on accent.pressed is 3.79:1 (open PO decision)")
+            // R-03 (Color System 1.3, D-26): the Dark accent pressed label
+            // reaches 4.5:1 too; no exception remains.
             verify(ratio >= 4.5, "label contrast " + ratio.toFixed(2))
         }
         releaseState(button, data.state)
+    }
+
+    // --- functional control boundaries (R-04, Color System 1.3, D-26) -----------
+    // A standard or destructive button and a text field are recognised only
+    // by their border. In every active state the rendered border is
+    // border.control (border.focus while a text field is edited) and keeps
+    // at least 3:1 against each surface the control
+    // may sit on (WCAG 2.2, 1.4.11). Sampled on one synchronous grab per row
+    // (no waiting for a frame that may not come).
+    readonly property var boundarySurfaces: ["background.primary", "background.secondary", "surface.base",
+                                             "surface.raised", "surface.inset", "surface.overlay"]
+    function test_12_controlBoundary_data() {
+        const rows = []
+        const controls = { standard: ["normal", "hover", "pressed", "focus"],
+                           destructive: ["normal", "hover", "focus"],
+                           field: ["normal", "hover", "focus"] }
+        for (const scheme of ["light", "dark"])
+            for (const kind of Object.keys(controls))
+                for (const state of controls[kind])
+                    for (const surface of tc.boundarySurfaces)
+                        rows.push({ tag: [kind, state, surface, scheme].join("-"), scheme, kind, state, surface })
+        return rows
+    }
+    function test_12_controlBoundary(data) {
+        setScheme(data.scheme)
+        stage.color = tok(data.surface)
+        try {
+            const c = createTemporaryObject(data.kind === "field" ? textFieldComponent : buttonComponent, stage, { x: 40, y: 40 })
+            if (data.kind === "destructive")
+                c.DialogButtonBox.buttonRole = DialogButtonBox.DestructiveRole
+            if (data.state === "hover" || data.state === "pressed")
+                mouseMove(c, c.width / 2, c.height / 2)
+            if (data.state === "pressed")
+                mousePress(c, c.width / 2, c.height / 2)
+            if (data.state === "focus")
+                c.forceActiveFocus(Qt.TabFocusReason)
+            wait(0)
+            const image = grabImage(stage)
+            const border = image.pixel(c.x, c.y + c.height / 2)
+            const outside = image.pixel(c.x - 1, c.y + c.height / 2)  // focus gap shows the surface (R-05)
+            if (data.state === "pressed")
+                mouseRelease(c, c.width / 2, c.height / 2)
+            mouseMove(stage, 1, 1)
+            verifyColor(outside, tok(data.surface), "surface next to the control")
+            // A focused text field is editing: its boundary is border.focus
+            // (CONTROLS-P0.md §6), which must also keep 3:1.
+            const expected = data.kind === "field" && data.state === "focus" ? "border.focus" : "border.control"
+            verifyColor(border, tok(expected), "functional boundary")
+            const ratio = contrast(border, outside)
+            report("Boundary/" + data.kind, data.state + " on " + data.surface, border, outside, ratio, 3)
+            verify(ratio >= 3, "boundary contrast " + ratio.toFixed(2))
+        } finally {
+            stage.color = Qt.binding(() => Theme.colors.surface.base)
+        }
+    }
+
+    // --- text on state surfaces (R-10, Color System 1.3, D-26) -----------------
+    // Rule: plain text on state.hover and state.pressed is text.primary;
+    // text.secondary only where a test confirms 4.5:1 on the real surface.
+    // Token level: the default role keeps AA on both state surfaces.
+    // Rendered: every P0 control with a state fill draws its label in
+    // text.primary with at least 4.5:1 against that fill.
+    function test_13_textOnStateSurfaces_data() {
+        const rows = []
+        for (const scheme of ["light", "dark"])
+            for (const kind of ["Button", "Button flat", "ToolButton", "ItemDelegate"])
+                for (const state of ["hover", "pressed"])
+                    rows.push({ tag: [kind, state, scheme].join("-"), scheme, kind, state })
+        return rows
+    }
+    function test_13_textOnStateSurfaces(data) {
+        setScheme(data.scheme)
+        const surface = tok("state." + data.state)
+        verify(contrast(tok("text.primary"), surface) >= 4.5, "text.primary on state." + data.state)
+        const comp = data.kind === "ItemDelegate" ? delegateComponent
+                   : data.kind === "ToolButton" ? toolButtonComponent : buttonComponent
+        const props = { x: 40, y: 40 }
+        if (data.kind === "Button flat")
+            props.flat = true
+        if (data.kind === "ToolButton")
+            props.display = AbstractButton.TextOnly
+        const c = createTemporaryObject(comp, stage, props)
+        mouseMove(c, c.width / 2, c.height / 2)
+        if (data.state === "pressed")
+            mousePress(c, c.width / 2, c.height / 2)
+        wait(0)
+        const image = grabImage(c)
+        const bg = image.pixel(c.width - 6, c.height / 2)
+        const content = c.contentItem
+        const fg = strongestPixel(image, Qt.rect(content.x, content.y, content.width, content.height), bg)
+        if (data.state === "pressed")
+            mouseRelease(c, c.width / 2, c.height / 2)
+        mouseMove(stage, 1, 1)
+        verifyColor(bg, surface, "state fill")
+        verifyColor(fg, tok("text.primary"), "label role", 24)
+        const ratio = contrast(fg, bg)
+        report("R-10/" + data.kind, data.state, fg, bg, ratio, 4.5)
+        verify(ratio >= 4.5, "label contrast " + ratio.toFixed(2))
     }
 
     // --- focus ring ---------------------------------------------------------------
@@ -386,13 +483,13 @@ TestCase {
     function test_40_textField_data() {
         const rows = []
         for (const scheme of ["light", "dark"]) {
-            rows.push({ tag: "normal-" + scheme, scheme: scheme, state: "normal", bg: "surface.inset", border: "border.default", fg: "text.primary", width: 1 })
-            rows.push({ tag: "hover-" + scheme, scheme: scheme, state: "hover", bg: "surface.inset", border: "border.strong", fg: "text.primary", width: 1 })
+            rows.push({ tag: "normal-" + scheme, scheme: scheme, state: "normal", bg: "surface.inset", border: "border.control", fg: "text.primary", width: 1 })
+            rows.push({ tag: "hover-" + scheme, scheme: scheme, state: "hover", bg: "surface.inset", border: "border.control", fg: "text.primary", width: 2 })
             rows.push({ tag: "editing-" + scheme, scheme: scheme, state: "editing", bg: "surface.base", border: "border.focus", fg: "text.primary", width: 2 })
             rows.push({ tag: "readonly-" + scheme, scheme: scheme, state: "readonly", bg: "surface.base", border: "border.subtle", fg: "text.primary", width: 1 })
             rows.push({ tag: "invalid-" + scheme, scheme: scheme, state: "invalid", bg: "surface.inset", border: "status.error.value", fg: "text.primary", width: 2 })
             rows.push({ tag: "disabled-" + scheme, scheme: scheme, state: "disabled", bg: "state.disabled", border: "border.subtle", fg: "text.disabled", width: 1 })
-            rows.push({ tag: "placeholder-" + scheme, scheme: scheme, state: "placeholder", bg: "surface.inset", border: "border.default", fg: "text.secondary", width: 1 })
+            rows.push({ tag: "placeholder-" + scheme, scheme: scheme, state: "placeholder", bg: "surface.inset", border: "border.control", fg: "text.secondary", width: 1 })
         }
         return rows
     }

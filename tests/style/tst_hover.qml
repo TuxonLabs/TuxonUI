@@ -58,7 +58,9 @@ TestCase {
     // A point of the background of the control, outside its text and icon.
     function probeOf(c) {
         if (c === field)
-            return Qt.point(c.x, c.y + c.height / 2)            // the border
+            // Second pixel of the frame: the fill at rest (1 px border), the
+            // border.control hover border (focus.width, Color System 1.3).
+            return Qt.point(c.x + 1, c.y + c.height / 2)
         if (c === row || c === selectedRow || c === disabledRow)
             return Qt.point(c.x + c.width - 12, c.y + c.height / 2)
         return Qt.point(c.x + 3, c.y + c.height / 2)
@@ -119,7 +121,7 @@ TestCase {
             { tag: "ToolButton icon only (tooltip)", control: "iconTool", rest: "background.secondary", hover: "state.hover", pressed: "state.pressed", hold: 10000 },
             { tag: "ItemDelegate on tinted background", control: "row", rest: "background.secondary", hover: "state.hover", pressed: "state.pressed", hold: 10000 },
             { tag: "ItemDelegate selected", control: "selectedRow", rest: "state.selected", hover: "state.hover", pressed: "state.pressed", hold: 2000 },
-            { tag: "TextField border", control: "field", rest: "border.default", hover: "border.strong", pressed: "", hold: 10000 }
+            { tag: "TextField border", control: "field", rest: "surface.inset", hover: "border.control", pressed: "", hold: 10000 }
         ]
     }
     function test_contract(data) {

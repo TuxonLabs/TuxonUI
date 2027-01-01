@@ -27,7 +27,7 @@ GalleryPage {
             { group: "accent", title: qsTr("Akcent"), text: qsTr("Tuxon Blue: elementy aktywne, wybrane i główne akcje.") },
             { group: "status", title: qsTr("Statusy"), text: qsTr("Sukces, ostrzeżenie, błąd i informacja; wartość dla tekstu i ikony, powierzchnia dla tła komunikatu.") },
             { group: "state", title: qsTr("Stany"), text: qsTr("Hover, pressed, selected, focus, wskaźnik na powierzchniach stanów, disabled i zaznaczenie tekstu.") },
-            { group: "border", title: qsTr("Obramowania"), text: qsTr("Od dekoracyjnego subtle do focus.") },
+            { group: "border", title: qsTr("Obramowania"), text: qsTr("Od dekoracyjnego subtle do focus; control to granica kontrolek rozpoznawanych tylko po obramowaniu (co najmniej 3:1).") },
             { group: "glass", title: qsTr("Glass (materiał Tinted)"), text: qsTr("Kolory z kanałem alfa; materiał Tinted pokazuje strona Wygląd i efekty.") }
         ]
         delegate: GallerySection {

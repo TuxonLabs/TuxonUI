@@ -72,18 +72,20 @@ T.TextField {
                         : control._tuxonInvalid ? Theme.colors.status.error.value
                         : frame.editing ? Theme.colors.border.focus
                         : control.readOnly ? Theme.colors.border.subtle
-                        : Theme.colors.border.default
+                        : Theme.colors.border.control
         }
 
-        // Hover: border.strong on a layer above the frame; only its opacity is
+        // Hover: border.control at focus.width on a layer above the frame
+        // (Color System 1.3, D-26: the functional boundary must not get
+        // lighter on hover, so the border grows instead); only its opacity is
         // animated (contract in ButtonBackground.qml). Not while editing,
         // read-only, invalid or disabled.
         Rectangle {
             anchors.fill: frame
             radius: frame.radius
             color: frame.color
-            border.width: Theme.foundation.border.width
-            border.color: Theme.colors.border.strong
+            border.width: Theme.foundation.focus.width
+            border.color: Theme.colors.border.control
             opacity: control.enabled && control.hovered && !frame.editing && !control.readOnly && !control._tuxonInvalid ? 1 : 0
             visible: opacity > 0
 

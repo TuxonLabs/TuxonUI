@@ -60,7 +60,7 @@ Dla każdego komponentu z widocznymi stanami dokumentacja zawiera tabelę **stan
 | Komponent | Prio | Moduł | Kryteria szczególne |
 |---|---|---|---|
 | Theme (tryb, wynik, status) | **P0** | UI | tabela [Color System §5.9](../design-language/color/COLOR-SYSTEM.md#59-tabela-rozstrzygania-motywu) w testach; hierarchia jawny wybór → źródło wstrzyknięte → portal → Qt → Light; brak portalu daje Light z właściwym statusem |
-| Tokens (kolory) | **P0** | UI | ścieżki zgodne z D-14; walidator PASS; każdy publiczny token ma wartość w obu motywach; źródło: Color System 1.2 |
+| Tokens (kolory) | **P0** | UI | ścieżki zgodne z D-14; walidator PASS; każdy publiczny token ma wartość w obu motywach; źródło: Color System 1.3 |
 | Tokens (typografia, odstępy, promienie, wysokości, fokus, ruch) | **P0** | UI | [Foundation Tokens](../design-language/foundation/FOUNDATION-TOKENS.md); ruch jako wartość robocza; reduced motion wyłącza animacje niekonieczne |
 | Typography | **P0** | UI | Selawik → Noto Sans → font systemowy Qt z diagnostyką; rozmiary, wagi i interlinie z tokenów; `Theme.textScale` |
 | Effects (Resolved Effects) | **P0** | UI | reguła [ADAPTIVE-GLASS §6.1](../design-language/color/ADAPTIVE-GLASS.md); domyślnie Opaque |

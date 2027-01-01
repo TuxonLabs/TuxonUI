@@ -48,7 +48,9 @@ Właściwości o nazwach zaczynających się od `_tuxon` są wewnętrzne i nie n
 - Wymiary są minimalne, a nie stałe: kontrolka rośnie z tekstem (`Theme.textScale`) i ze skalą Qt.
 - `Theme.reducedMotion` wyłącza przejścia kolorów i animacje popupów.
 - Podświetlenie hover jest osobną warstwą nad stanem spoczynkowym; animowane jest tylko jej krycie (wejście `motion.fast`, wyjście `motion.normal`), a warstwa pressed jest natychmiastowa. Kontrakt sprawdza `tests/style/tst_hover.qml` (m.in. wskaźnik nad kontrolką przez 10 s).
-- Rozróżnialność stanów normal / hover / pressed / selected / focused / disabled i kontrast wskaźników (≥ 3:1) sprawdza macierz `tests/style/tst_state_matrix.qml` (Button, ToolButton, ItemDelegate na `surface.base` i w nawigacji, Light i Dark).
+- Rozróżnialność stanów normal / hover / pressed / selected / focused / disabled i kontrast wskaźników (≥ 3:1) sprawdza macierz `tests/style/tst_state_matrix.qml` (Button, ToolButton, ItemDelegate na `surface.base` i w nawigacji, Light i Dark; 20 przypadków). Zrzut stanu jest wykonywany synchronicznie (`grabImage`), bez czekania na klatkę, której kontrolka w danym stanie może nie narysować.
+- Granice funkcjonalne (R-04): przycisk standardowy i destrukcyjny oraz pole tekstowe mają w stanach aktywnych `border.control`; `tests/style/tst_style.qml` (`test_12_controlBoundary`) mierzy wyrenderowaną granicę wobec sześciu powierzchni (≥ 3:1).
+- Tekst na `state.hover` i `state.pressed` ma kolor `text.primary` (R-10); `test_13_textOnStateSurfaces` sprawdza rolę i kontrast etykiet kontrolek P0. Komponenty P1 stosują tę regułę i sprawdzają ją w swoich testach ([CONTROLS-P0.md §2](../design-language/components/CONTROLS-P0.md#2-elementy-wspólne)).
 - Zmiana motywu działa na żywo, bez ponownego tworzenia kontrolek.
 - Styl jest napisany od podstaw na `QtQuick.Templates`. Nie kopiuje stylów Qt (sprawdza to `tools/check_style_not_copied.py`) i nie zależy od KDE, Plasmy, GTK ani Wayfire.
 

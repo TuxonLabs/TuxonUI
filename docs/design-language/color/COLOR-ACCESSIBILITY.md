@@ -1,9 +1,9 @@
-# Color Accessibility & Validation 1.2
+# Color Accessibility & Validation 1.3
 
-**Część:** [Tuxon Color System 1.2](COLOR-SYSTEM.md)
+**Część:** [Tuxon Color System 1.3](COLOR-SYSTEM.md)
 **Wymaganie docelowe:** WCAG 2.2, poziom **AA** (ZATWIERDZONE)
 **Status walidacji:** obliczono kontrast par tokenów; **walidacja w renderowanym UI: NOT VALIDATED**
-**Data dokumentu:** 2026-12-18; wersja 1.1: 2026-12-31 (pary dla tokenów uzupełnionych w D-24); wersja 1.2: 2026-12-31 (D-25: nowe wartości `state.hover`/`state.pressed`, kategoria K dla `state.indicator`)
+**Data dokumentu:** 2026-12-18; wersja 1.1: 2026-12-31 (pary dla tokenów uzupełnionych w D-24); wersja 1.2: 2026-12-31 (D-25: nowe wartości `state.hover`/`state.pressed`, kategoria K dla `state.indicator`); wersja 1.3: 2027-01-01 (D-26: Dark `accent.pressed`, kategoria L dla `border.control`, reguła R-10)
 
 ## 1. Zasady
 
@@ -49,11 +49,13 @@ Legenda kolumn:
 - **Wynik obliczeń** — `PASS`/`FAIL` wobec progu; `info` — para informacyjna.
 - **Walidacja w UI** — `NOT VALIDATED` dla wszystkich pozycji (brak implementacji).
 
-Kategorie: **A** tekst na tłach/powierzchniach · **B** tekst na stanach i `accent.subtle` · **C** akcent · **D** statusy · **E** obramowania · **F** fokus · **G** wypełnienie akcentowe jako element UI · **H** wskazanie stanu tłem (tło stanu vs `surface.base`) · **I** disabled · **J** para odwrócona (brak tokenu powierzchni odwróconej, `TBD-C05`) · **K** wskaźnik na powierzchniach stanów (`state.indicator`, od 1.2).
+Kategorie: **A** tekst na tłach/powierzchniach · **B** tekst na stanach i `accent.subtle` · **C** akcent · **D** statusy · **E** obramowania · **F** fokus · **G** wypełnienie akcentowe jako element UI · **H** wskazanie stanu tłem (tło stanu vs `surface.base`) · **I** disabled · **J** para odwrócona (brak tokenu powierzchni odwróconej, `TBD-C05`) · **K** wskaźnik na powierzchniach stanów (`state.indicator`, od 1.2) · **L** funkcjonalna granica kontrolki (`border.control` wobec każdej powierzchni, od 1.3).
 
 W wersji 1.1 `accent.strong`, `accent.bright` i `accent.pressed` mają wartości w obu motywach (D-24); macierz zawiera ich pary z `accent.foreground` w obu motywach.
 
 W wersji 1.2 (D-25) pary z `state.hover` i `state.pressed` przeliczono dla nowych wartości. Tło stanów jest wyraźniej widoczne (kat. H: Light 1.40–1.64:1, Dark 1.98–2.42:1, wcześniej 1.14–1.22 i 1.41–1.62), a `text.secondary` na tych stanach traci AA w trzech parach (R-10). Kategoria K: `state.indicator` na `state.selected`/`hover`/`pressed` i na tłach — co najmniej 3.49:1. Na wypełnieniach akcentowych (`accent.primary`/`hover`/`pressed`) i `status.error` `state.indicator` daje 1.00–2.65:1, dlatego nie jest tam stosowany; wskaźniki przy takich wypełnieniach pozostają `state.focus` z odstępem (R-05).
+
+W wersji 1.3 (D-26) Dark `accent.pressed` = `#2984EA`: `accent.foreground` na nim 4.60:1 (kat. C, R-03 rozwiązane). Kategoria L: `border.control` wobec sześciu powierzchni — Light 3.26–3.84:1, Dark 3.31–4.91:1 (R-04). Kategoria E pozostaje bez zmian: `border.subtle`, `border.default` i `border.strong` nie są granicami funkcjonalnymi i nie muszą osiągać 3:1.
 
 
 ### 4.1 Modern Light — pary nieprzezroczyste
@@ -142,6 +144,12 @@ W wersji 1.2 (D-25) pary z `state.hover` i `state.pressed` przeliczono dla nowyc
 | K indicator | `state.indicator` #185FA8 | `state.pressed` #ACCEF0 | 3.96:1 | 3.0:1 | PASS | NOT VALIDATED |
 | K indicator | `state.indicator` #185FA8 | `background.secondary` #EDF3F9 | 5.80:1 | 3.0:1 | PASS | NOT VALIDATED |
 | K indicator | `state.indicator` #185FA8 | `surface.base` #FFFFFF | 6.48:1 | 3.0:1 | PASS | NOT VALIDATED |
+| L control boundary | `border.control` #6685A5 | `background.primary` #F4F8FC | 3.60:1 | 3.0:1 | PASS | NOT VALIDATED |
+| L control boundary | `border.control` #6685A5 | `background.secondary` #EDF3F9 | 3.44:1 | 3.0:1 | PASS | NOT VALIDATED |
+| L control boundary | `border.control` #6685A5 | `surface.base` #FFFFFF | 3.84:1 | 3.0:1 | PASS | NOT VALIDATED |
+| L control boundary | `border.control` #6685A5 | `surface.raised` #EAF1F8 | 3.37:1 | 3.0:1 | PASS | NOT VALIDATED |
+| L control boundary | `border.control` #6685A5 | `surface.inset` #E6EDF5 | 3.26:1 | 3.0:1 | PASS | NOT VALIDATED |
+| L control boundary | `border.control` #6685A5 | `surface.overlay` #FFFFFF | 3.84:1 | 3.0:1 | PASS | NOT VALIDATED |
 | I disabled | `text.disabled` #8796A7 | `surface.base` #FFFFFF | 3.02:1 | — | info | NOT VALIDATED |
 | I disabled | `text.disabled` #8796A7 | `state.disabled` #E9EDF2 | 2.57:1 | — | info | NOT VALIDATED |
 | J inverse | `text.inverse` #F3F7FC | `text.primary` #17283A | 13.93:1 | — | info | NOT VALIDATED |
@@ -181,7 +189,7 @@ W wersji 1.2 (D-25) pary z `state.hover` i `state.pressed` przeliczono dla nowyc
 | C accent | `accent.foreground` #0F1B2C | `accent.strong` #65B4F5 | 7.75:1 | 4.5:1 | PASS | NOT VALIDATED |
 | C accent | `accent.foreground` #0F1B2C | `accent.primary` #3698E6 | 5.60:1 | 4.5:1 | PASS | NOT VALIDATED |
 | C accent | `accent.foreground` #0F1B2C | `accent.hover` #55A9EF | 6.85:1 | 4.5:1 | PASS | NOT VALIDATED |
-| C accent | `accent.foreground` #0F1B2C | `accent.pressed` #2676D2 | 3.79:1 | 4.5:1 | FAIL | NOT VALIDATED |
+| C accent | `accent.foreground` #0F1B2C | `accent.pressed` #2984EA | 4.60:1 | 4.5:1 | PASS | NOT VALIDATED |
 | C accent | `accent.foreground` #0F1B2C | `accent.bright` #55A9EF | 6.85:1 | 4.5:1 | PASS | NOT VALIDATED |
 | C accent | `accent.text` #65B4F5 | `background.primary` #0F1B2C | 7.75:1 | 4.5:1 | PASS | NOT VALIDATED |
 | C accent | `accent.text` #65B4F5 | `surface.base` #182A40 | 6.51:1 | 4.5:1 | PASS | NOT VALIDATED |
@@ -233,6 +241,12 @@ W wersji 1.2 (D-25) pary z `state.hover` i `state.pressed` przeliczono dla nowyc
 | K indicator | `state.indicator` #91CCFA | `state.pressed` #42668A | 3.49:1 | 3.0:1 | PASS | NOT VALIDATED |
 | K indicator | `state.indicator` #91CCFA | `background.secondary` #14243A | 9.10:1 | 3.0:1 | PASS | NOT VALIDATED |
 | K indicator | `state.indicator` #91CCFA | `surface.base` #182A40 | 8.46:1 | 3.0:1 | PASS | NOT VALIDATED |
+| L control boundary | `border.control` #748BA2 | `background.primary` #0F1B2C | 4.91:1 | 3.0:1 | PASS | NOT VALIDATED |
+| L control boundary | `border.control` #748BA2 | `background.secondary` #14243A | 4.44:1 | 3.0:1 | PASS | NOT VALIDATED |
+| L control boundary | `border.control` #748BA2 | `surface.base` #182A40 | 4.13:1 | 3.0:1 | PASS | NOT VALIDATED |
+| L control boundary | `border.control` #748BA2 | `surface.raised` #223A54 | 3.31:1 | 3.0:1 | PASS | NOT VALIDATED |
+| L control boundary | `border.control` #748BA2 | `surface.inset` #101F32 | 4.71:1 | 3.0:1 | PASS | NOT VALIDATED |
+| L control boundary | `border.control` #748BA2 | `surface.overlay` #1B304A | 3.80:1 | 3.0:1 | PASS | NOT VALIDATED |
 | I disabled | `text.disabled` #77899F | `surface.base` #182A40 | 4.06:1 | — | info | NOT VALIDATED |
 | I disabled | `text.disabled` #77899F | `state.disabled` #263548 | 3.48:1 | — | info | NOT VALIDATED |
 | J inverse | `text.inverse` #17283A | `text.primary` #F3F7FC | 13.93:1 | — | info | NOT VALIDATED |
@@ -283,19 +297,19 @@ Kompozycja *source-over* `glass.surface` na podłożu (bez blur, przestrzeń sRG
 
 ## 5. Rekomendacje dla Project Ownera
 
-Status: **PROPOZYCJE — nie zmieniają palety.** Każda wymaga decyzji Project Ownera. Opcje są przykładowe; wybór należy do PO.
+Status: **PROPOZYCJE — nie zmieniają palety**, o ile wiersz nie wskazuje rozstrzygnięcia. Każda wymaga decyzji Project Ownera; R-03, R-04 i R-10 rozstrzygnięto decyzją D-26 (wersja 1.3). Opcje są przykładowe; wybór należy do PO.
 
 | ID | Ustalenie (z obliczeń) | Wpływ | Możliwe kierunki decyzji |
 |---|---|---|---|
 | R-01 | Light `text.tertiary` `#65788D`: 4.54:1 tylko na `#FFFFFF`; na `background.primary` 4.26, `background.secondary` 4.06, `surface.raised` 3.99, `surface.inset` 3.85 (FAIL 4.5:1; PASS 3:1 dla tekstu dużego). Dark `text.tertiary` przechodzi wszędzie. | Tekst trzeciorzędny w Light nie spełnia AA poza białymi powierzchniami. | (a) ograniczyć użycie do `surface.base`/`surface.overlay` i tekstu dużego; (b) traktować jako nieprzeznaczony do treści istotnych; (c) skorygować wartość w Light. |
 | R-02 | Light `accent.bright` `#3698E6` z `accent.foreground` `#FFFFFF`: 3.09:1 (FAIL 4.5:1, PASS 3:1). | `accent.bright` nie może być tłem dla zwykłego tekstu `accent.foreground`. | (a) zdefiniować `accent.bright` jako kolor nietekstowy (np. wskaźniki); (b) dopuścić tylko tekst duży; (c) inna para foreground. Związane z `TBD-C02`. |
-| R-03 | Dark `accent.pressed` `#2676D2` z `accent.foreground` `#0F1B2C`: 3.79:1 (FAIL 4.5:1, PASS 3:1). | Etykieta przycisku akcentowego w stanie pressed w Dark nie spełnia 4.5:1 dla zwykłego tekstu. Stan pressed jest chwilowy, ale WCAG nie przewiduje dla niego wyjątku. | (a) skorygować `accent.pressed` w Dark; (b) zdefiniować osobny foreground dla stanu pressed; (c) świadomie zaakceptować ryzyko z uzasadnieniem. |
-| R-04 | Obramowania: Light — żadne (`subtle` 1.05–1.20, `default` 1.21–1.37, `strong` 1.72–1.96) nie osiąga 3:1; Dark — tylko `border.strong` na `background.primary` (3.83) i `surface.base` (3.22), na `surface.raised` 2.58. | Kontrolki, których granicę wyznacza wyłącznie obramowanie (np. pole tekstowe, checkbox bez wypełnienia), nie spełnią 1.4.11. Obramowania dekoracyjne nie mają wymogu. | (a) określić, który token obramowania (jeśli którykolwiek) wyznacza granice kontrolek interaktywnych i dla niego zapewnić 3:1; (b) wymagać w specyfikacjach komponentów dodatkowego wyznacznika granicy (wypełnienie `surface.inset`, podkreślenie akcentem); (c) skorygować `border.strong`. |
+| R-03 | **Rozwiązane w 1.3 (D-26):** Dark `accent.pressed` `#2984EA`, 4.60:1. Stan w 1.2: Dark `accent.pressed` `#2676D2` z `accent.foreground` `#0F1B2C`: 3.79:1 (FAIL 4.5:1, PASS 3:1). | Etykieta przycisku akcentowego w stanie pressed w Dark nie spełnia 4.5:1 dla zwykłego tekstu. Stan pressed jest chwilowy, ale WCAG nie przewiduje dla niego wyjątku. | (a) skorygować `accent.pressed` w Dark; (b) zdefiniować osobny foreground dla stanu pressed; (c) świadomie zaakceptować ryzyko z uzasadnieniem. |
+| R-04 | **Rozwiązane w 1.3 (D-26, kierunek a):** token `border.control` (kat. L, ≥ 3.26:1) dla granic kontrolek interaktywnych; pozostałe obramowania bez zmian. Stan w 1.2: obramowania: Light — żadne (`subtle` 1.05–1.20, `default` 1.21–1.37, `strong` 1.72–1.96) nie osiąga 3:1; Dark — tylko `border.strong` na `background.primary` (3.83) i `surface.base` (3.22), na `surface.raised` 2.58. | Kontrolki, których granicę wyznacza wyłącznie obramowanie (np. pole tekstowe, checkbox bez wypełnienia), nie spełnią 1.4.11. Obramowania dekoracyjne nie mają wymogu. | (a) określić, który token obramowania (jeśli którykolwiek) wyznacza granice kontrolek interaktywnych i dla niego zapewnić 3:1; (b) wymagać w specyfikacjach komponentów dodatkowego wyznacznika granicy (wypełnienie `surface.inset`, podkreślenie akcentem); (c) skorygować `border.strong`. |
 | R-05 | Light `state.focus` = `accent.primary` = `#2676D2`. Na tłach 3.76–4.56:1 (PASS 3:1), ale wobec wypełnienia akcentowego 1:1. | Pierścień fokusu przylegający do przycisku akcentowego jest niewidoczny. | Specyfikacja komponentów: pierścień z odstępem (offset) w kolorze tła; alternatywnie osobny kolor fokusu dla elementów akcentowych. |
 | R-06 | Glass Light: na najciemniejszym podłożu `text.secondary` 3.93:1 i `text.tertiary` 2.97:1 (FAIL); na `background.primary` `text.tertiary` 4.49:1 (FAIL). | Na glass w Light tylko `text.primary` ma gwarantowany kontrast AA niezależnie od podłoża. | (a) dopuścić na glass tylko `text.primary` (i tekst duży); (b) ustalić wyższe krycie/fallback dla powierzchni z tekstem drugorzędnym (`TBD-G01`, `TBD-G04`); (c) gwarantować podłoże przez blur kompozytora — niezgodne z G-3, więc niezalecane. |
 | R-07 | Glass Dark: na najjaśniejszym podłożu `text.tertiary` 4.07:1 (FAIL); `text.primary` i `text.secondary` PASS. | Na glass w Dark `text.tertiary` nie ma gwarancji AA. | jak R-06 (a)/(b) dla `text.tertiary`. |
 | R-08 | Wskazanie stanu tłem: `state.hover`/`pressed`/`selected` vs `surface.base` — wersja 1.2: Light 1.21–1.64:1, Dark 1.38–2.42:1 (1.1: Light 1.14–1.22, Dark 1.38–1.62). | Hover/pressed nie podlegają wymogowi 3:1, ale **stan selected**, jeśli jest informacją, nie może być przekazany wyłącznie subtelnym tłem (1.4.1, 1.4.11). | Specyfikacje komponentów: stan selected z dodatkowym wskaźnikiem (pasek, ikona, pogrubienie). **Od 1.2 (D-25):** wskaźnik zaznaczenia i fokusu na powierzchniach stanów ma kolor `state.indicator` (kat. K, ≥ 3.49:1). |
-| R-10 | Wersja 1.2 (D-25): `text.secondary` na Light `state.hover` 4.29:1 i `state.pressed` 3.67:1 oraz na Dark `state.pressed` 3.72:1 (FAIL 4.5:1; w 1.1: 5.25, 4.90 i 5.56 — PASS). `text.primary` na tych stanach: ≥ 5.58:1. | Tekst drugorzędny w elemencie hover/pressed (np. opis w wierszu listy) nie spełnia AA dla zwykłego tekstu. Kontrolki P0 TuxonUI używają na tych stanach `text.primary`. | (a) w specyfikacjach komponentów: na `state.hover`/`state.pressed` tylko `text.primary`; (b) osobny token tekstu drugorzędnego na stanach; (c) świadome przyjęcie dla stanów chwilowych. |
+| R-10 | **Reguła obowiązująca od 1.3 (D-26, kierunek a):** na `state.hover` i `state.pressed` zwykły tekst używa `text.primary`; `text.secondary` tylko po potwierdzeniu kontrastu z rzeczywistą powierzchnią w teście komponentu ([COLOR-SYSTEM.md §4](COLOR-SYSTEM.md#4-zasady-stosowania), zasada 8). Ustalenie: wersja 1.2 (D-25): `text.secondary` na Light `state.hover` 4.29:1 i `state.pressed` 3.67:1 oraz na Dark `state.pressed` 3.72:1 (FAIL 4.5:1; w 1.1: 5.25, 4.90 i 5.56 — PASS). `text.primary` na tych stanach: ≥ 5.58:1. | Tekst drugorzędny w elemencie hover/pressed (np. opis w wierszu listy) nie spełnia AA dla zwykłego tekstu. Kontrolki P0 TuxonUI używają na tych stanach `text.primary`. | (a) w specyfikacjach komponentów: na `state.hover`/`state.pressed` tylko `text.primary`; (b) osobny token tekstu drugorzędnego na stanach; (c) świadome przyjęcie dla stanów chwilowych. |
 | R-09 | `text.disabled` (Light 3.02:1, Dark 4.06:1 na `surface.base`) — brak wymogu WCAG. | Brak naruszenia; informacyjnie. | Brak działania wymaganego. |
 
 Pozycje PASS nie wymagają decyzji, ale pozostają `NOT VALIDATED` w UI do czasu walidacji V-10.

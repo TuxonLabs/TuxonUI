@@ -45,13 +45,17 @@ QtObject {
             return c.state.hover
         return c.surface.base
     }
+    // Functional boundary (Color System 1.3, D-26): a standard or
+    // destructive button is recognised only by its border, so it uses
+    // border.control in every active state; hover and pressed never weaken
+    // it (the fill carries the state). Disabled: border.subtle.
     function borderIn(down: bool, hovered: bool): color {
         const c = Theme.colors
         if (!colors.enabled)
             return colors.checked ? c.border.default : c.border.subtle
         if (colors.destructive)
-            return down ? c.status.error.value : c.border.default
-        return down || hovered ? c.border.strong : c.border.default
+            return down ? c.status.error.value : c.border.control
+        return c.border.control
     }
 
     // Rest, hover and pressed layers. Disabled controls have no hover and
