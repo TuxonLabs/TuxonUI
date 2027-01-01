@@ -57,8 +57,13 @@ TestCase {
         return Math.max(Math.abs(a.r - b.r), Math.abs(a.g - b.g), Math.abs(a.b - b.b)) * 255 <= 2
     }
     function hex(c) { return c.toString().toUpperCase() }
-    // One grab per state: px() reads the last grab.
+    // One grab per state: px() reads the last grab. grabImage() renders
+    // the window synchronously, so the test only processes pending events
+    // before it and does not wait for a frame: waitForRendering() waits
+    // its full 5 s when nothing repaints (a disabled control under the
+    // mouse), which made test_disabled take about 55 s per row.
     property var shot: null
+    function settle() { wait(0) }
     function snap() { tc.shot = grabImage(tc) }
     function px(c, x, y) {
         const p = c.mapToItem(tc, x, y)
@@ -80,14 +85,14 @@ TestCase {
             mouseMove(c, c.width / 2, c.height / 2)
         if (s.indexOf("pressed") >= 0)
             mousePress(c, c.width / 2, c.height / 2)
-        waitForRendering(tc)
+        settle()
     }
     function release(c, s) {
         if (s.indexOf("pressed") >= 0)
             mouseRelease(c, c.width / 2, c.height / 2)
         tc.forceActiveFocus()
         mouseMove(tc, tc.width - 1, tc.height - 1)
-        waitForRendering(tc)
+        settle()
     }
     function stateColours(c, states) {
         const out = {}
@@ -121,7 +126,7 @@ TestCase {
     }
     function test_matrix(data) {
         Theme.mode = data.mode === "dark" ? Theme.Mode.Dark : Theme.Mode.Light
-        waitForRendering(tc)
+        settle()
         const set = data.bg === "white" ? { Button: wButton, ToolButton: wTool, ItemDelegate: wRow }
                                         : { Button: nButton, ToolButton: nTool, ItemDelegate: nRow }
         const c = set[data.kind]

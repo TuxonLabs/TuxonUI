@@ -120,7 +120,7 @@ set_tests_properties(tst_style_hover PROPERTIES TIMEOUT 300)
 # State matrix: Button, ToolButton, ItemDelegate on surface.base and in a side
 # navigation, Light and Dark; distinct states and indicator contrast.
 tuxonui_test(tst_style_states COMMAND $<TARGET_FILE:tst_style> -input ${CMAKE_CURRENT_SOURCE_DIR}/style/tst_state_matrix.qml)
-set_tests_properties(tst_style_states PROPERTIES TIMEOUT 900)
+set_tests_properties(tst_style_states PROPERTIES TIMEOUT 120)
 add_executable(tst_style_accessible style/tst_style_accessible.cpp)
 target_link_libraries(tst_style_accessible PRIVATE TuxonUI Qt6::Test Qt6::Qml Qt6::Quick)
 add_dependencies(tst_style_accessible TuxonUIplugin TuxonUIStyle)
