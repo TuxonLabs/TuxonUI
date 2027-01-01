@@ -10,11 +10,12 @@ TuxonUI uses different licenses for different kinds of material:
   Documentation and specifications         CC-BY-4.0
   QML component library, its C++ code,
   Qt Quick Controls 2 style                LGPL-3.0-or-later
-                                           (not in this repository yet)
+  Code generated from the tokens into
+  the library                              LGPL-3.0-or-later
 
 The license of each file is given in its header or in REUSE.toml.
-The full texts are in the LICENSES/ directory. The texts of LGPL-3.0-or-later
-and GPL-3.0-or-later will be added together with the first library code.
+The full texts are in the LICENSES/ directory. LGPL-3.0-or-later supplements
+the GNU General Public License version 3, whose full text is in COPYING.
 
 Third-party material keeps its own license and copyright notices.
 

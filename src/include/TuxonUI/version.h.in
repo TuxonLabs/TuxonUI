@@ -1,0 +1,24 @@
+// SPDX-FileCopyrightText: 2026 Michał Mazur (TuxonLabs)
+//
+// SPDX-License-Identifier: LGPL-3.0-or-later
+#pragma once
+
+#include <TuxonUI/global.h>
+
+#include <QString>
+
+#define TUXONUI_VERSION_STRING "@PROJECT_VERSION@"
+#define TUXONUI_VERSION_MAJOR @PROJECT_VERSION_MAJOR@
+#define TUXONUI_VERSION_MINOR @PROJECT_VERSION_MINOR@
+#define TUXONUI_VERSION_PATCH @PROJECT_VERSION_PATCH@
+
+namespace TuxonUI {
+
+// Version of the library that is loaded at run time (may differ from
+// TUXONUI_VERSION_STRING, which is the version the caller was built against).
+TUXONUI_EXPORT QString libraryVersion();
+// Versions of the token files compiled into the library.
+TUXONUI_EXPORT QString colorTokensVersion();
+TUXONUI_EXPORT QString foundationTokensVersion();
+
+} // namespace TuxonUI

@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<!-- SPDX-FileCopyrightText: 2026 Michał Mazur (TuxonLabs)
+     SPDX-License-Identifier: MIT
+     Private Fontconfig configuration for one TuxonUI test run (@FONT_SET@).
+     Used through FONTCONFIG_FILE; the system configuration is not changed. -->
+<!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
+<fontconfig>
+@FONT_DIRS@
+  <cachedir>@FONT_CACHE@</cachedir>
+  <alias><family>sans-serif</family><prefer><family>DejaVu Sans</family></prefer></alias>
+</fontconfig>

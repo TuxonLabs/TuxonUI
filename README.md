@@ -2,7 +2,7 @@
 
 TuxonUI is the user interface library of the Tuxon ecosystem. It will become the shared visual and component foundation for **Tuxon Desktop Environment (TDE)** and for applications built for Tuxon.
 
-> **Status: M55 — Core Components, in progress** (architecture and planning stage). TuxonUI is **not yet a usable library**. This repository currently contains design documentation, design tokens and a token validator only. There is no QML module, no component and no stable API yet. The design documentation from M54 (Foundation) is in `docs/`.
+> **Status: M55 — Core Components, in progress.** Version 0.1 (M55.2) contains the foundation: the `Tuxon.UI` QML module and `libTuxonUI` with typed tokens, theme, typography and effects runtimes, `Surface`, `FocusIndicator`, `Separator` and `Icon`. There is no Qt Quick Controls 2 style and no component yet, and the API is not stable. Building and API: [docs/library/FOUNDATION-API.md](docs/library/FOUNDATION-API.md) (in Polish). The design documentation is in `docs/`.
 
 ## Role in the Tuxon ecosystem
 

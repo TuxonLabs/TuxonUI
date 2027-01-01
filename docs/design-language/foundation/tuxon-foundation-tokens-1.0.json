@@ -1,0 +1,25 @@
+{
+  "name": "Tuxon Foundation Tokens",
+  "version": "1.0.0",
+  "status": "approved",
+  "description": "Source of truth for the non-colour design tokens of Tuxon Design Language: spacing, radii, minimum control sizes, icon size, border, focus indicator, motion and typography (Foundation Tokens 1.0, Typography System 1.0). Values are theme-independent. Lengths are logical pixels at 100% scale; durations are milliseconds; weights use the OpenType scale (400 Regular, 600 Semibold, 700 Bold). Control sizes are minimum heights. motion.* are working values pending evaluation in Gallery.",
+  "units": { "length": "logical px at 100% scale", "duration": "ms" },
+  "foundation": {
+    "space":  { "xs": 4, "sm": 8, "md": 12, "lg": 16, "xl": 24, "xxl": 32 },
+    "radius": { "item": 6, "card": 12, "surface": 16 },
+    "size":   { "compact": 32, "standard": 36, "large": 44, "icon": 20 },
+    "border": { "width": 1 },
+    "focus":  { "width": 2, "gap": 2 },
+    "motion": { "fast": 120, "normal": 180 },
+    "type": {
+      "family":    "Selawik",
+      "caption":   12,
+      "body":      14,
+      "bodyLarge": 18,
+      "heading":   20,
+      "title":     28
+    },
+    "typeWeight":     { "caption": 400, "body": 400, "bodyLarge": 400, "heading": 600, "title": 600 },
+    "typeLineHeight": { "caption": 16,  "body": 20,  "bodyLarge": 24,  "heading": 28,  "title": 36 }
+  }
+}
