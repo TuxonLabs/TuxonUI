@@ -65,7 +65,7 @@ target_include_directories(TuxonUI
     PRIVATE ${GEN_DIR} core qml)
 target_link_libraries(TuxonUI
     PUBLIC Qt6::Core Qt6::Gui
-    PRIVATE Qt6::Qml Qt6::Quick Qt6::DBus)
+    PRIVATE Qt6::Qml Qt6::Quick Qt6::QuickControls2 Qt6::DBus)
 set_target_properties(TuxonUI PROPERTIES
     VERSION ${PROJECT_VERSION}
     SOVERSION 0
@@ -76,6 +76,47 @@ set_target_properties(TuxonUI PROPERTIES QT_QMLCACHEGEN_ARGUMENTS "--verbose")
 set_target_properties(TuxonUIplugin PROPERTIES
     INSTALL_RPATH "$ORIGIN/${PLUGIN_TO_LIB}")
 target_include_directories(TuxonUIplugin PRIVATE ${GEN_DIR} core qml)
+
+# --- Tuxon.UI.Style: Qt Quick Controls style ---------------------------------
+# A QML plugin without its own backing library: the compiled QML of the
+# style lives in the plugin (PACKAGING-AND-LICENSING: QML in library plugins).
+set(STYLE_QML
+    style/Label.qml
+    style/Button.qml
+    style/ToolButton.qml
+    style/TextField.qml
+    style/ScrollBar.qml
+    style/ScrollView.qml
+    style/ItemDelegate.qml
+    style/ToolTip.qml
+    style/Popup.qml)
+set(STYLE_INTERNAL_QML
+    style/StyleMetrics.qml
+    style/IconLabel.qml
+    style/ButtonColors.qml
+    style/ButtonBackground.qml)
+set_source_files_properties(${STYLE_INTERNAL_QML} PROPERTIES QT_QML_INTERNAL_TYPE TRUE)
+foreach(f ${STYLE_QML} ${STYLE_INTERNAL_QML})
+    get_filename_component(n ${f} NAME)
+    set_source_files_properties(${f} PROPERTIES QT_RESOURCE_ALIAS ${n})
+endforeach()
+
+file(RELATIVE_PATH STYLE_PLUGIN_TO_LIB /${TUXONUI_QML_INSTALL_DIR}/Tuxon/UI/Style /${CMAKE_INSTALL_LIBDIR})
+qt_add_qml_module(TuxonUIStyle
+    URI Tuxon.UI.Style
+    VERSION 1.0
+    PLUGIN_TARGET TuxonUIStyle
+    OUTPUT_DIRECTORY ${QML_OUT}/Tuxon/UI/Style
+    QML_FILES ${STYLE_QML} ${STYLE_INTERNAL_QML}
+    # Controls the style does not implement fall back to Basic at run time.
+    # Without a version: "auto" would take this module's 1.0 (M55.1, S-02).
+    IMPORTS QtQuick.Controls.Basic
+    DEPENDENCIES QtQuick QtQuick.Templates Tuxon.UI)
+target_link_libraries(TuxonUIStyle PRIVATE Qt6::Quick Qt6::QuickTemplates2 TuxonUI)
+target_include_directories(TuxonUIStyle PRIVATE ${GEN_DIR} core qml)
+set_target_properties(TuxonUIStyle PROPERTIES
+    INSTALL_RPATH "$ORIGIN/${STYLE_PLUGIN_TO_LIB}"
+    QT_QMLCACHEGEN_ARGUMENTS "--verbose")
 
 # --- install ---------------------------------------------------------------
 include(CMakePackageConfigHelpers)
@@ -89,6 +130,10 @@ install(FILES ${QML_OUT}/Tuxon/UI/qmldir ${QML_OUT}/Tuxon/UI/TuxonUI.qmltypes
 # consumers. At run time the compiled copies are used ("prefer" in qmldir).
 install(FILES qml/Surface.qml qml/FocusIndicator.qml qml/Separator.qml
     DESTINATION ${TUXONUI_QML_INSTALL_DIR}/Tuxon/UI/qml)
+install(TARGETS TuxonUIStyle LIBRARY DESTINATION ${TUXONUI_QML_INSTALL_DIR}/Tuxon/UI/Style)
+install(FILES ${QML_OUT}/Tuxon/UI/Style/qmldir ${QML_OUT}/Tuxon/UI/Style/TuxonUIStyle.qmltypes
+    DESTINATION ${TUXONUI_QML_INSTALL_DIR}/Tuxon/UI/Style)
+install(FILES ${STYLE_QML} ${STYLE_INTERNAL_QML} DESTINATION ${TUXONUI_QML_INSTALL_DIR}/Tuxon/UI/Style)
 install(FILES ${PUBLIC_HEADERS} DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/TuxonUI)
 install(FILES ${TUXONUI_COLOR_TOKENS} ${TUXONUI_FOUNDATION_TOKENS}
     DESTINATION ${CMAKE_INSTALL_DATADIR}/tuxonui/tokens)

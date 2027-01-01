@@ -7,6 +7,8 @@
 #include <TuxonUI/effectssource.h>
 #include <TuxonUI/global.h>
 
+#include <QtCore/QString>
+
 // Process-wide settings of the TuxonUI runtime. Call these from the GUI
 // thread after QGuiApplication exists. The library never writes them to disk.
 namespace TuxonUI {
@@ -24,6 +26,14 @@ TUXONUI_EXPORT void setEffectsSource(EffectsSource *source);
 TUXONUI_EXPORT bool setTextScale(double scale);
 // Reduced motion (Theme.reducedMotion), default false.
 TUXONUI_EXPORT void setReducedMotion(bool reduced);
+
+// Name of the Qt Quick Controls style of TuxonUI: "Tuxon.UI.Style".
+TUXONUI_EXPORT QString styleName();
+// Select the TuxonUI style for Qt Quick Controls (QQuickStyle::setStyle).
+// Call before the first QML engine loads; Qt ignores a later call. An
+// explicit QT_QUICK_CONTROLS_STYLE in the environment is kept, so a user or
+// test can still choose another style. Returns true if the TuxonUI style was set.
+TUXONUI_EXPORT bool initializeStyle();
 
 // The scheme in use and why (Theme.resolvedScheme, Theme.environmentStatus).
 TUXONUI_EXPORT ColorScheme resolvedScheme();

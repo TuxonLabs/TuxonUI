@@ -74,7 +74,7 @@ TestCase {
         verify(["ok", "no-preference", "source-unavailable", "read-error", "unknown-value"]
                .indexOf(Theme.environmentStatus) >= 0)
         verify(Theme.diagnostics.length > 0)
-        compare(Theme.tokensVersion, "1.1.0")
+        compare(Theme.tokensVersion, "1.3.0")
         compare(Theme.foundationTokensVersion, "1.0.0")
         verify(Theme.libraryVersion.length > 0)
     }

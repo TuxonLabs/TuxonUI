@@ -12,10 +12,10 @@ Dokument opisuje zasady projektu. Nie jest poradą prawną, a w razie rozbieżno
 | Dokumentacja i specyfikacje | `CC-BY-4.0` | w repozytorium |
 | Narzędzia i konfiguracja repozytorium (walidator, jego testy, `.gitignore`) | `MIT` | w repozytorium; uzupełnienie PO z 2026-12-30 |
 | Przykłady kodu | `MIT` | na razie tylko w dokumentach (§2) |
-| Aplikacje demonstracyjne | `MIT` | `examples/foundation-demo` (M55.2) |
+| Aplikacje demonstracyjne | `MIT` | `examples/foundation-demo` (M55.2), `gallery/` — TuxonUI Gallery (M55.3) |
 | Biblioteka komponentów QML | `LGPL-3.0-or-later` | `src/` (M55.2: fundamenty) |
 | Kod C++ biblioteki | `LGPL-3.0-or-later` | `src/` (M55.2) |
-| Styl Qt Quick Controls 2 | `LGPL-3.0-or-later` | jeszcze nie istnieje (M55) |
+| Styl Qt Quick Controls 2 | `LGPL-3.0-or-later` | `src/style/` (M55.3: kontrolki P0) |
 
 **Właściciel praw** do własnych materiałów: **Michał Mazur (TuxonLabs)**. TuxonLabs jest marką i planowaną nazwą przyszłej organizacji, a dziś nie jest odrębnym podmiotem prawnym. Oznaczenie nie obejmuje materiałów zewnętrznych.
 

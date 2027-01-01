@@ -1,9 +1,9 @@
-# Tuxon Color Tokens 1.1
+# Tuxon Color Tokens 1.3
 
-**Część:** [Tuxon Color System 1.1](COLOR-SYSTEM.md)
-**Status:** wartości **ZATWIERDZONE** przez Project Ownera; wszystkie tokeny nieprzezroczyste mają wartość w obu motywach (D-24)
-**Data dokumentu:** 2026-12-18 (konsolidacja F-02: 2026-12-18); wersja 1.1: 2026-12-31 (D-24)
-**Źródło prawdy:** [tokens/tuxon-color-tokens-1.1.json](tokens/tuxon-color-tokens-1.1.json) (D-15). Wersja 1.0 pozostaje dostępna bez zmian: [tokens/tuxon-color-tokens-1.0.json](tokens/tuxon-color-tokens-1.0.json). Tabele poniżej przedstawiają wartości z JSON; walidator sprawdza ich zgodność.
+**Część:** [Tuxon Color System 1.3](COLOR-SYSTEM.md)
+**Status:** wartości **ZATWIERDZONE** przez Project Ownera; wszystkie tokeny nieprzezroczyste mają wartość w obu motywach (D-24, D-25, D-26)
+**Data dokumentu:** 2026-12-18 (konsolidacja F-02: 2026-12-18); wersja 1.1: 2026-12-31 (D-24); wersja 1.2: 2026-12-31 (D-25); wersja 1.3: 2027-01-01 (D-26)
+**Źródło prawdy:** [tokens/tuxon-color-tokens-1.3.json](tokens/tuxon-color-tokens-1.3.json) (D-15). Wersje 1.2, 1.1 i 1.0 pozostają dostępne bez zmian: [tokens/tuxon-color-tokens-1.2.json](tokens/tuxon-color-tokens-1.2.json), [tokens/tuxon-color-tokens-1.1.json](tokens/tuxon-color-tokens-1.1.json), [tokens/tuxon-color-tokens-1.0.json](tokens/tuxon-color-tokens-1.0.json). Tabele poniżej przedstawiają wartości z JSON; walidator sprawdza ich zgodność.
 
 ## Konwencje
 
@@ -48,7 +48,7 @@
 | `accent.strong` | `#185FA8` | `#65B4F5` | akcent o najwyższej sile |
 | `accent.primary` | `#2676D2` | `#3698E6` | podstawowy kolor akcentu |
 | `accent.hover` | `#1F6FC1` | `#55A9EF` | akcent w stanie hover |
-| `accent.pressed` | `#185FA8` | `#2676D2` | akcent w stanie pressed |
+| `accent.pressed` | `#185FA8` | `#2984EA` | akcent w stanie pressed (Dark 1.3, D-26) |
 | `accent.bright` | `#3698E6` | `#55A9EF` | jasny wariant akcentu |
 | `accent.subtle` | `#E3F0FF` | `#183957` | subtelne tło akcentowe |
 | `accent.foreground` | `#FFFFFF` | `#0F1B2C` | tekst/ikona na wypełnieniu akcentowym |
@@ -62,10 +62,11 @@
 
 | Token | Modern Light | Dark Elegant | Rola |
 |---|---|---|---|
-| `state.hover` | `#E8F1FA` | `#29425F` | tło elementu w stanie hover |
-| `state.pressed` | `#DCEAF8` | `#304B6A` | tło elementu w stanie pressed |
+| `state.hover` | `#C4DDF7` | `#365979` | tło elementu w stanie hover (1.2, D-25) |
+| `state.pressed` | `#ACCEF0` | `#42668A` | tło elementu w stanie pressed (1.2, D-25) |
 | `state.selected` | `#DCEBFC` | `#1D4164` | tło elementu zaznaczonego |
 | `state.focus` | `#2676D2` | `#55A9EF` | kolor wskaźnika fokusu |
+| `state.indicator` | `#185FA8` | `#91CCFA` | wskaźnik zaznaczenia i fokusu na neutralnych powierzchniach stanów selected, hover i pressed; nie na wypełnieniach akcentowych i destrukcyjnych (1.2, D-25) |
 | `state.disabled` | `#E9EDF2` | `#263548` | tło elementu nieaktywnego |
 | `state.selection.background` | `#D5E8FC` | `#244A70` | tło zaznaczenia tekstu |
 | `state.selection.foreground` | `#17283A` | `#FFFFFF` | tekst zaznaczony |
@@ -92,6 +93,7 @@ Tokeny `status.<rodzaj>` mają warianty `.surface`, dlatego w JSON i QML ich wł
 | `border.subtle` | `#E5EBF2` | `#293B50` | delikatny separator / obramowanie dekoracyjne |
 | `border.default` | `#D3DDE8` | `#3A506A` | domyślne obramowanie |
 | `border.strong` | `#AABBCD` | `#617991` | wyraźne obramowanie |
+| `border.control` | `#6685A5` | `#748BA2` | funkcjonalna granica kontrolki interaktywnej rozpoznawanej tylko po obramowaniu; co najmniej 3:1 wobec każdej powierzchni (kat. L macierzy); nie dla kart, okien, paneli i separatorów (1.3, D-26) |
 | `border.focus` | `#2676D2` | `#55A9EF` | obramowanie elementu z fokusem |
 
 ## 8. Glass (odsyłacz)
@@ -102,14 +104,20 @@ Tokeny `glass.surface` i `glass.border` mają kanał alfa i są zdefiniowane w [
 
 | Motyw | Tokeny nieprzezroczyste | Tokeny glass | Razem |
 |---|---:|---:|---:|
-| Modern Light | 39 | 2 | 41 |
-| Dark Elegant | 39 | 2 | 41 |
+| Modern Light | 41 | 2 | 43 |
+| Dark Elegant | 41 | 2 | 43 |
 
-W wersji 1.1 oba motywy mają ten sam zestaw tokenów (D-24). Wersja 1.0: Light 38 + 2, Dark 37 + 2.
+W wersjach 1.1–1.3 oba motywy mają ten sam zestaw tokenów (D-24, D-25, D-26). Wersja 1.3 dodaje `border.control`; wersja 1.2: 40 + 2 (dodany `state.indicator`); wersja 1.1: 39 + 2 w każdym motywie; wersja 1.0: Light 38 + 2, Dark 37 + 2.
 
 | ID | Token | Motyw bez wartości | Potrzebna decyzja |
 |---|---|---|---|
 | `TBD-C04` | `surface.backdrop` | — (wartości są) | krycie warstwy zaciemniającej i zakres zastosowań; wartość koloru pozostaje bez zmian |
 | `TBD-C05` | powierzchnia dla `text.inverse` | oba | czy potrzebny jest token powierzchni odwróconej (np. dla tooltipów) i jakie ma wartości |
 
-**Stosowanie tokenów uzupełnionych w 1.1:** zalecenia R-02 i R-03 ([COLOR-ACCESSIBILITY.md §5](COLOR-ACCESSIBILITY.md#5-rekomendacje-dla-project-ownera)) nadal obowiązują: Light `accent.bright` i Dark `accent.pressed` nie spełniają 4.5:1 z `accent.foreground`. Kontrast obliczony dla pary tokenów nie dowodzi zgodności renderowanej kontrolki z WCAG.
+**Stosowanie tokenów uzupełnionych w 1.1:** zalecenia R-02 i R-03 ([COLOR-ACCESSIBILITY.md §5](COLOR-ACCESSIBILITY.md#5-rekomendacje-dla-project-ownera)) nadal obowiązuje R-02: Light `accent.bright` nie spełnia 4.5:1 z `accent.foreground`. R-03 (Dark `accent.pressed`) rozwiązano w 1.3 (D-26). Kontrast obliczony dla pary tokenów nie dowodzi zgodności renderowanej kontrolki z WCAG.
+
+**Stosowanie tokenów zmienionych w 1.2:** `text.primary` zachowuje AA na `state.hover` i `state.pressed` w obu motywach; `text.secondary` nie osiąga 4.5:1 na Light `state.hover` (4.29:1) i `state.pressed` (3.67:1) oraz Dark `state.pressed` (3.72:1) — R-10 ([COLOR-ACCESSIBILITY.md §5](COLOR-ACCESSIBILITY.md#5-rekomendacje-dla-project-ownera)). `state.indicator` służy wyłącznie wskaźnikom na neutralnych powierzchniach stanów (kat. K macierzy).
+
+**Zmiany w 1.3 (D-26):** Dark `accent.pressed` `#2676D2` → `#2984EA`: `accent.foreground` na nim 4.60:1 (było 3.79:1, R-03); pressed pozostaje ciemniejszy od `accent.primary` (1.22:1), jak `accent.hover` jaśniejszy. Nowy `border.control` oznacza granice kontrolek, których obszaru nie wyznacza wypełnienie: osiąga 3.26–3.84:1 (Light) i 3.31–4.91:1 (Dark) wobec sześciu powierzchni (R-04). Istniejące `border.subtle`, `border.default` i `border.strong` nie zmieniają wartości ani funkcji.
+
+**Tekst na powierzchniach stanów (R-10, reguła obowiązująca od 1.3):** zwykły tekst na `state.hover` i `state.pressed` używa `text.primary`. `text.secondary` jest dozwolony na tych powierzchniach tylko wtedy, gdy kontrast z rzeczywistą powierzchnią zostanie potwierdzony (≥ 4.5:1) — w 1.3 nie osiąga go na Light `state.hover` i `state.pressed` ani Dark `state.pressed`. Reguła obejmuje istniejące i przyszłe komponenty; wartości `text.secondary` się nie zmieniają.

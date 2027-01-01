@@ -2,7 +2,7 @@
 
 Status: **odebrane przez Project Ownera** (M55.2 ACCEPTED, 2026-12-31). Wersja biblioteki 0.x: API nie jest stabilne ([architektura §5.3](../architecture/ARCHITECTURE.md#53-wersjonowanie)).
 
-Dokument opisuje publiczne API modułu `Tuxon.UI` i biblioteki `libTuxonUI` w zakresie M55.2. Styl Qt Quick Controls 2 i komponenty P1 powstaną w kolejnych etapach.
+Dokument opisuje publiczne API modułu `Tuxon.UI` i biblioteki `libTuxonUI` w zakresie M55.2. Styl Qt Quick Controls (M55.3) opisuje [STYLE](STYLE.md). Komponenty P1 powstaną w kolejnych etapach.
 
 ## 1. Budowanie i instalacja
 
@@ -13,7 +13,7 @@ ctest --test-dir build --output-on-failure
 cmake --install build
 ```
 
-- Wymagania: Qt 6.8 (Core, Gui, Qml, Quick, DBus), CMake 3.21, Python 3.11 (biblioteka standardowa), kompilator C++20.
+- Wymagania: Qt 6.8 (Core, Gui, Qml, Quick, QuickControls2, QuickTemplates2, DBus), CMake 3.21, Python 3.11 (biblioteka standardowa), kompilator C++20.
 - Biblioteka jest wyłącznie współdzielona (`libTuxonUI.so.0`).
 - `TUXONUI_QML_INSTALL_DIR` ustala katalog importu QML względem prefiksu: domyślnie `lib/qml`, w Debianie `lib/<multiarch>/qt6/qml`.
 - Aplikacja QML potrzebuje tylko ścieżki importu (`QML_IMPORT_PATH`). Aplikacja C++ używa `find_package(TuxonUI)` i celu `TuxonUI::TuxonUI`.
@@ -25,7 +25,7 @@ cmake --install build
 
 | Właściwość | Typ | Dostęp | Znaczenie |
 |---|---|---|---|
-| `colors.<ścieżka>` | `color` | odczyt | 41 tokenów Color System 1.1, ścieżki jak w JSON, np. `Theme.colors.border.default` |
+| `colors.<ścieżka>` | `color` | odczyt | 43 tokeny Color System 1.3, ścieżki jak w JSON, np. `Theme.colors.border.default` |
 | `foundation.<grupa>.<rola>` | `int`, `string` | odczyt | 34 tokeny Foundation Tokens 1.0, np. `Theme.foundation.space.md` |
 | `mode` | `Theme.Mode.System` / `Light` / `Dark` | zapis | wybór aplikacji; domyślnie `System`. Biblioteka niczego nie zapisuje |
 | `resolvedScheme` | `Theme.Scheme.Light` / `Dark` | odczyt | wynik hierarchii z [architektury §4.2](../architecture/ARCHITECTURE.md#42-hierarchia-źródeł) |
@@ -95,7 +95,7 @@ Elementy nie mają stanów hover, pressed ani disabled. Różnice między Light 
 
 | Nagłówek | Zawartość |
 |---|---|
-| `runtime.h` | `setColorMode`, `colorMode`, `setAppearanceSource`, `setEffectsSource`, `setTextScale`, `setReducedMotion`, `resolvedScheme`, `environmentStatus` |
+| `runtime.h` | `initializeStyle`, `styleName` ([STYLE](STYLE.md)), `setColorMode`, `colorMode`, `setAppearanceSource`, `setEffectsSource`, `setTextScale`, `setReducedMotion`, `resolvedScheme`, `environmentStatus` |
 | `appearancesource.h` | `ColorScheme`, `ColorMode`, `EnvironmentStatus`, interfejs `AppearanceSource` (wstrzyknięte, autorytatywne źródło), `statusName` |
 | `effectssource.h` | `EffectsPreferences`, `EffectsCapabilities` (`std::optional`: brak = nieznane), interfejs `EffectsSource` |
 | `version.h` | `TUXONUI_VERSION_STRING`, `libraryVersion`, `colorTokensVersion`, `foundationTokensVersion` |

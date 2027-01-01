@@ -5,7 +5,7 @@
 
 Powiązane:
 - [Foundation Tokens](../foundation/FOUNDATION-TOKENS.md);
-- [Tuxon Color System 1.1](../color/COLOR-SYSTEM.md);
+- [Tuxon Color System 1.3](../color/COLOR-SYSTEM.md);
 - [zasada spójności wizualnej `D-VC-01`](../VISUAL-CONSISTENCY-PRINCIPLE.md);
 - [architektura TuxonUI](../../architecture/ARCHITECTURE.md).
 
@@ -126,7 +126,7 @@ Brak twardej spacji nie blokuje: Qt zastąpi ją znakiem z fontu zapasowego o po
 - **Tekst próbny:** „Zażółć gęślą jaźń. ZAŻÓŁĆ GĘŚLĄ JAŹŃ.”, z cudzysłowami „ ” i myślnikami.
 - **Zakres prezentacji:** każda rola z §3, w obu motywach, w Selawiku i w Noto Sans.
 - **Kontrola diakrytyków:** nie są przycinane przez interlinię ani przez obszar kontrolki, przy każdej skali z §5.
-- **Kontrast tekstu:** według Color System 1.1 (tokeny `text.*`, WCAG 2.2 AA).
+- **Kontrast tekstu:** według Color System 1.3 (tokeny `text.*`, WCAG 2.2 AA).
 - **Ocena czytelności:** ostateczna ocena należy do Project Ownera, w Gallery.
 
 **Testy automatyczne w M55.2 i M55.3:**

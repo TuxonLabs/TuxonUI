@@ -18,6 +18,8 @@ int main(int argc, char **argv)
                 qPrintable(TuxonUI::libraryVersion()), qPrintable(TuxonUI::colorTokensVersion()),
                 qPrintable(TuxonUI::foundationTokensVersion()));
     TuxonUI::setColorMode(TuxonUI::ColorMode::Dark);
+    // Standard QtQuick.Controls import with the TuxonUI style chosen first.
+    const bool styled = TuxonUI::initializeStyle();
     QQmlEngine engine;
     QQmlComponent c(&engine);
     c.setData("import QtQuick\nimport Tuxon.UI\nItem { property color border: Theme.colors.border.default;"
@@ -33,5 +35,25 @@ int main(int argc, char **argv)
         && o->property("border").value<QColor>().name() == QStringLiteral("#3a506a");
     std::printf("Tuxon.UI imported from %s: %s\n", qPrintable(engine.importPathList().join(u':')), ok ? "PASS" : "FAIL");
     delete o;
-    return ok ? 0 : 1;
+
+    // Tuxon.UI.Style from the prefix: P0 controls come from the style, the
+    // others (CheckBox) from the Basic fallback.
+    QQmlComponent controls(&engine);
+    controls.setData("import QtQuick\nimport QtQuick.Controls\nColumn {"
+                     " property string button: String(b); property color fill: b.background.fill.color;"
+                     " Label {} Button { id: b; text: 'OK' } ToolButton {} TextField {} ScrollView {}"
+                     " ItemDelegate {} CheckBox { id: fallback } property bool basic: fallback.indicator !== null }",
+                     QUrl());
+    QObject *c2 = controls.create();
+    if (!c2) {
+        std::fprintf(stderr, "%s\n", qPrintable(controls.errorString()));
+        return 1;
+    }
+    const bool styleOk = styled && c2->property("button").toString().startsWith(u"Button")
+        && c2->property("fill").value<QColor>().name() == QStringLiteral("#182a40")
+        && c2->property("basic").toBool();
+    std::printf("Tuxon.UI.Style controls from the prefix (%s), Basic fallback: %s\n",
+                qPrintable(c2->property("button").toString()), styleOk ? "PASS" : "FAIL");
+    delete c2;
+    return ok && styleOk ? 0 : 1;
 }

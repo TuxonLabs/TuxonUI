@@ -23,7 +23,7 @@ import generate_tokens  # noqa: E402
 from tuxon_tokens import emit_cpp  # noqa: E402
 from tuxon_tokens.model import TokenError, read_colors, read_foundation  # noqa: E402
 
-COLORS = ROOT / "docs/design-language/color/tokens/tuxon-color-tokens-1.1.json"
+COLORS = ROOT / "docs/design-language/color/tokens/tuxon-color-tokens-1.3.json"
 COLORS_10 = ROOT / "docs/design-language/color/tokens/tuxon-color-tokens-1.0.json"
 FOUNDATION = ROOT / "docs/design-language/foundation/tuxon-foundation-tokens-1.0.json"
 
@@ -37,10 +37,10 @@ def flat(node, path=()):
 
 
 class TestColorModel(unittest.TestCase):
-    def test_all_41_tokens_both_themes(self):
+    def test_all_42_tokens_both_themes(self):
         m = read_colors(COLORS)
-        self.assertEqual(m.version, "1.1.0")
-        self.assertEqual(len(m.tokens), 41)
+        self.assertEqual(m.version, "1.3.0")
+        self.assertEqual(len(m.tokens), 43)
         data = json.loads(COLORS.read_text(encoding="utf-8"))
         for theme in ("light", "dark"):
             src = dict(flat(data["themes"][theme]["colors"]))
@@ -105,16 +105,16 @@ class TestCppEmitter(unittest.TestCase):
         data = json.loads(COLORS.read_text(encoding="utf-8"))
         rows = dict((r[0], (r[1], r[2])) for r in re.findall(r'\{"([a-zA-Z.]+)", (0x[0-9A-F]{8})u, (0x[0-9A-F]{8})u\}',
                                                              self.code))
-        self.assertEqual(len(rows), 41)
+        self.assertEqual(len(rows), 43)
         for theme, idx in (("light", 0), ("dark", 1)):
             for p, v in flat(data["themes"][theme]["colors"]):
                 h = v.lstrip("#").upper()
                 self.assertEqual(rows[".".join(p)][idx], "0x" + (h if len(h) == 8 else "FF" + h))
 
     def test_count_constants(self):
-        self.assertIn("kColorTokenCount = 41;", self.code)
+        self.assertIn("kColorTokenCount = 43;", self.code)
         self.assertIn("kFoundationTokenCount = 34;", self.code)
-        self.assertIn('kColorTokensVersion[] = "1.1.0"', self.code)
+        self.assertIn('kColorTokensVersion[] = "1.3.0"', self.code)
 
     def test_deterministic(self):
         out = io.StringIO()

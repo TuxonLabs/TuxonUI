@@ -3,7 +3,9 @@
 **Wersja:** 1.0 (2026-12-31)
 **Status:** plan **ZATWIERDZONY** przez Project Ownera.
 - M55.1: **zamknięty**.
-- M55.2: **zatwierdzony**, czeka na polecenie wykonania.
+- M55.2: **odebrany i zamknięty** (biblioteka 0.1.0, moduł `Tuxon.UI`); publikacja przez PR do `main`.
+- M55.3: **odebrany i zamknięty** (2027-01-01): styl `Tuxon.UI.Style`, kontrolki P0 i Gallery, wraz z korektą stanów interakcji (Color System 1.2) i domknięciem dostępności (Color System 1.3); publikacja po M55.2.
+- M55.4: **nierozpoczęty**; wymaga osobnej decyzji Project Ownera.
 
 Każdy etap zaczyna się wyłącznie na podstawie osobnej decyzji Project Ownera.
 
@@ -24,8 +26,8 @@ Powiązane: [architektura](ARCHITECTURE.md), [komponenty](COMPONENTS.md), [pakie
 |---|---|---|
 | **M55.0** | analiza stanu zastanego, decyzje architektoniczne | zakończony |
 | **M55.1** | walidacja wykonalności i architektury: eksperymenty techniczne, [Color System 1.1](../design-language/color/COLOR-SYSTEM.md), [Typography System 1.0](../design-language/typography/TYPOGRAPHY-SYSTEM.md), [Foundation Tokens](../design-language/foundation/FOUNDATION-TOKENS.md) | **zamknięty**; wyniki przyjęte w niezależnej weryfikacji ([architektura §11](ARCHITECTURE.md#11-walidacja-wykonalności-m551)) |
-| **M55.2** | fundament: tokeny, Theme Runtime, moduł `Tuxon.UI` | **zatwierdzony**; czeka na polecenie wykonania |
-| **M55.3** | styl `Tuxon.UI.Style` i kontrolki P0, szkielet Gallery | planowany |
+| **M55.2** | fundament: tokeny, Theme Runtime, moduł `Tuxon.UI` | **zamknięty** |
+| **M55.3** | styl `Tuxon.UI.Style` i kontrolki P0, szkielet Gallery | **zamknięty** (Color System 1.3) |
 | **M55.4** | komponenty P1, styl zapasowy, pełna Gallery | planowany |
 | **M55.5** | pakietowanie Debiana i testy integracyjne | planowany |
 | **M55.6** | niezależny audyt końcowy | planowany |
