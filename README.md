@@ -2,7 +2,7 @@
 
 TuxonUI is the user interface library of the Tuxon ecosystem. It will become the shared visual and component foundation for **Tuxon Desktop Environment (TDE)** and for applications built for Tuxon.
 
-> **Status: M55 — Core Components, in progress.** Version 0.1 (M55.2) contains the foundation: the `Tuxon.UI` QML module and `libTuxonUI` with typed tokens, theme, typography and effects runtimes, `Surface`, `FocusIndicator`, `Separator` and `Icon`. The M55.3 work in progress adds the `Tuxon.UI.Style` Qt Quick Controls style for the eight P0 controls and TuxonUI Gallery (`gallery/`); it awaits visual acceptance. There is no P1 component yet, and the API is not stable. Building and API: [docs/library/FOUNDATION-API.md](docs/library/FOUNDATION-API.md), style and Gallery: [docs/library/STYLE.md](docs/library/STYLE.md) (in Polish). The design documentation is in `docs/`.
+> **Status: M55 — Core Components, in progress.** Version 0.1 (M55.2) contains the foundation: the `Tuxon.UI` QML module and `libTuxonUI` with typed tokens, theme, typography and effects runtimes, `Surface`, `FocusIndicator`, `Separator` and `Icon`. M55.3 (accepted) added the `Tuxon.UI.Style` Qt Quick Controls style for the eight P0 controls and TuxonUI Gallery (`gallery/`). M55.4 (accepted) added the P1 controls of the style (CheckBox, Switch, Slider, ComboBox, Dialog, Menu, ProgressBar, BusyIndicator), the `Tuxon.UI.Components` module (ListHeader, Card, PageHeader, Section, NavigationItem, NavigationSidebar, SearchField, SegmentedControl, InfoBanner, EmptyState, ErrorState, LoadingState, StatusIndicator), the fallback style palette and the full Gallery with an example application and visual regression tests. All 37 P0 and P1 items of the M55 scope are implemented; Color System 1.4. Next: M55.5 (Debian packaging and integration tests), not started. The API is not stable. Building and API: [docs/library/FOUNDATION-API.md](docs/library/FOUNDATION-API.md), style and Gallery: [docs/library/STYLE.md](docs/library/STYLE.md), components: [docs/library/COMPONENTS-API.md](docs/library/COMPONENTS-API.md) (in Polish). The design documentation is in `docs/`.
 
 ## Role in the Tuxon ecosystem
 
@@ -46,7 +46,8 @@ The **Tuxon Design Language (TDL)** is the technology-independent visual standar
 See [`docs/`](docs/README.md). Completed so far:
 
 - [Visual Consistency Principle](docs/design-language/VISUAL-CONSISTENCY-PRINCIPLE.md) (`D-VC-01`) — the binding, ecosystem-wide principle of visual consistency (in Polish)
-- [Tuxon Color System 1.3](docs/design-language/color/COLOR-SYSTEM.md) — colour architecture, tokens (JSON source of truth), Adaptive Glass, system colour scheme, accessibility (in Polish)
+- [Tuxon Color System 1.4](docs/design-language/color/COLOR-SYSTEM.md) — colour architecture, tokens (JSON source of truth), Adaptive Glass, system colour scheme, accessibility (in Polish)
+- [P0 controls](docs/design-language/components/CONTROLS-P0.md) and [P1 components](docs/design-language/components/COMPONENTS-P1.md) — state-to-token maps (in Polish)
 - [Launcher A — App Center](docs/design-language/components/LAUNCHER-APP-CENTER.md) — concept document for the Tuxon Launcher, variant A (App Center), with approved decisions on placement, size and column proportions (synchronised with the Launcher A acceptance in Tuxon Desktop) and a list of open questions. Not yet an approved component specification (in Polish)
 
 ## Contributing
