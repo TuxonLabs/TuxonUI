@@ -41,8 +41,9 @@ T.Dialog {
         if (!box)
             return null
         let first = null
-        for (let i = 0; i < box.count; ++i) {
-            const button = box.itemAt(i) as T.AbstractButton
+        const buttons = box.contentChildren
+        for (let i = 0; i < buttons.length; ++i) {
+            const button = buttons[i] as T.AbstractButton
             if (!button || !button.visible || !button.enabled)
                 continue
             if (!first)
@@ -54,8 +55,7 @@ T.Dialog {
         return first
     }
     function _tuxonFocusInContent(): bool {
-        const w = control.contentItem ? control.contentItem.Window.window : null
-        let item = w ? w.activeFocusItem : null
+        let item = control.contentItem ? control.contentItem.Window.activeFocusItem : null
         while (item) {
             if (item === control.contentItem)
                 return true
@@ -72,8 +72,10 @@ T.Dialog {
         // A reopened dialog restores the focus to the same button with
         // another reason; move it away first so that the keyboard focus ring
         // is shown every time the dialog opens.
+        // (The dialog's focus scope is already active here, so giving the
+        // content the focus within the scope moves the active focus to it.)
         if (button.activeFocus)
-            control.contentItem.forceActiveFocus(Qt.OtherFocusReason)
+            control.contentItem.focus = true
         button.forceActiveFocus(Qt.TabFocusReason)
     }
 

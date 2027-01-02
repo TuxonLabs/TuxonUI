@@ -83,19 +83,23 @@ Item {
             required property ListHeaderColumn modelData
             required property int index
             readonly property bool sorted: header.sortColumn === cell.index
+            // Internal, not API: the column read once (a ListHeaderColumn
+            // property looked up through modelData can be shadowed).
+            readonly property bool _tuxonSortable: cell.modelData.sortable
+            readonly property string _tuxonTitle: cell.modelData.title
 
             x: header.columnX(cell.index)
             width: header.columnWidth(cell.index)
             height: header.height
-            hoverEnabled: cell.modelData.sortable
-            focusPolicy: cell.modelData.sortable ? Qt.StrongFocus : Qt.NoFocus
+            hoverEnabled: cell._tuxonSortable
+            focusPolicy: cell._tuxonSortable ? Qt.StrongFocus : Qt.NoFocus
             leftPadding: Theme.foundation.space.md
             rightPadding: Theme.foundation.space.md
-            text: cell.modelData.title
+            text: cell._tuxonTitle
             font: Typography.caption.font
 
             Accessible.role: Accessible.ColumnHeader
-            Accessible.name: cell.modelData.title
+            Accessible.name: cell._tuxonTitle
             Accessible.description: cell.sorted ? (header.sortOrder === Qt.AscendingOrder
                                                    ? header.ascendingText : header.descendingText) : ""
             onClicked: header.activate(cell.index)
@@ -132,7 +136,7 @@ Item {
                     anchors.margins: Theme.foundation.space.xs / 2
                     radius: Theme.foundation.radius.item
                     color: cell.down ? Theme.colors.state.pressed : Theme.colors.state.hover
-                    opacity: cell.modelData.sortable && (cell.hovered || cell.down) ? 1 : 0
+                    opacity: cell._tuxonSortable && (cell.hovered || cell.down) ? 1 : 0
                     visible: opacity > 0
                     Behavior on opacity {
                         id: hoverFade

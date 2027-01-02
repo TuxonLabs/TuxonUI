@@ -14,15 +14,15 @@ case "$work" in /usr*|/opt*|/etc*|/) echo "refusing system path $work" >&2; exit
 prefix=$work/prefix
 mkdir -p "$work"
 cmake -S "$src" -B "$work/build" -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_INSTALL_PREFIX="$prefix" -DTUXONUI_BUILD_TESTS=OFF
-cmake --build "$work/build" -j"${JOBS:-4}"
+cmake --build "$work/build" -j"${JOBS:-2}"
 cmake --install "$work/build"
 ( cd "$prefix" && find . -type f -o -type l | sort ) > "$work/installed-files.txt"
 cmake -S "$src/tests/install" -B "$work/build-check" -DCMAKE_PREFIX_PATH="$prefix"
 cmake --build "$work/build-check"
 cmake -S "$src/examples/foundation-demo" -B "$work/build-demo" -DCMAKE_PREFIX_PATH="$prefix"
-cmake --build "$work/build-demo" -j"${JOBS:-4}"
+cmake --build "$work/build-demo" -j"${JOBS:-2}"
 cmake -S "$src/gallery" -B "$work/build-gallery" -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_PREFIX_PATH="$prefix" -DCMAKE_INSTALL_PREFIX="$prefix"
-cmake --build "$work/build-gallery" -j"${JOBS:-4}"
+cmake --build "$work/build-gallery" -j"${JOBS:-2}"
 cmake --install "$work/build-gallery"
 libdir=$(cd "$prefix" && ls -d lib*/ | head -n1)
 export QML_IMPORT_PATH="$prefix/${libdir}qml" QT_QPA_PLATFORM=offscreen
@@ -48,5 +48,14 @@ $run "$work/build-demo/tuxonui-foundation-demo" --screenshot "$work/demo-system.
 # Gallery from the prefix, without QML_IMPORT_PATH: it finds TuxonUI by itself.
 mkdir -p "$work/gallery-offscreen"
 env -u QML_IMPORT_PATH $run "$prefix/bin/tuxonui-gallery" --screenshot "$work/gallery-offscreen"
-test "$(ls "$work/gallery-offscreen" | wc -l)" -eq 32
+test "$(ls "$work/gallery-offscreen" | wc -l)" -eq 48
+# Visual regression against the controlled references (M55.4), when Selawik
+# is available: the test takes its own screenshots in a controlled environment.
+if fc-match -f '%{file}' Selawik | grep -qi selaw; then
+  cmake -S "$src/gallery" -B "$work/build-gallery" -DTUXONUI_GALLERY_VISUAL_TEST=ON
+  cmake --build "$work/build-gallery" -j"${JOBS:-2}"
+  ctest --test-dir "$work/build-gallery" --output-on-failure
+else
+  echo "visual regression: SKIPPED (Selawik not found)"
+fi
 echo "install check: PASS"

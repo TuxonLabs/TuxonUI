@@ -1,0 +1,19 @@
+{
+  "description": "Rectangles (x, y, width, height) in window coordinates of the Gallery screenshots (1280 x 860) that depend on the environment and are not compared. 'images' is a regular expression for the screenshot name without .png.",
+  "masks": [
+    { "images": ".*", "rect": [0, 816, 224, 44], "why": "library version in the navigation" },
+    { "images": "controls-.*-text200", "rect": [0, 800, 378, 60], "why": "library version in the navigation at 200% text" },
+    { "images": "overview-.*", "rect": [480, 226, 776, 196], "why": "library, token, font, Gallery versions and the Qt platform" },
+    { "images": "overview-.*", "rect": [260, 552, 996, 30], "why": "colour scheme source and environment state" },
+    { "images": "typography-.*", "rect": [260, 204, 996, 60], "why": "font family status and diagnostics" }
+  ],
+  "strictDescription": "Regions compared pixel by pixel with their own tolerance; one differing pixel fails the image. They guard details below the image-wide limit.",
+  "strict": [
+    { "images": "example-(light|dark)", "rect": [249, 158, 16, 16], "tolerance": 4, "why": "top-left corner of the example application window: border arc" },
+    { "images": "example-(light|dark)", "rect": [1240, 158, 16, 16], "tolerance": 4, "why": "top-right corner of the example application window: border arc" },
+    { "images": "example-(light|dark)", "rect": [249, 780, 16, 16], "tolerance": 4, "why": "bottom-left corner of the example application window: border arc" },
+    { "images": "example-(light|dark)", "rect": [1240, 780, 16, 16], "tolerance": 4, "why": "bottom-right corner of the example application window: border arc" },
+    { "images": "appearance-(light|dark)", "rect": [272, 805, 16, 16], "tolerance": 4, "why": "top-left rounded corner of the colour stripes under the material samples" },
+    { "images": "appearance-(light|dark)", "rect": [1216, 805, 16, 16], "tolerance": 4, "why": "top-right rounded corner of the colour stripes under the material samples" }
+  ]
+}

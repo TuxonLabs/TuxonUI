@@ -4,7 +4,6 @@
 
 import QtQuick
 import QtQuick.Templates as T
-import Tuxon.UI
 
 // ScrollView of Tuxon.UI.Style (CONTROLS-P0.md §7): no background of its own;
 // the bars lie over the content, the vertical one at the end edge (right, or
