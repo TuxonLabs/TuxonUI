@@ -71,7 +71,7 @@ Nagłówek nie sortuje danych. Aplikacja sortuje model po `sortRequested` i usta
 | `LoadingState` | `Item` | `text`, `running` | — |
 | `StatusIndicator` | `Item` | `type` (`StatusIndicator.Success`, `Warning`, `Error`, `Info`, `Neutral`), `text` | — |
 
-`InfoBanner` nie ukrywa się sam. Po `closed()` aplikacja ustawia `visible: false` albo usuwa komunikat z modelu.
+`InfoBanner` nie ukrywa się sam. Po `closed()` aplikacja ustawia `visible: false` albo usuwa komunikat z modelu. Komunikaty `Warning` i `Error` są ogłaszane technologiom asystującym, gdy się pojawiają lub zmieniają treść ([COMPONENTS-P1 §17](../design-language/components/COMPONENTS-P1.md#17-infobanner-komponent)); aplikacja nie wywołuje `Accessible.announce()` sama, żeby nie dublować ogłoszenia. `NavigationItem` obsługuje akcję `Press` technologii asystujących (emituje `clicked()`).
 
 ## 6. Przykład
 

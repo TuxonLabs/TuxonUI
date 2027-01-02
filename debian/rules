@@ -1,0 +1,56 @@
+#!/usr/bin/make -f
+# SPDX-FileCopyrightText: 2027 Michał Mazur (TuxonLabs)
+#
+# SPDX-License-Identifier: MIT
+
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+include /usr/share/dpkg/architecture.mk
+
+# The Gallery is a separate CMake project (gallery/) built against the
+# library installed into debian/tmp.
+GALLERY_BUILD = obj-gallery-$(DEB_HOST_GNU_TYPE)
+
+ifneq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
+TESTS = OFF
+else
+TESTS = ON
+endif
+
+%:
+	dh $@ --buildsystem=cmake
+
+# QML modules in the Debian Qt 6 import path; no RUNPATH in a system
+# installation (the library is in the default search path).
+override_dh_auto_configure:
+	dh_auto_configure -- \
+		-DTUXONUI_BUILD_TESTS=$(TESTS) \
+		-DTUXONUI_QML_INSTALL_DIR=lib/$(DEB_HOST_MULTIARCH)/qt6/qml \
+		-DCMAKE_SKIP_INSTALL_RPATH=ON
+
+# One test at a time: the QML tests render offscreen and are timed.
+override_dh_auto_test:
+	dh_auto_test --no-parallel
+
+override_dh_auto_install:
+	dh_auto_install
+	dh_auto_configure --sourcedirectory=gallery --builddirectory=$(GALLERY_BUILD) -- \
+		-DCMAKE_PREFIX_PATH=$(CURDIR)/debian/tmp/usr \
+		-DTUXONUI_GALLERY_QML_IMPORT_DIR= \
+		-DCMAKE_SKIP_INSTALL_RPATH=ON
+	dh_auto_build --sourcedirectory=gallery --builddirectory=$(GALLERY_BUILD)
+	dh_auto_install --sourcedirectory=gallery --builddirectory=$(GALLERY_BUILD)
+
+override_dh_auto_clean:
+	dh_auto_clean
+	rm -rf $(GALLERY_BUILD)
+
+# 0.x: binary compatibility only within the same minor version
+# (PACKAGING-AND-LICENSING.md §2).
+override_dh_makeshlibs:
+	dh_makeshlibs -V "libtuxonui0 (>= 0.1.0), libtuxonui0 (<< 0.2~)"
+
+# MIT notice next to the token files (PACKAGING-AND-LICENSING.md §3).
+override_dh_install-indep:
+	dh_install -i
+	install -D -m 0644 debian/tuxonui-tokens.NOTICE \
+		debian/tuxonui-tokens/usr/share/tuxonui/tokens/NOTICE

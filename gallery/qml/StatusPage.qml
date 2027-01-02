@@ -37,7 +37,7 @@ GalleryPage {
             Label { text: qsTr("Nieokreślony") }
             ProgressBar { Layout.preferredWidth: 300; indeterminate: true; Accessible.name: qsTr("Przygotowywanie") }
             Label { text: qsTr("Nieaktywny") }
-            ProgressBar { Layout.preferredWidth: 300; from: 0; to: 100; value: 60; enabled: false }
+            ProgressBar { Layout.preferredWidth: 300; from: 0; to: 100; value: 60; enabled: false; Accessible.name: qsTr("Synchronizacja") }
         }
     }
 

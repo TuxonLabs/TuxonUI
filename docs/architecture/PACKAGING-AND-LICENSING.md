@@ -1,7 +1,7 @@
 # TuxonUI — pakietowanie i licencjonowanie
 
 **Wersja:** 1.0 (2026-12-31)
-**Status:** **ZATWIERDZONY** przez Project Ownera (etap M55). Pakiety powstają w etapie M55.5.
+**Status:** **ZATWIERDZONY** przez Project Ownera (etap M55). Pakiety zrealizowano w M55.5 i M55.5A (§7) i wydano w TuxonUI 0.1.0; instrukcja: [INSTALL](../library/INSTALL.md).
 
 To analiza techniczna, a **nie opinia prawna**. Podstawa: [polityka licencyjna](../LICENSING-POLICY.md) (decyzja PO-2) i [raport wprowadzenia polityki](../PO-2-IMPLEMENTATION-REPORT.md) §9; dokument ich nie powtarza. Powiązane: [architektura](ARCHITECTURE.md), [roadmapa](ROADMAP.md).
 
@@ -10,9 +10,9 @@ To analiza techniczna, a **nie opinia prawna**. Podstawa: [polityka licencyjna](
 | Pakiet | Arch | Zawartość | Licencja | Zależności |
 |---|---|---|---|---|
 | `libtuxonui0` | any | `/usr/lib/<multiarch>/libTuxonUI.so.0.N.M` (runtime C++: Theme Runtime, źródła, Effects, wygenerowane tokeny) | LGPL-3.0-or-later | `${shlibs:Depends}` (Qt 6 Core, Gui, Qml, Quick, DBus z Debiana) |
-| `qml6-module-tuxon-ui` | any | `/usr/lib/<multiarch>/qt6/qml/Tuxon/UI/`, `…/UI/Style/`, `…/UI/Components/`: `qmldir`, wtyczki `.so`, `*.qmltypes`; QML skompilowany przez `qmlcachegen` w bibliotece | LGPL-3.0-or-later | `libtuxonui0 (= ${binary:Version})`, `qml6-module-qtquick-controls`, `qml6-module-qtquick-templates`, `qml6-module-qtquick-layouts`; **Recommends:** `fonts-noto-core`. Relację do przyszłego pakietu `tuxon-fonts` (Selawik) ustala M55.5; w oficjalnej dystrybucji Selawik zapewnia `tuxon-desktop`, który wymaga `tuxon-fonts` |
+| `qml6-module-tuxon-ui` | any | `/usr/lib/<multiarch>/qt6/qml/Tuxon/UI/`, `…/UI/Style/`, `…/UI/Components/`: `qmldir`, wtyczki `.so`, `*.qmltypes`; QML skompilowany przez `qmlcachegen` w bibliotece | LGPL-3.0-or-later | `libtuxonui0 (= ${binary:Version})`, `qml6-module-qtquick-controls`, `qml6-module-qtquick-templates`, `qml6-module-qtquick-layouts`; **Recommends:** `fonts-noto-core`. Relacja do przyszłego pakietu `tuxon-fonts` (Selawik), decyzja Project Ownera M55.5: brak relacji w 0.1.0, docelowo `Recommends: tuxon-fonts`; w oficjalnej dystrybucji Selawik zapewnia `tuxon-desktop`, który wymaga `tuxon-fonts` |
 | `libtuxonui-dev` | any | `/usr/include/TuxonUI/`, `libTuxonUI.so`, `/usr/lib/<multiarch>/cmake/TuxonUI/` | LGPL-3.0-or-later | `libtuxonui0 (= ${binary:Version})`, `qml6-module-tuxon-ui (= ${binary:Version})`, `qt6-base-dev`, `qt6-declarative-dev` |
-| `tuxonui-tokens` | all | `/usr/share/tuxonui/tokens/tuxon-color-tokens-1.4.json` (Color System 1.4, źródło biblioteki), `tuxon-foundation-tokens-1.0.json` (źródło `docs/design-language/foundation/`). Plik `tuxon-color-tokens-1.0.json` zostaje w repozytorium dla dotychczasowych konsumentów; czy pakiet też go instaluje, ustala M55.5 | MIT | — |
+| `tuxonui-tokens` | all | `/usr/share/tuxonui/tokens/tuxon-color-tokens-1.4.json` (Color System 1.4, źródło biblioteki), `tuxon-foundation-tokens-1.0.json` (źródło `docs/design-language/foundation/`). Plik `tuxon-color-tokens-1.0.json` zostaje w repozytorium dla dotychczasowych konsumentów; pakiet go **nie** instaluje (decyzja Project Ownera M55.5) | MIT | — |
 | `tuxonui-gallery` | any | `/usr/bin/tuxonui-gallery`, `.desktop`, ikona | MIT | `qml6-module-tuxon-ui (= ${binary:Version})`; żaden pakiet środowiska Tuxon od niego nie zależy |
 
 - **Bez osobnego pakietu dokumentacji** w M55. Dokumentacja jest w repozytorium (CC-BY-4.0). Pakiet `-doc` ma sens dopiero przy generowanej dokumentacji API.
@@ -105,3 +105,35 @@ To analiza techniczna, a **nie opinia prawna**. Podstawa: [polityka licencyjna](
 - symbole, SONAME, qmltypes i nagłówki A i B identyczne.
 
 Ograniczenia: jedna para wariantów, ten sam kompilator i Qt, brak `abidiff`, brak wariantu pakietowego. Wynik nie jest ogólną gwarancją ABI. Pełny test należy do M55.5.
+
+## 7. Realizacja w M55.5
+
+Decyzje Project Ownera (M55.5):
+- `Maintainer: Michał Mazur (TuxonLabs) <michal.mazur@tuxon.eu>`;
+- format `3.0 (quilt)`, wersja `0.1.0-1`, dystrybucja `trixie`;
+- plik `.desktop` Gallery `org.tuxonlabs.TuxonUIGallery`, ikona z motywu systemowego, bez nowej grafiki;
+- tokeny bez pliku 1.0;
+- brak relacji do `tuxon-fonts` w 0.1.0.
+
+Uzupełnienia wykonawcze względem tabeli §1, wynikające z rzeczywistego użycia:
+
+| Pakiet | Uzupełnienie | Powód |
+|---|---|---|
+| `qml6-module-tuxon-ui` | `Depends`: `qml6-module-qtqml`, `qml6-module-qtquick` (obok zatwierdzonych modułów Controls, Templates, Layouts) oraz `qt6-svg-plugins` (decyzja Project Ownera M55.5A: przeniesione z `Recommends`) | importy QML biblioteki; ikony motywów są w SVG i bez wtyczki Qt ich nie wczytuje — `Icon` i ikony kontrolek nie działałyby przy instalacji bez pakietów zalecanych. Konkretny motyw ikon nie jest zależnością |
+| `qml6-module-tuxon-ui` | `qt6-declarative-private-abi (= <wersja Qt>)` dodawane automatycznie przez `dh_shlibdeps` | wtyczki stylu korzystają z prywatnego API Qt Quick Templates; przy zmianie wersji Qt pakiety trzeba przebudować |
+| `tuxonui-gallery` | `Depends`: `qml6-module-qtquick-window`, `qt6-svg-plugins`; `Recommends`: `adwaita-icon-theme`; strona `man` | importy i ikony nawigacji |
+| `tuxonui-tokens` | nota MIT `/usr/share/tuxonui/tokens/NOTICE` | §3 |
+| wszystkie | brak `RUNPATH` w instalacji systemowej (`CMAKE_SKIP_INSTALL_RPATH`); prefiks prywatny zachowuje `RUNPATH` | biblioteka leży w domyślnej ścieżce wyszukiwania |
+
+Kryteria z roadmapy:
+- `lintian`: 0 błędów; ostrzeżenia sklasyfikowane, bez nadpisań;
+- zależności `(>= 0.1.0), (<< 0.2~)` w pliku `shlibs`;
+- test podmiany biblioteki (§6), wariant pakietowy: **PASS**.
+  - Ta sama binarka aplikacji po instalacji zmienionych pakietów tego samego SONAME wykazała zmianę w C++ i QML stylu.
+  - Po powrocie do wersji oryginalnej zmiana zniknęła.
+  - Ograniczenia jak w §6: jedna para wariantów, bez `abidiff`.
+
+Testy czystej instalacji, aktualizacji i odinstalowania wykonano w czystym Debianie 13 (chroot w przestrzeni nazw użytkownika): [INSTALL §7](../library/INSTALL.md#7-wyniki-walidacji-m555).
+- Poprzednie wydanie nie istnieje, więc aktualizację sprawdzono względem lokalnego buildu testowego.
+- Instalacja `qml6-module-tuxon-ui` z `--no-install-recommends` instaluje wtyczki SVG; aplikacja rysuje kontrolowaną ikonę SVG bez motywu Adwaita, a po wymuszonym usunięciu wtyczek — nie (kontrola negatywna, M55.5A).
+- Publikacja pakietów (repozytorium APT, tag wydania) wymaga osobnej decyzji Project Ownera.

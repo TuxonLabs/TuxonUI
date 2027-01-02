@@ -28,6 +28,7 @@ int main(int argc, char **argv)
     app.setApplicationName(QStringLiteral("tuxonui-gallery"));
     app.setApplicationDisplayName(QStringLiteral("TuxonUI Gallery"));
     app.setApplicationVersion(QStringLiteral(TUXONUI_GALLERY_VERSION));
+    app.setDesktopFileName(QStringLiteral("org.tuxonlabs.TuxonUIGallery"));
 
     QCommandLineParser cli;
     cli.setApplicationDescription(QStringLiteral("TuxonUI Gallery"));
@@ -73,7 +74,9 @@ int main(int argc, char **argv)
     TuxonUI::initializeStyle();
 
     QQmlApplicationEngine engine;
+#ifdef TUXONUI_GALLERY_QML_IMPORT_DIR
     engine.addImportPath(QStringLiteral(TUXONUI_GALLERY_QML_IMPORT_DIR));
+#endif
     GalleryTools tools(QStringLiteral(TUXONUI_GALLERY_VERSION));
     engine.setInitialProperties({
         {QStringLiteral("galleryEffects"), QVariant::fromValue<QObject *>(&effects)},

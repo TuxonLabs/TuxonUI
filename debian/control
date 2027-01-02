@@ -1,0 +1,109 @@
+Source: tuxonui
+Section: libs
+Priority: optional
+Maintainer: Michał Mazur (TuxonLabs) <michal.mazur@tuxon.eu>
+Build-Depends: debhelper-compat (= 13),
+               cmake (>= 3.21),
+               python3,
+               qt6-base-dev (>= 6.8),
+               qt6-base-dev-tools (>= 6.8),
+               qt6-declarative-dev (>= 6.8),
+               qt6-declarative-dev-tools (>= 6.8),
+               adwaita-icon-theme <!nocheck>,
+               dbus-daemon <!nocheck>,
+               fontconfig <!nocheck>,
+               fonts-dejavu-core <!nocheck>,
+               fonts-noto-core <!nocheck>,
+               qml6-module-qtqml,
+               qml6-module-qtquick,
+               qml6-module-qtquick-controls,
+               qml6-module-qtquick-layouts,
+               qml6-module-qtquick-templates,
+               qml6-module-qtquick-window,
+               qml6-module-qttest <!nocheck>,
+               qt6-svg-plugins <!nocheck>
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+Homepage: https://github.com/TuxonLabs/TuxonUI
+Vcs-Browser: https://github.com/TuxonLabs/TuxonUI
+Vcs-Git: https://github.com/TuxonLabs/TuxonUI.git
+
+Package: libtuxonui0
+Architecture: any
+Multi-Arch: same
+Depends: ${misc:Depends}, ${shlibs:Depends}
+Description: Tuxon user interface library - runtime library
+ TuxonUI is the native Qt 6 / QML library of the Tuxon visual language
+ (TDL): typed design tokens, theme, typography and effects, a Qt Quick
+ Controls style and composite components.
+ .
+ This package contains the shared library. Applications also need the
+ QML modules from qml6-module-tuxon-ui.
+
+Package: qml6-module-tuxon-ui
+Architecture: any
+Multi-Arch: same
+Depends: libtuxonui0 (= ${binary:Version}),
+         qml6-module-qtqml,
+         qml6-module-qtquick,
+         qml6-module-qtquick-controls,
+         qml6-module-qtquick-layouts,
+         qml6-module-qtquick-templates,
+         qt6-svg-plugins,
+         ${misc:Depends},
+         ${shlibs:Depends}
+Recommends: fonts-noto-core
+Description: Tuxon user interface library - QML modules
+ TuxonUI is the native Qt 6 / QML library of the Tuxon visual language
+ (TDL): typed design tokens, theme, typography and effects, a Qt Quick
+ Controls style and composite components.
+ .
+ This package contains the QML modules Tuxon.UI (foundation), Tuxon.UI.Style
+ (Qt Quick Controls style) and Tuxon.UI.Components. The interface font is
+ Selawik; without it, Noto Sans is used.
+
+Package: libtuxonui-dev
+Section: libdevel
+Architecture: any
+Multi-Arch: same
+Depends: libtuxonui0 (= ${binary:Version}),
+         qml6-module-tuxon-ui (= ${binary:Version}),
+         qt6-base-dev (>= 6.8),
+         qt6-declarative-dev (>= 6.8),
+         ${misc:Depends}
+Description: Tuxon user interface library - development files
+ TuxonUI is the native Qt 6 / QML library of the Tuxon visual language
+ (TDL): typed design tokens, theme, typography and effects, a Qt Quick
+ Controls style and composite components.
+ .
+ This package contains the C++ headers, the development symlink and the
+ CMake package configuration (find_package(TuxonUI)).
+
+Package: tuxonui-tokens
+Section: misc
+Architecture: all
+Multi-Arch: foreign
+Depends: ${misc:Depends}
+Description: Tuxon visual language design tokens
+ Design tokens of the Tuxon visual language in JSON: Color System 1.4
+ (Light and Dark) and Foundation Tokens 1.0 (spacing, sizes, radii,
+ typography, motion). They are meant for tools outside QML; the TuxonUI
+ library has the tokens compiled in and does not need this package.
+
+Package: tuxonui-gallery
+Section: devel
+Architecture: any
+Depends: qml6-module-tuxon-ui (= ${binary:Version}),
+         qml6-module-qtquick-controls,
+         qml6-module-qtquick-layouts,
+         qml6-module-qtquick-window,
+         qt6-svg-plugins,
+         ${misc:Depends},
+         ${shlibs:Depends}
+Recommends: adwaita-icon-theme
+Description: Tuxon user interface library - demonstration application
+ TuxonUI Gallery shows the foundation, colours, typography, the controls of
+ the Tuxon.UI.Style style, the Tuxon.UI.Components components and their
+ states, and an example application, with theme, effects and scale
+ switches. It is a demonstration and design tool; no part of the Tuxon
+ desktop depends on it.

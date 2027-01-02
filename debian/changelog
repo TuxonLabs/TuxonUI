@@ -1,0 +1,7 @@
+tuxonui (0.1.0-1) trixie; urgency=medium
+
+  * Initial release: libtuxonui0, qml6-module-tuxon-ui, libtuxonui-dev,
+    tuxonui-tokens and tuxonui-gallery (M55: foundation, P0 and P1
+    controls and components, Color System 1.4).
+
+ -- Michał Mazur (TuxonLabs) <michal.mazur@tuxon.eu>  Sat, 02 Jan 2027 14:00:00 +0100

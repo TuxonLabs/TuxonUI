@@ -107,7 +107,7 @@ Właściwości o nazwach zaczynających się od `_tuxon` są wewnętrzne i nie n
 - Wygląd (powierzchnie i efekty);
 - Skalowanie i dostępność (skala tekstu, ograniczony ruch).
 
-Gallery korzysta wyłącznie z zainstalowanej biblioteki (jak każda aplikacja zewnętrzna). Budowanie do prywatnego prefiksu, bez uprawnień administratora i bez instalacji w systemie: Budowanie do prywatnego prefiksu, bez uprawnień administratora i bez instalacji w systemie:
+Gallery korzysta wyłącznie z zainstalowanej biblioteki (jak każda aplikacja zewnętrzna). Z pakietu Debiana `tuxonui-gallery` uruchamia się ją poleceniem `tuxonui-gallery` albo z menu; opcje: `man tuxonui-gallery` ([INSTALL §6](INSTALL.md#6-gallery-z-pakietu)). Budowanie do prywatnego prefiksu, bez uprawnień administratora i bez instalacji w systemie:
 
 ```sh
 gallery/run-gallery.sh                 # buduje przy pierwszym uruchomieniu, potem startuje

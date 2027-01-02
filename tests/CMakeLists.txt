@@ -129,6 +129,11 @@ add_executable(tst_style_accessible style/tst_style_accessible.cpp)
 target_link_libraries(tst_style_accessible PRIVATE TuxonUI Qt6::Test Qt6::Qml Qt6::Quick)
 add_dependencies(tst_style_accessible TuxonUIplugin TuxonUIStyle TuxonUIImpl TuxonUIComponents)
 tuxonui_test(tst_style_accessible COMMAND $<TARGET_FILE:tst_style_accessible>)
+# InfoBanner announcements and NavigationSidebar activation by assistive technology (M55.5A).
+add_executable(tst_components_accessible components/tst_components_accessible.cpp)
+target_link_libraries(tst_components_accessible PRIVATE TuxonUI Qt6::Test Qt6::Qml Qt6::Quick)
+add_dependencies(tst_components_accessible TuxonUIplugin TuxonUIStyle TuxonUIImpl TuxonUIComponents)
+tuxonui_test(tst_components_accessible COMMAND $<TARGET_FILE:tst_components_accessible>)
 add_test(NAME qmllint_style COMMAND ${CMAKE_COMMAND} --build ${CMAKE_BINARY_DIR} --target TuxonUIStyle_qmllint)
 set_tests_properties(qmllint_style PROPERTIES FAIL_REGULAR_EXPRESSION "Warning|Error|warning|error")
 add_test(NAME qmllint_style_tests

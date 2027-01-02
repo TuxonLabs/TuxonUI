@@ -2,7 +2,7 @@
 
 TuxonUI is the user interface library of the Tuxon ecosystem. It will become the shared visual and component foundation for **Tuxon Desktop Environment (TDE)** and for applications built for Tuxon.
 
-> **Status: M55 — Core Components, in progress.** Version 0.1 (M55.2) contains the foundation: the `Tuxon.UI` QML module and `libTuxonUI` with typed tokens, theme, typography and effects runtimes, `Surface`, `FocusIndicator`, `Separator` and `Icon`. M55.3 (accepted) added the `Tuxon.UI.Style` Qt Quick Controls style for the eight P0 controls and TuxonUI Gallery (`gallery/`). M55.4 (accepted) added the P1 controls of the style (CheckBox, Switch, Slider, ComboBox, Dialog, Menu, ProgressBar, BusyIndicator), the `Tuxon.UI.Components` module (ListHeader, Card, PageHeader, Section, NavigationItem, NavigationSidebar, SearchField, SegmentedControl, InfoBanner, EmptyState, ErrorState, LoadingState, StatusIndicator), the fallback style palette and the full Gallery with an example application and visual regression tests. All 37 P0 and P1 items of the M55 scope are implemented; Color System 1.4. Next: M55.5 (Debian packaging and integration tests), not started. The API is not stable. Building and API: [docs/library/FOUNDATION-API.md](docs/library/FOUNDATION-API.md), style and Gallery: [docs/library/STYLE.md](docs/library/STYLE.md), components: [docs/library/COMPONENTS-API.md](docs/library/COMPONENTS-API.md) (in Polish). The design documentation is in `docs/`.
+> **Status: TuxonUI 0.1.0 — first release (M55 — Core Components, accepted).** The release contains `libTuxonUI` (typed design tokens, theme, typography and effects runtimes) and three QML modules: `Tuxon.UI` (foundation: `Theme`, `Typography`, `Effects`, `Surface`, `FocusIndicator`, `Separator`, `Icon`), `Tuxon.UI.Style` (a Qt Quick Controls style for the P0 and P1 controls, with a token-based fallback palette for other standard controls) and `Tuxon.UI.Components` (ListHeader, Card, PageHeader, Section, NavigationItem, NavigationSidebar, SearchField, SegmentedControl, InfoBanner, EmptyState, ErrorState, LoadingState, StatusIndicator); Light, Dark and System; Color System 1.4, Foundation Tokens 1.0 and Typography System 1.0; TuxonUI Gallery (`gallery/`). All 37 P0 and P1 items of the M55 scope are implemented. Debian packages for Debian 13: `libtuxonui0`, `qml6-module-tuxon-ui`, `libtuxonui-dev`, `tuxonui-tokens`, `tuxonui-gallery`. Release information and known limitations: [docs/releases/TUXONUI-0.1.0.md](docs/releases/TUXONUI-0.1.0.md); building and installation: [docs/library/INSTALL.md](docs/library/INSTALL.md). Version 0.x: the API is not stable. API: [docs/library/FOUNDATION-API.md](docs/library/FOUNDATION-API.md), style and Gallery: [docs/library/STYLE.md](docs/library/STYLE.md), components: [docs/library/COMPONENTS-API.md](docs/library/COMPONENTS-API.md) (in Polish). The design documentation is in `docs/`.
 
 ## Role in the Tuxon ecosystem
 
@@ -18,9 +18,9 @@ Integration with Tuxon Desktop takes priority over broad portability.
 - Target environment: **Wayland + Wayfire**, **Debian 13 Trixie** as the base platform.
 - **No dependency on KDE Plasma, KWin or KDE Frameworks.**
 
-TuxonUI is planned to provide both:
+TuxonUI provides both:
 
-- its own QML components (their naming is not decided yet), and
+- its own QML components (`Tuxon.UI.Components`), and
 - its own **Qt Quick Controls 2 style**, so that standard Qt Quick controls follow the Tuxon look.
 
 ## Visual consistency principle
@@ -36,7 +36,7 @@ The **Tuxon Design Language (TDL)** is the technology-independent visual standar
 | Milestone | Scope |
 |---|---|
 | **M54 — TuxonUI Foundation** | audits of existing solutions, inventory of the current TDE UI, TDL design, library architecture and dependency analysis |
-| **M55 — TuxonUI Core Components** | first working QML component library — **in progress** |
+| **M55 — TuxonUI Core Components** | first working QML component library — **accepted; TuxonUI 0.1.0** |
 | **M56 — Tuxon Desktop Visual Integration** | gradual integration of TuxonUI into existing TDE surfaces |
 | **M57 — Tuxon UI Applications Foundation** | foundation for future Tuxon applications |
 | **TuxonUI — Cross-Toolkit Visual Integration** (after M55; milestone number to be assigned) | visual integration of applications built with other toolkits: GTK2/GTK3/GTK4 themes, a Qt Widgets style, libadwaita integration, shared icon and cursor themes, TDE Appearance Service integration, Flatpak applications, window decorations within each toolkit's limits, visual consistency tests. Planned, not yet approved for implementation |
