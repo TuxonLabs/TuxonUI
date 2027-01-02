@@ -30,6 +30,13 @@ ItemDelegate {
     Accessible.name: item.text
     Accessible.selectable: true
     Accessible.selected: item.current
+    // Activation by assistive technology (AT-SPI "Press"): the same signal
+    // as a pointer click, so the owner's activation logic runs unchanged.
+    // Focus is not moved; a disabled entry does nothing.
+    Accessible.onPressAction: {
+        if (item.enabled)
+            item.clicked()
+    }
 
     T.ToolTip.text: item.text
     T.ToolTip.visible: item.compact && item.text.length > 0 && item.hovered

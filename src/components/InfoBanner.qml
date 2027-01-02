@@ -60,6 +60,38 @@ Rectangle {
                      ? Accessible.AlertMessage : Accessible.StaticText
     Accessible.name: banner.title.length > 0 ? banner.title + ". " + banner.text : banner.text
 
+    // Announcement (COMPONENTS-P1.md §17): a Warning or Error banner is
+    // announced once when it really appears (visible in a shown window) or
+    // when its type or message changes while shown. Theme, scale and layout
+    // changes do not touch the key, so they announce nothing; a hidden
+    // banner is announced again when it reappears. The announcement does not
+    // move focus. Changes made together (one event-loop pass) are coalesced
+    // into one announcement by a zero-interval timer.
+    readonly property bool _tuxonAlert: banner.type === InfoBanner.Warning || banner.type === InfoBanner.Error
+    readonly property bool _tuxonShown: banner.visible && banner.Window.visibility !== Window.Hidden
+    readonly property string _tuxonAnnouncement: banner._tuxonAlert && banner._tuxonShown
+                                                 && banner.Accessible.name.length > 0
+                                                 ? banner.type + "\n" + banner.Accessible.name : ""
+    property string _tuxonAnnounced
+
+    function _tuxonAnnounce() {
+        const key = banner._tuxonAnnouncement
+        if (key === banner._tuxonAnnounced)
+            return
+        banner._tuxonAnnounced = key
+        if (key.length > 0)
+            banner.Accessible.announce(banner.Accessible.name, banner.type === InfoBanner.Error
+                                       ? Accessible.AnnouncementPoliteness.Assertive
+                                       : Accessible.AnnouncementPoliteness.Polite)
+    }
+    on_TuxonAnnouncementChanged: announceTimer.restart()
+    Component.onCompleted: announceTimer.restart()
+    Timer {
+        id: announceTimer
+        interval: 0
+        onTriggered: banner._tuxonAnnounce()
+    }
+
     // Bar at the start edge.
     Rectangle {
         width: Theme.foundation.space.xs
