@@ -713,9 +713,15 @@ TestCase {
             compare(popup.background.border.color, tok("border.default"))
             compare(popup.background.radius, Theme.foundation.radius.card)
             compare(popup.padding, Theme.foundation.space.md)
-            // A modal popup does not dim the content (TBD-C04).
-            waitForRendering(stage)
-            verifyColor(grabImage(stage).pixel(tc.width - 4, tc.height - 4), tok("surface.base"), "no dimming " + scheme)
+            // A modal popup dims the content with surface.scrim (Color System
+            // 1.4, D-27; until 1.3 it did not dim, TBD-C04). The overlay is
+            // outside the stage: grab the window.
+            wait(0) // pending events; grabImage() renders synchronously
+            const scrim = tok("surface.scrim"), base = tok("surface.base")
+            const dimmed = Qt.rgba(scrim.a * scrim.r + (1 - scrim.a) * base.r,
+                                   scrim.a * scrim.g + (1 - scrim.a) * base.g,
+                                   scrim.a * scrim.b + (1 - scrim.a) * base.b, 1)
+            verifyColor(grabImage(tc).pixel(tc.width - 4, tc.height - 4), dimmed, "surface.scrim " + scheme)
             popup.close()
             tryCompare(popup, "visible", false)
         }

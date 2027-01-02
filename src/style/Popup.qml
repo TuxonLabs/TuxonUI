@@ -7,8 +7,8 @@ import QtQuick.Templates as T
 import Tuxon.UI
 
 // Popup of Tuxon.UI.Style (CONTROLS-P0.md §9): surface.overlay with a border.
-// A modal popup blocks input but does not dim the content: the opacity of
-// surface.backdrop is not defined yet (TBD-C04).
+// A modal popup blocks input and dims the content with surface.scrim (Color
+// System 1.4, D-27); a modeless popup never dims, also with dim: true.
 T.Popup {
     id: control
 
@@ -36,7 +36,9 @@ T.Popup {
         border.color: Theme.colors.border.default
     }
 
-    // No dimming layer (TBD-C04); the item only takes the input.
-    T.Overlay.modal: Item {}
+    // Modal: surface.scrim over the content (D-27). Modeless: no dimming.
+    T.Overlay.modal: Rectangle {
+        color: Theme.colors.surface.scrim
+    }
     T.Overlay.modeless: Item {}
 }

@@ -89,7 +89,7 @@ private Q_SLOTS:
             QStringList problems;
             walk(theme.colors(), {}, actual, problems);
             QVERIFY2(problems.isEmpty(), qPrintable(problems.join(u"; ")));
-            QCOMPARE(actual.size(), 43);
+            QCOMPARE(actual.size(), 44);
             QCOMPARE(QStringList(actual.keys()), QStringList(expected.keys()));
             for (auto it = expected.begin(); it != expected.end(); ++it) {
                 const QColor want = fromHex(it->toString());
@@ -126,7 +126,7 @@ private Q_SLOTS:
     }
     void versions()
     {
-        QCOMPARE(colorTokensVersion(), QStringLiteral("1.3.0"));
+        QCOMPARE(colorTokensVersion(), QStringLiteral("1.4.0"));
         QCOMPARE(foundationTokensVersion(), QStringLiteral("1.0.0"));
         QCOMPARE(libraryVersion(), QStringLiteral(TUXONUI_VERSION_STRING));
     }

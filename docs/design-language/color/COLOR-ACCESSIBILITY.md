@@ -1,9 +1,9 @@
-# Color Accessibility & Validation 1.3
+# Color Accessibility & Validation 1.4
 
-**Część:** [Tuxon Color System 1.3](COLOR-SYSTEM.md)
+**Część:** [Tuxon Color System 1.4](COLOR-SYSTEM.md)
 **Wymaganie docelowe:** WCAG 2.2, poziom **AA** (ZATWIERDZONE)
 **Status walidacji:** obliczono kontrast par tokenów; **walidacja w renderowanym UI: NOT VALIDATED**
-**Data dokumentu:** 2026-12-18; wersja 1.1: 2026-12-31 (pary dla tokenów uzupełnionych w D-24); wersja 1.2: 2026-12-31 (D-25: nowe wartości `state.hover`/`state.pressed`, kategoria K dla `state.indicator`); wersja 1.3: 2027-01-01 (D-26: Dark `accent.pressed`, kategoria L dla `border.control`, reguła R-10)
+**Data dokumentu:** 2026-12-18; wersja 1.1: 2026-12-31 (pary dla tokenów uzupełnionych w D-24); wersja 1.2: 2026-12-31 (D-25: nowe wartości `state.hover`/`state.pressed`, kategoria K dla `state.indicator`); wersja 1.3: 2027-01-01 (D-26: Dark `accent.pressed`, kategoria L dla `border.control`, reguła R-10); wersja 1.4: 2027-01-01 (D-27: przyciemnienie modalne `surface.scrim`, §4.5)
 
 ## 1. Zasady
 
@@ -290,10 +290,24 @@ Kompozycja *source-over* `glass.surface` na podłożu (bez blur, przestrzeń sRG
 |---|---|
 | Opaque Surface (blur wyłączony, reduced transparency) | brak zatwierdzonego koloru Opaque Surface (`TBD-G01`) |
 | Tinted Surface (tint bez blur) na rzeczywistych podłożach | znane tylko granice analityczne (§4.3); rzeczywiste podłoża — po implementacji |
-| `surface.backdrop` z kryciem | krycie niezdefiniowane (`TBD-C04`) |
 | Tekst na powierzchni odwróconej | brak tokenu powierzchni (`TBD-C05`) |
 | Wskaźnik fokusu jako całość (grubość ≥ 2 px, odstęp, kształt) | parametry geometryczne poza Color System; wymaga specyfikacji komponentów |
 | Wskaźnik fokusu na wypełnieniu akcentowym | Light: `state.focus` = `accent.primary` (`#2676D2`) — kontrast 1:1 wobec przycisku akcentowego; widoczność zależy od odstępu (offset) między pierścieniem a wypełnieniem — R-05 |
+
+### 4.5 Przyciemnienie modalne `surface.scrim` (D-27, wersja 1.4)
+
+`surface.scrim` to kolor `surface.backdrop` z kryciem (Light 40%, Dark 56%) nałożony na treść pod modalnym dialogiem. Wartości poniżej to kompozycja source-over w przestrzeni sRGB na trzech typowych podłożach. Kolumny: przyciemnione podłoże; odcięcie dialogu (`surface.overlay`) i jego obramowania (`border.default`) od przyciemnionego podłoża; czytelność przyciemnionej treści (`text.primary` pod warstwą wobec przyciemnionego podłoża).
+
+| Motyw | Podłoże | Po przyciemnieniu | `surface.overlay` | `border.default` | treść pod warstwą |
+|---|---|---|---|---|---|
+| Light | `background.primary` #F4F8FC | #9CA5AE | 2.50:1 | 1.82:1 | 6.00:1 |
+| Light | `background.secondary` #EDF3F9 | #97A2AD | 2.60:1 | 1.89:1 | 5.77:1 |
+| Light | `surface.base` #FFFFFF | #A2A9B0 | 2.38:1 | 1.73:1 | 6.31:1 |
+| Dark | `background.primary` #0F1B2C | #09121F | 1.40:1 | 2.27:1 | 3.93:1 |
+| Dark | `background.secondary` #14243A | #0C1625 | 1.36:1 | 2.19:1 | 3.80:1 |
+| Dark | `surface.base` #182A40 | #0D1927 | 1.32:1 | 2.14:1 | 3.71:1 |
+
+Przyciemnienie jest dekoracją: treść pod modalem jest nieaktywna, więc nie podlega wymogowi kontrastu tekstu. Granica dialogu nie jest elementem interaktywnym; w Light wyznacza ją głównie kolor powierzchni, w Dark — obramowanie. Tabela jest obliczeniem par kolorów, nie walidacją renderowanego UI (ta: testy komponentów TuxonUI).
 
 ## 5. Rekomendacje dla Project Ownera
 

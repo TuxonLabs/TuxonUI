@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: 2026 Michał Mazur (TuxonLabs)
 #
 # SPDX-License-Identifier: MIT
-"""Tuxon Color System 1.2 — validation helper (stdlib only, read-only).
+"""Tuxon Color System 1.4 — validation helper (stdlib only, read-only).
 
 Checks (each reported as PASS / WARNING / FAIL):
   input     the JSON and Markdown sources exist and the JSON parses
@@ -11,7 +11,7 @@ Checks (each reported as PASS / WARNING / FAIL):
             colour groups, nested colour tree (D-14): keys are single
             lowercase words, a node is either an object or a HEX leaf, the
             reserved key 'value' holds a node's own colour; HEX format/length,
-            #AARRGGBB notation for glass, no unexpected values
+            #AARRGGBB notation for glass and surface.scrim, no unexpected values
   tokens    completeness against the token manifest in COLOR-TOKENS.md:
             missing / unexpected / duplicated tokens, tokens common to both
             themes present in both, one-theme tokens covered by a TBD entry
@@ -29,11 +29,12 @@ Checks (each reported as PASS / WARNING / FAIL):
             (COLOR-TOKENS.md §9) and token/HEX/ratio cells of the contrast
             matrix (COLOR-ACCESSIBILITY.md §4.1–4.2) agree with the JSON
   links     relative links and #anchors between the colour documents resolve
-  legacy    the previous versions tokens/tuxon-color-tokens-1.2.json, 1.1
-            and 1.0 are kept: they parse and pass the schema; along the chain
-            1.0 -> 1.1 -> 1.2 -> 1.3 every token keeps its value in the next
-            version except the values changed by that version's decision
-            (VERSIONS: D-25 in 1.2, D-26 in 1.3; old and new value checked);
+  legacy    the previous versions tokens/tuxon-color-tokens-1.3.json, 1.2,
+            1.1 and 1.0 are kept: they parse and pass the schema; along the
+            chain 1.0 -> 1.1 -> 1.2 -> 1.3 -> 1.4 every token keeps its value
+            in the next version except the values changed by that version's
+            decision (VERSIONS: D-25 in 1.2, D-26 in 1.3, D-27 adds a token
+            in 1.4; old and new value checked);
             TBD items removed from "pending" are closed (§6.1)
 
 Token names: the semantic name of a colour is its JSON path without a
@@ -46,7 +47,7 @@ colours in running text are never treated as tokens.
 Usage:
   python3 validate_color_tokens.py [--root DIR] [--matrix]
     --root DIR  directory holding COLOR-*.md, ADAPTIVE-GLASS.md,
-                tokens/tuxon-color-tokens-1.3.json and the kept 1.2, 1.1 and 1.0 files
+                tokens/tuxon-color-tokens-1.4.json and the kept 1.3, 1.2, 1.1 and 1.0 files
                 (default: this tool's parent directory)
     --matrix    additionally print the contrast matrix (Markdown)
 
@@ -61,10 +62,10 @@ import re
 import sys
 from pathlib import Path
 
-JSON_REL = Path("tokens") / "tuxon-color-tokens-1.3.json"
-VERSION = "1.3.0"
-PREVIOUS_REL = Path("tokens") / "tuxon-color-tokens-1.2.json"
-PREVIOUS_VERSION = "1.2.0"
+JSON_REL = Path("tokens") / "tuxon-color-tokens-1.4.json"
+VERSION = "1.4.0"
+PREVIOUS_REL = Path("tokens") / "tuxon-color-tokens-1.3.json"
+PREVIOUS_VERSION = "1.3.0"
 LEGACY_REL = Path("tokens") / "tuxon-color-tokens-1.0.json"
 LEGACY_VERSION = "1.0.0"
 # Version chain, oldest first; the last entry is the current version.
@@ -75,15 +76,17 @@ LEGACY_VERSION = "1.0.0"
 VERSIONS = [
     (LEGACY_REL, LEGACY_VERSION, None, {}),
     (Path("tokens") / "tuxon-color-tokens-1.1.json", "1.1.0", "D-24", {}),
-    (PREVIOUS_REL, PREVIOUS_VERSION, "D-25", {
+    (Path("tokens") / "tuxon-color-tokens-1.2.json", "1.2.0", "D-25", {
         ("light", "state.hover"): ("#E8F1FA", "#C4DDF7"),
         ("light", "state.pressed"): ("#DCEAF8", "#ACCEF0"),
         ("dark", "state.hover"): ("#29425F", "#365979"),
         ("dark", "state.pressed"): ("#304B6A", "#42668A"),
     }),
-    (JSON_REL, VERSION, "D-26", {
+    (PREVIOUS_REL, PREVIOUS_VERSION, "D-26", {
         ("dark", "accent.pressed"): ("#2676D2", "#2984EA"),
     }),
+    # D-27 adds surface.scrim and changes no existing value.
+    (JSON_REL, VERSION, "D-27", {}),
 ]
 CHANGED_IN_CURRENT = VERSIONS[-1][3]
 SYSTEM_MD = "COLOR-SYSTEM.md"
@@ -98,6 +101,9 @@ THEME_LABEL = {"light": "Modern Light", "dark": "Dark Elegant"}
 REQUIRED_GROUPS = ("background", "surface", "text", "accent",
                    "state", "status", "border", "glass")
 ALPHA_GROUPS = {"glass"}
+# Tokens outside the alpha groups that are #AARRGGBB (D-27: the modal dimming
+# layer is surface.backdrop with an opacity). Listed in COLOR-TOKENS.md.
+ALPHA_TOKENS = {"surface.scrim"}
 
 TOP_LEVEL = {"name": str, "version": str, "status": str, "description": str,
              "notation": dict, "themes": dict, "pendingNote": str,
@@ -300,8 +306,8 @@ def check_hex(v, alpha, where, rep):
     elif v.upper() != v:
         rep.fail("schema", f"{where}: '{v}' must use uppercase HEX digits")
     elif alpha:
-        rep.fail("schema", f"{where}: '{v}' has {len(v) - 1} digits; glass tokens "
-                           "require #AARRGGBB (8 digits, alpha first)")
+        rep.fail("schema", f"{where}: '{v}' has {len(v) - 1} digits; glass tokens and "
+                           "surface.scrim require #AARRGGBB (8 digits, alpha first)")
     else:
         rep.fail("schema", f"{where}: '{v}' has {len(v) - 1} digits; opaque "
                            "tokens require #RRGGBB (6 digits)")
@@ -342,9 +348,9 @@ def walk(node, path, alpha, theme, jname, rep, flat, paths, values):
             rep.fail("schema", f"{cwhere}: value must be a HEX string or an object, got "
                                f"{type(v).__name__} {json.dumps(v)}")
             continue
-        if not check_hex(v, alpha, cwhere, rep):
-            continue
         semantic = path if k == VALUE_KEY else child
+        if not check_hex(v, alpha or semantic in ALPHA_TOKENS, cwhere, rep):
+            continue
         if semantic in flat:
             rep.fail("paths", f"{cwhere}: semantic name '{semantic}' is defined twice")
             continue
@@ -611,9 +617,10 @@ def check_docs(tok, docs, manifest, rep):
                 mism += 1
                 rep.fail(area, f"{TOKENS_MD}:{m['line']}: {t} {token} docs={val} "
                                f"json={flat[t][token]}")
-            elif kind == "hex" and not (HEX6.match(val)):
+            elif kind == "hex" and not (HEX8.match(val) if token in ALPHA_TOKENS else HEX6.match(val)):
                 mism += 1
-                rep.fail(area, f"{TOKENS_MD}:{m['line']}: {t} {token} '{val}' is not #RRGGBB")
+                rep.fail(area, f"{TOKENS_MD}:{m['line']}: {t} {token} '{val}' is not "
+                               f"{'#AARRGGBB' if token in ALPHA_TOKENS else '#RRGGBB'}")
     if not mism:
         rep.ok(area, f"{TOKENS_MD}: all token table values == JSON")
     # 2. ADAPTIVE-GLASS.md
@@ -669,7 +676,7 @@ def check_docs(tok, docs, manifest, rep):
         if not m:
             rep.fail(area, f"{TOKENS_MD} §9: count row for {THEME_LABEL[t]} not found")
             continue
-        opaque = sum(1 for k in flat[t] if not k.startswith("glass."))
+        opaque = sum(1 for k in flat[t] if not k.startswith("glass.") and k not in ALPHA_TOKENS)
         glass = len(flat[t]) - opaque
         got = tuple(int(x) for x in m.groups())
         if got != (opaque, glass, opaque + glass):

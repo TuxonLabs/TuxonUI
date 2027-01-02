@@ -1,15 +1,15 @@
-# Tuxon Color Tokens 1.3
+# Tuxon Color Tokens 1.4
 
-**Część:** [Tuxon Color System 1.3](COLOR-SYSTEM.md)
-**Status:** wartości **ZATWIERDZONE** przez Project Ownera; wszystkie tokeny nieprzezroczyste mają wartość w obu motywach (D-24, D-25, D-26)
-**Data dokumentu:** 2026-12-18 (konsolidacja F-02: 2026-12-18); wersja 1.1: 2026-12-31 (D-24); wersja 1.2: 2026-12-31 (D-25); wersja 1.3: 2027-01-01 (D-26)
-**Źródło prawdy:** [tokens/tuxon-color-tokens-1.3.json](tokens/tuxon-color-tokens-1.3.json) (D-15). Wersje 1.2, 1.1 i 1.0 pozostają dostępne bez zmian: [tokens/tuxon-color-tokens-1.2.json](tokens/tuxon-color-tokens-1.2.json), [tokens/tuxon-color-tokens-1.1.json](tokens/tuxon-color-tokens-1.1.json), [tokens/tuxon-color-tokens-1.0.json](tokens/tuxon-color-tokens-1.0.json). Tabele poniżej przedstawiają wartości z JSON; walidator sprawdza ich zgodność.
+**Część:** [Tuxon Color System 1.4](COLOR-SYSTEM.md)
+**Status:** wartości **ZATWIERDZONE** przez Project Ownera; wszystkie tokeny mają wartość w obu motywach (D-24, D-25, D-26, D-27)
+**Data dokumentu:** 2026-12-18 (konsolidacja F-02: 2026-12-18); wersja 1.1: 2026-12-31 (D-24); wersja 1.2: 2026-12-31 (D-25); wersja 1.3: 2027-01-01 (D-26); wersja 1.4: 2027-01-01 (D-27)
+**Źródło prawdy:** [tokens/tuxon-color-tokens-1.4.json](tokens/tuxon-color-tokens-1.4.json) (D-15). Wersje 1.3, 1.2, 1.1 i 1.0 pozostają dostępne bez zmian: [tokens/tuxon-color-tokens-1.3.json](tokens/tuxon-color-tokens-1.3.json), [tokens/tuxon-color-tokens-1.2.json](tokens/tuxon-color-tokens-1.2.json), [tokens/tuxon-color-tokens-1.1.json](tokens/tuxon-color-tokens-1.1.json), [tokens/tuxon-color-tokens-1.0.json](tokens/tuxon-color-tokens-1.0.json). Tabele poniżej przedstawiają wartości z JSON; walidator sprawdza ich zgodność.
 
 ## Konwencje
 
 - Nazwa tokenu (nazwa semantyczna): `<grupa>.<rola>[.<wariant>]`, np. `status.success.surface`.
 - Ścieżka JSON/QML jest identyczna z nazwą semantyczną, z wyjątkiem ról mających własny kolor i warianty: ich własny kolor leży pod kluczem `value` (np. `status.success` → `status.success.value`). Reguły: [COLOR-SYSTEM.md §3.3](COLOR-SYSTEM.md#33-format-json-i-mapowanie-na-qml-d-14-d-15).
-- Kolory w tym dokumencie są **nieprzezroczyste**, zapis `#RRGGBB` (sRGB).
+- Kolory w tym dokumencie są **nieprzezroczyste**, zapis `#RRGGBB` (sRGB). Wyjątek: `surface.scrim` (D-27), zapis `#AARRGGBB` jak w Adaptive Glass (kanał alfa pierwszy, nie notacja CSS).
 - Tokeny z kanałem alfa (`glass.*`) są opisane w [ADAPTIVE-GLASS.md](ADAPTIVE-GLASS.md).
 - `—` oznacza, że token **nie ma zatwierdzonej wartości** w danym motywie. Brak nie jest uzupełniany żadną wartością; numer `TBD` wskazuje decyzję do podjęcia (§9).
 - Kolumna „Rola” opisuje przeznaczenie wynikające z nazwy tokenu. Ma charakter informacyjny; szczegółowe reguły użycia w komponentach zostaną określone w specyfikacjach komponentów.
@@ -29,7 +29,8 @@
 | `surface.raised` | `#EAF1F8` | `#223A54` | powierzchnia wyróżniona / uniesiona |
 | `surface.inset` | `#E6EDF5` | `#101F32` | powierzchnia wklęsła (np. pole, obszar osadzony) |
 | `surface.overlay` | `#FFFFFF` | `#1B304A` | powierzchnia nakładki (menu, popup, dialog) |
-| `surface.backdrop` | `#17283A` | `#050B14` | kolor warstwy zaciemniającej pod nakładką — sposób użycia `TBD-C04` |
+| `surface.backdrop` | `#17283A` | `#050B14` | kolor warstwy zaciemniającej pod nakładką; stosowany przez `surface.scrim` (D-27) |
+| `surface.scrim` | `#6617283A` | `#8F050B14` | przyciemnienie pod modalnym dialogiem i modalnym popupem: `surface.backdrop` z kryciem 40% (Light) i 56% (Dark); nie pod menu, listami i dymkami (D-27) |
 
 ## 3. Text
 
@@ -102,16 +103,15 @@ Tokeny `glass.surface` i `glass.border` mają kanał alfa i są zdefiniowane w [
 
 ## 9. Liczności i kwestie otwarte
 
-| Motyw | Tokeny nieprzezroczyste | Tokeny glass | Razem |
+| Motyw | Tokeny nieprzezroczyste | Tokeny z kanałem alfa (`glass.*`, `surface.scrim`) | Razem |
 |---|---:|---:|---:|
-| Modern Light | 41 | 2 | 43 |
-| Dark Elegant | 41 | 2 | 43 |
+| Modern Light | 41 | 3 | 44 |
+| Dark Elegant | 41 | 3 | 44 |
 
-W wersjach 1.1–1.3 oba motywy mają ten sam zestaw tokenów (D-24, D-25, D-26). Wersja 1.3 dodaje `border.control`; wersja 1.2: 40 + 2 (dodany `state.indicator`); wersja 1.1: 39 + 2 w każdym motywie; wersja 1.0: Light 38 + 2, Dark 37 + 2.
+W wersjach 1.1–1.4 oba motywy mają ten sam zestaw tokenów (D-24, D-25, D-26, D-27). Wersja 1.4 dodaje `surface.scrim` (41 + 3); wersja 1.3: 41 + 2 (dodany `border.control`); wersja 1.2: 40 + 2 (dodany `state.indicator`); wersja 1.1: 39 + 2 w każdym motywie; wersja 1.0: Light 38 + 2, Dark 37 + 2.
 
 | ID | Token | Motyw bez wartości | Potrzebna decyzja |
 |---|---|---|---|
-| `TBD-C04` | `surface.backdrop` | — (wartości są) | krycie warstwy zaciemniającej i zakres zastosowań; wartość koloru pozostaje bez zmian |
 | `TBD-C05` | powierzchnia dla `text.inverse` | oba | czy potrzebny jest token powierzchni odwróconej (np. dla tooltipów) i jakie ma wartości |
 
 **Stosowanie tokenów uzupełnionych w 1.1:** zalecenia R-02 i R-03 ([COLOR-ACCESSIBILITY.md §5](COLOR-ACCESSIBILITY.md#5-rekomendacje-dla-project-ownera)) nadal obowiązuje R-02: Light `accent.bright` nie spełnia 4.5:1 z `accent.foreground`. R-03 (Dark `accent.pressed`) rozwiązano w 1.3 (D-26). Kontrast obliczony dla pary tokenów nie dowodzi zgodności renderowanej kontrolki z WCAG.
@@ -121,3 +121,5 @@ W wersjach 1.1–1.3 oba motywy mają ten sam zestaw tokenów (D-24, D-25, D-26)
 **Zmiany w 1.3 (D-26):** Dark `accent.pressed` `#2676D2` → `#2984EA`: `accent.foreground` na nim 4.60:1 (było 3.79:1, R-03); pressed pozostaje ciemniejszy od `accent.primary` (1.22:1), jak `accent.hover` jaśniejszy. Nowy `border.control` oznacza granice kontrolek, których obszaru nie wyznacza wypełnienie: osiąga 3.26–3.84:1 (Light) i 3.31–4.91:1 (Dark) wobec sześciu powierzchni (R-04). Istniejące `border.subtle`, `border.default` i `border.strong` nie zmieniają wartości ani funkcji.
 
 **Tekst na powierzchniach stanów (R-10, reguła obowiązująca od 1.3):** zwykły tekst na `state.hover` i `state.pressed` używa `text.primary`. `text.secondary` jest dozwolony na tych powierzchniach tylko wtedy, gdy kontrast z rzeczywistą powierzchnią zostanie potwierdzony (≥ 4.5:1) — w 1.3 nie osiąga go na Light `state.hover` i `state.pressed` ani Dark `state.pressed`. Reguła obejmuje istniejące i przyszłe komponenty; wartości `text.secondary` się nie zmieniają.
+
+**Zmiany w 1.4 (D-27, zamyka `TBD-C04`):** nowy `surface.scrim` — przyciemnienie pod modalnym dialogiem i modalnym popupem, kolor `surface.backdrop` z kryciem 40% (Light) i 56% (Dark). Żadna istniejąca wartość się nie zmienia. Kompozycja na typowych podłożach: [COLOR-ACCESSIBILITY.md §4.5](COLOR-ACCESSIBILITY.md#45-przyciemnienie-modalne-surfacescrim-d-27-wersja-14).

@@ -49,7 +49,7 @@ Biblioteka niczego z tego nie zastępuje.
 ## 3. Token Runtime — ZATWIERDZONE
 
 - **Źródła prawdy:**
-  - kolory: [`tuxon-color-tokens-1.3.json`](../design-language/color/tokens/tuxon-color-tokens-1.3.json) (Color System 1.3, format D-14 i D-15). Pliki 1.2, 1.1 i 1.0 pozostają bez zmian dla dotychczasowych konsumentów;
+  - kolory: [`tuxon-color-tokens-1.4.json`](../design-language/color/tokens/tuxon-color-tokens-1.4.json) (Color System 1.4, format D-14 i D-15). Pliki 1.3, 1.2, 1.1 i 1.0 pozostają bez zmian dla dotychczasowych konsumentów;
   - tokeny niekolorowe: osobny plik `docs/design-language/foundation/tuxon-foundation-tokens-1.0.json` ([specyfikacja](../design-language/foundation/FOUNDATION-TOKENS.md)). Plik powstaje w M55.2.
 - **Postać API:** zagnieżdżone, typowane, tylko do odczytu. Grupy `QObject` z `Q_PROPERTY` są generowane z JSON. Ścieżki QML odpowiadają ścieżkom JSON, np. `Theme.colors.surface.base`, `Theme.colors.border.default`, `Theme.foundation.space.md`.
 - **Pełność:** każdy publiczny token ma wartość we wszystkich obsługiwanych motywach. Nie ma niejawnych fallbacków ani `undefined`; generator odrzuca token bez wartości w którymkolwiek motywie.

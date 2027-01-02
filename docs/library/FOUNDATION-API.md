@@ -25,7 +25,7 @@ cmake --install build
 
 | Właściwość | Typ | Dostęp | Znaczenie |
 |---|---|---|---|
-| `colors.<ścieżka>` | `color` | odczyt | 43 tokeny Color System 1.3, ścieżki jak w JSON, np. `Theme.colors.border.default` |
+| `colors.<ścieżka>` | `color` | odczyt | 44 tokeny Color System 1.4, ścieżki jak w JSON, np. `Theme.colors.border.default` |
 | `foundation.<grupa>.<rola>` | `int`, `string` | odczyt | 34 tokeny Foundation Tokens 1.0, np. `Theme.foundation.space.md` |
 | `mode` | `Theme.Mode.System` / `Light` / `Dark` | zapis | wybór aplikacji; domyślnie `System`. Biblioteka niczego nie zapisuje |
 | `resolvedScheme` | `Theme.Scheme.Light` / `Dark` | odczyt | wynik hierarchii z [architektury §4.2](../architecture/ARCHITECTURE.md#42-hierarchia-źródeł) |
