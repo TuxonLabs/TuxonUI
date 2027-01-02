@@ -1,8 +1,8 @@
-# TuxonUI 0.1 — styl Qt Quick Controls (M55.3): `Tuxon.UI.Style`
+# TuxonUI 0.1 — styl Qt Quick Controls (M55.3, M55.4): `Tuxon.UI.Style`
 
-Status: **zaimplementowane, oczekuje na odbiór wizualny Project Ownera** (M55.3). Wersja biblioteki 0.x: API nie jest stabilne ([architektura §5.3](../architecture/ARCHITECTURE.md#53-wersjonowanie)).
+Status: kontrolki P0 **odebrane przez Project Ownera** (M55.3); kontrolki P1 **odebrane przez Project Ownera** (M55.4, 2027-01-02). Wersja biblioteki 0.x: API nie jest stabilne ([architektura §5.3](../architecture/ARCHITECTURE.md#53-wersjonowanie)).
 
-Dokument opisuje, jak aplikacja włącza styl Tuxona dla standardowych kontrolek `QtQuick.Controls`. Mapy stan → token: [CONTROLS-P0](../design-language/components/CONTROLS-P0.md). Fundamenty (`Theme`, `Typography`, `Effects`, `Surface` i inne): [FOUNDATION-API](FOUNDATION-API.md).
+Dokument opisuje, jak aplikacja włącza styl Tuxona dla standardowych kontrolek `QtQuick.Controls`. Mapy stan → token: [CONTROLS-P0](../design-language/components/CONTROLS-P0.md) i [COMPONENTS-P1](../design-language/components/COMPONENTS-P1.md). Komponenty złożone (`Tuxon.UI.Components`): [COMPONENTS-API](COMPONENTS-API.md). Fundamenty (`Theme`, `Typography`, `Effects`, `Surface` i inne): [FOUNDATION-API](FOUNDATION-API.md).
 
 ## 1. Włączenie stylu
 
@@ -36,9 +36,46 @@ int main(int argc, char **argv)
 | `ScrollBar`, `ScrollView` | pasek widoczny, gdy treść się nie mieści; uchwyt pogrubia się po wskazaniu |
 | `ItemDelegate` | wiersz listy; bieżący lub zaznaczony ma tło `state.selected` i pasek zaznaczenia `state.indicator`; pierścień fokusu wewnątrz wiersza także `state.indicator` |
 | `ToolTip` | `surface.overlay`, rola `caption` |
-| `Popup` | `surface.overlay`, obramowanie, promień `radius.card`; popup modalny nie przyciemnia tła (TBD-C04) |
+| `Popup` | `surface.overlay`, obramowanie, promień `radius.card`; popup modalny przyciemnia tło kolorem `surface.scrim` (Color System 1.4, D-27), niemodalny nie przyciemnia |
 
-Pozostałe kontrolki `QtQuick.Controls` pochodzą ze stylu Basic (fallback). Nie są jeszcze dostosowane do TDL. Komponenty P1 powstaną w kolejnych etapach.
+Kontrolki P1 (M55.4, [COMPONENTS-P1](../design-language/components/COMPONENTS-P1.md)):
+
+| Kontrolka | Warianty i zachowanie |
+|---|---|
+| `CheckBox` | zaznaczenie znakiem, stan nieokreślony (`tristate`) z kreską; granica `border.control`; Spacja |
+| `Switch` | położenie uchwytu pokazuje stan; Spacja; lustrzany w RTL |
+| `Slider` | poziomy i pionowy; strzałki, PageUp i PageDown, Home i End (każda zmiana emituje `moved()`) |
+| `ComboBox` | zamknięty jak przycisk standardowy, edytowalny jak pole tekstowe; lista bez przyciemnienia; pozycja bieżąca zaznaczona, wskazana z warstwą hover |
+| `Dialog`, `DialogButtonBox` | `surface.overlay`, tytuł `heading`; modalny przyciemnia `surface.scrim`; Escape odrzuca; fokus na bezpiecznym przycisku, gdy treść go nie ustawi; `AcceptRole` i `YesRole` akcentowe, `DestructiveRole` destrukcyjny |
+| `Menu`, `MenuItem`, `MenuSeparator` | bez przyciemnienia; mnemoniki (`&`), skróty z `Action.shortcut`, znacznik, podmenu, ikony; strzałki, Enter, Escape |
+| `ProgressBar` | określony i nieokreślony; przy ograniczonym ruchu statyczny wzór przerywany |
+| `BusyIndicator` | 8 kropek; przy ograniczonym ruchu bez obrotu; ukryty, gdy `running: false` |
+
+Pozostałe kontrolki `QtQuick.Controls` (np. `RadioButton`, `SpinBox`, `TabBar`, `TextArea`) pochodzą ze stylu Basic (fallback). Nie są dostosowane do TDL i nie należą do zakresu M55 (P3, [komponenty §3](../architecture/COMPONENTS.md#3-kontrolki-styl-qqc2)).
+
+### 2.1 Styl zapasowy
+
+Gdy styl Tuxona jest aktywny, biblioteka buduje paletę i font aplikacji z tokenów. Kontrolki stylu Basic używają więc kolorów i typografii Tuxona, choć nie mają jego geometrii ani stanów. Nie są przedstawiane jako w pełni wystylizowane.
+
+| Rola palety (Active, Inactive) | Token | Rola palety (Disabled) | Token |
+|---|---|---|---|
+| `Window` | `background.primary` | `Window` | `background.primary` |
+| `WindowText`, `Text`, `ButtonText`, `ToolTipText` | `text.primary` | `WindowText`, `Text`, `ButtonText`, `PlaceholderText`, `Link` | `text.disabled` |
+| `Base`, `Button`, `Light` | `surface.base` | `Base`, `Button`, `Light`, `Midlight`, `Highlight`, `Accent` | `state.disabled` |
+| `AlternateBase` | `background.secondary` | `AlternateBase` | `background.secondary` |
+| `PlaceholderText` | `text.secondary` | `Mid`, `Dark`, `Shadow` | `border.subtle` |
+| `Highlight`, `Accent` | `accent.primary` | `ToolTipBase` | `surface.overlay` |
+| `HighlightedText`, `BrightText` | `accent.foreground` | | |
+| `Link`, `LinkVisited` | `accent.text` | | |
+| `ToolTipBase` | `surface.overlay` | | |
+| `Midlight` | `state.hover` | | |
+| `Mid`, `Dark` | `border.control` | | |
+| `Shadow` | `border.strong` | | |
+
+- Font aplikacji to rola `body` Typography Runtime, razem ze skalą tekstu.
+- Paleta i font podążają za zmianą motywu i skali tekstu. Qt dostarcza zmianę palety kontrolkom w następnej iteracji pętli zdarzeń.
+- Przy innym aktywnym stylu Qt Quick Controls mechanizm nic nie robi.
+- Sprawdzenie: `tests/style/tst_p1_controls.qml` (`test_70_fallback`: RadioButton, SpinBox, TextArea, TabBar w Light i Dark, przy skali tekstu 1,5, z pomiarem wyrenderowanej etykiety).
 
 Właściwości o nazwach zaczynających się od `_tuxon` są wewnętrzne i nie należą do API.
 
@@ -56,7 +93,21 @@ Właściwości o nazwach zaczynających się od `_tuxon` są wewnętrzne i nie n
 
 ## 4. TuxonUI Gallery
 
-[`gallery/`](../../gallery/) to osobna aplikacja (MIT), która pokazuje fundamenty, kontrolki P0 i ich stany. Budowanie do prywatnego prefiksu, bez uprawnień administratora i bez instalacji w systemie:
+[`gallery/`](../../gallery/) to osobna aplikacja (MIT), która pokazuje fundamenty, kontrolki P0 i P1, komponenty `Tuxon.UI.Components` i ich stany. Strony:
+
+- Przegląd;
+- Kolory;
+- Typografia;
+- Fundamenty;
+- Kontrolki;
+- Wybór i dane;
+- Nawigacja i okna;
+- Komunikaty i stany;
+- Przykładowa aplikacja (pełna kompozycja);
+- Wygląd (powierzchnie i efekty);
+- Skalowanie i dostępność (skala tekstu, ograniczony ruch).
+
+Gallery korzysta wyłącznie z zainstalowanej biblioteki (jak każda aplikacja zewnętrzna). Budowanie do prywatnego prefiksu, bez uprawnień administratora i bez instalacji w systemie: Budowanie do prywatnego prefiksu, bez uprawnień administratora i bez instalacji w systemie:
 
 ```sh
 gallery/run-gallery.sh                 # buduje przy pierwszym uruchomieniu, potem startuje
@@ -66,3 +117,21 @@ gallery/run-gallery.sh -- --mode dark --page 4
 ```
 
 Domyślny prefiks to `../TuxonUI-gallery-prefix` obok repozytorium, a program to `bin/tuxonui-gallery`. Opcje programu wypisuje `tuxonui-gallery --help`. Skala Qt (`--scale`, `QT_SCALE_FACTOR`) działa od startu programu. Skala tekstu (`Theme.textScale`) zmienia się w trakcie pracy na stronie „Skalowanie i dostępność”. Gallery nie zmienia ustawień systemu.
+
+### 4.1 Regresja wizualna Gallery
+
+Test `gallery_visual_regression` porównuje zrzuty stron Gallery (Light i Dark, skala tekstu 1,0 i 2,0) z zapisanymi wzorcami w [`gallery/tests/references/`](../../gallery/tests/references/). Warunki są kontrolowane:
+- renderer programowy, offscreen;
+- fontconfig tylko z Selawikiem, Noto i DejaVu;
+- `C.UTF-8`, prywatna magistrala D-Bus;
+- motyw ikon Adwaita.
+
+Maski ([`gallery/tests/masks.json`](../../gallery/tests/masks.json)) wyłączają obszary zależne od środowiska: wersję, diagnostykę fontów i wartości środowiska. Piksel różni się, gdy któryś kanał odbiega o więcej niż 16. Strona nie przechodzi, gdy różnych pikseli jest więcej niż 0,05%. Obszary ścisłe (`strict` w `masks.json`) chronią drobne szczegóły poniżej tego limitu, np. narożniki zaokrąglonego obramowania okna przykładowej aplikacji: jeden piksel odbiegający ponad tolerancję obszaru oblewa stronę. Dla stron niezgodnych test zapisuje obrazy `*-diff.png`.
+
+```sh
+cmake -S gallery -B build-gallery -DTUXONUI_GALLERY_VISUAL_TEST=ON -DCMAKE_PREFIX_PATH=<prefiks>
+cmake --build build-gallery -j2 && ctest --test-dir build-gallery
+gallery/tests/run_visual_check.sh GALLERY COMPARE SELAWIK_DIR WORKDIR --update   # nowe wzorce
+```
+
+Test wymaga fontu Selawik, a bez niego jest pomijany. Wzorce zmienia się wyłącznie po zaakceptowanej zmianie wyglądu.

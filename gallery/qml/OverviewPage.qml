@@ -15,7 +15,7 @@ GalleryPage {
 
     required property GalleryTools tools
 
-    description: qsTr("TuxonUI to natywna biblioteka Qt 6/QML języka wizualnego Tuxon (TDL). Gallery pokazuje fundamenty, kontrolki stylu Tuxon.UI.Style i ich stany. Wszystkie kolory i wymiary pochodzą z tokenów biblioteki.")
+    description: qsTr("TuxonUI to natywna biblioteka Qt 6/QML języka wizualnego Tuxon (TDL). Gallery pokazuje fundamenty, kontrolki stylu Tuxon.UI.Style, komponenty Tuxon.UI.Components i ich stany oraz przykładową aplikację. Wszystkie kolory i wymiary pochodzą z tokenów biblioteki.")
 
     GallerySection {
         title: qsTr("Biblioteka")
@@ -28,6 +28,7 @@ GalleryPage {
                 [qsTr("Foundation Tokens"), Theme.foundationTokensVersion],
                 [qsTr("Font interfejsu"), Typography.family + " (" + Typography.familyStatus + ")"],
                 [qsTr("Styl Qt Quick Controls"), "Tuxon.UI.Style"],
+                [qsTr("Komponenty"), "Tuxon.UI.Components"],
                 [qsTr("Gallery"), page.tools.version],
                 [qsTr("Platforma Qt"), page.tools.platform]
             ]

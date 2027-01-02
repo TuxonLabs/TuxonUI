@@ -4,7 +4,7 @@
 **Status:** specyfikacja **ZATWIERDZONA** przez Project Ownera. Plik `tuxon-foundation-tokens-1.0.json` i jego walidator powstają w etapie M55.2. Do tego czasu ten dokument jest jedynym opisem wartości.
 
 Powiązane:
-- [Tuxon Color System 1.3](../color/COLOR-SYSTEM.md): konwencje formatu D-14 i D-15;
+- [Tuxon Color System 1.4](../color/COLOR-SYSTEM.md): konwencje formatu D-14 i D-15;
 - [Typography System 1.0](../typography/TYPOGRAPHY-SYSTEM.md);
 - [architektura TuxonUI](../../architecture/ARCHITECTURE.md);
 - [polityka licencyjna](../../LICENSING-POLICY.md): tokeny na MIT.

@@ -156,10 +156,10 @@ TestCase {
             // Press: immediate (the next frame), release over the control:
             // back to hover at once.
             mousePress(c, c.width / 2, c.height / 2)
-            waitForRendering(stage)
+            wait(0) // grabImage() in sample() renders synchronously
             verify(dist(sample(p), tok(data.pressed)) <= 2, "pressed " + hex(sample(p)) + ", expected " + hex(tok(data.pressed)))
             mouseRelease(c, c.width / 2, c.height / 2)
-            waitForRendering(stage)
+            wait(0) // grabImage() in sample() renders synchronously
             verify(dist(sample(p), hover) <= 2, "after release " + hex(sample(p)) + ", expected hover " + hex(hover))
             verify(c.hovered, "hovered after release")
         }
@@ -176,10 +176,10 @@ TestCase {
         Theme.reducedMotion = true
         const p = probeOf(row)
         mouseMove(row, row.width / 2, row.height / 2)
-        waitForRendering(stage)
+        wait(0) // grabImage() in sample() renders synchronously
         verify(dist(sample(p), tok("state.hover")) <= 2, "reduced motion: hover at once")
         leaveAll()
-        waitForRendering(stage)
+        wait(0) // grabImage() in sample() renders synchronously
         verify(dist(sample(p), tok("background.secondary")) <= 2, "reduced motion: rest at once")
     }
 
@@ -191,7 +191,7 @@ TestCase {
             wait(normal * 2)
             verify(dist(sample(p), before) <= 2, c.text + ": highlight on a disabled control")
             mousePress(c, c.width / 2, c.height / 2)
-            waitForRendering(stage)
+            wait(0) // grabImage() in sample() renders synchronously
             verify(dist(sample(p), before) <= 2, c.text + ": pressed on a disabled control")
             mouseRelease(c, c.width / 2, c.height / 2)
             leaveAll()

@@ -111,7 +111,7 @@ set_tests_properties(qmllint_tests PROPERTIES FAIL_REGULAR_EXPRESSION "Warning|E
 # --- Tuxon.UI.Style (M55.3) ---------------------------------------------------
 add_executable(tst_style style/main.cpp)
 target_link_libraries(tst_style PRIVATE TuxonUI Qt6::QuickTest Qt6::Gui)
-add_dependencies(tst_style TuxonUIplugin TuxonUIStyle)
+add_dependencies(tst_style TuxonUIplugin TuxonUIStyle TuxonUIImpl TuxonUIComponents)
 tuxonui_test(tst_style COMMAND $<TARGET_FILE:tst_style> -input ${CMAKE_CURRENT_SOURCE_DIR}/style/tst_style.qml)
 set_tests_properties(tst_style PROPERTIES TIMEOUT 300)
 # Hover contract (M55.3A): the pointer stays over controls for 10 s.
@@ -121,16 +121,24 @@ set_tests_properties(tst_style_hover PROPERTIES TIMEOUT 300)
 # navigation, Light and Dark; distinct states and indicator contrast.
 tuxonui_test(tst_style_states COMMAND $<TARGET_FILE:tst_style> -input ${CMAKE_CURRENT_SOURCE_DIR}/style/tst_state_matrix.qml)
 set_tests_properties(tst_style_states PROPERTIES TIMEOUT 120)
+tuxonui_test(tst_style_p1 COMMAND $<TARGET_FILE:tst_style> -input ${CMAKE_CURRENT_SOURCE_DIR}/style/tst_p1_controls.qml)
+tuxonui_test(tst_style_p1_overlays COMMAND $<TARGET_FILE:tst_style> -input ${CMAKE_CURRENT_SOURCE_DIR}/style/tst_p1_overlays.qml)
+tuxonui_test(tst_style_p1_progress COMMAND $<TARGET_FILE:tst_style> -input ${CMAKE_CURRENT_SOURCE_DIR}/style/tst_p1_progress.qml)
+tuxonui_test(tst_components COMMAND $<TARGET_FILE:tst_style> -input ${CMAKE_CURRENT_SOURCE_DIR}/components/tst_components.qml)
 add_executable(tst_style_accessible style/tst_style_accessible.cpp)
 target_link_libraries(tst_style_accessible PRIVATE TuxonUI Qt6::Test Qt6::Qml Qt6::Quick)
-add_dependencies(tst_style_accessible TuxonUIplugin TuxonUIStyle)
+add_dependencies(tst_style_accessible TuxonUIplugin TuxonUIStyle TuxonUIImpl TuxonUIComponents)
 tuxonui_test(tst_style_accessible COMMAND $<TARGET_FILE:tst_style_accessible>)
 add_test(NAME qmllint_style COMMAND ${CMAKE_COMMAND} --build ${CMAKE_BINARY_DIR} --target TuxonUIStyle_qmllint)
 set_tests_properties(qmllint_style PROPERTIES FAIL_REGULAR_EXPRESSION "Warning|Error|warning|error")
 add_test(NAME qmllint_style_tests
     COMMAND $<TARGET_FILE:Qt6::qmllint> -I ${CMAKE_BINARY_DIR}/qml ${CMAKE_CURRENT_SOURCE_DIR}/style/tst_style.qml
             ${CMAKE_CURRENT_SOURCE_DIR}/style/tst_hover.qml
-            ${CMAKE_CURRENT_SOURCE_DIR}/style/tst_state_matrix.qml)
+            ${CMAKE_CURRENT_SOURCE_DIR}/style/tst_state_matrix.qml
+            ${CMAKE_CURRENT_SOURCE_DIR}/style/tst_p1_controls.qml
+            ${CMAKE_CURRENT_SOURCE_DIR}/style/tst_p1_overlays.qml
+            ${CMAKE_CURRENT_SOURCE_DIR}/style/tst_p1_progress.qml
+            ${CMAKE_CURRENT_SOURCE_DIR}/components/tst_components.qml)
 set_tests_properties(qmllint_style_tests PROPERTIES FAIL_REGULAR_EXPRESSION "Warning|Error")
 # No file of the style may be a copy of a Qt style (ARCHITECTURE §6).
 add_test(NAME style_not_copied

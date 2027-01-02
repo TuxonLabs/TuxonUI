@@ -1,9 +1,9 @@
 # Adaptive Glass — specyfikacja 1.0
 
-**Część:** [Tuxon Color System 1.3](COLOR-SYSTEM.md)
+**Część:** [Tuxon Color System 1.4](COLOR-SYSTEM.md)
 **Status:** zasady i kontrakt wariantów **ZATWIERDZONE** (D-17, D-18); wartości `glass.surface` i `glass.border` **WSTĘPNIE ZATWIERDZONE** (baza); pozostałe parametry `TBD`
 **Data dokumentu:** 2026-12-18 (konsolidacja F-03: 2026-12-18)
-**Źródło wartości:** [tokens/tuxon-color-tokens-1.3.json](tokens/tuxon-color-tokens-1.3.json) — grupa `glass` (D-15); wartości glass są identyczne w wersjach 1.0–1.3
+**Źródło wartości:** [tokens/tuxon-color-tokens-1.4.json](tokens/tuxon-color-tokens-1.4.json) — grupa `glass` (D-15); wartości glass są identyczne w wersjach 1.0–1.4
 
 ## 1. Czym jest Adaptive Glass
 
@@ -172,7 +172,7 @@ Status: **TBD — wymaga decyzji Project Ownera.** Nie wprowadzono żadnych wart
 |---|---|---|---|
 | `TBD-G01` | Kolor Opaque Surface | D-17: Opaque Surface jest obowiązkowy; Tinted Surface jest dopuszczalnym wariantem opcjonalnym | kolor Opaque Surface dla Light i Dark (jeden dla wszystkich powierzchni czy per rodzaj powierzchni) |
 | `TBD-G02` | `glass.highlight` | — | czy token jest potrzebny; jeśli tak — wartości |
-| `TBD-G03` | `glass.scrim` | — | czy token jest potrzebny (i relacja do `surface.backdrop`, `TBD-C04`); jeśli tak — wartości |
+| `TBD-G03` | `glass.scrim` | — | czy token jest potrzebny (i relacja do `surface.backdrop`, `TBD-C04`); jeśli tak — wartości. Od 1.4 przyciemnienie pod modalnym dialogiem i popupem to `surface.scrim` (D-27, zamyka `TBD-C04`); nie jest materiałem glass i nie zależy od trybu Opaque |
 | `TBD-G04` | Poziomy intensywności | — | czy wprowadzić poziomy subtle / standard / prominent; jeśli tak — wartości alfa oraz przypisanie poziomów do rodzajów powierzchni (G-1). Obecnie istnieje jedna wartość `glass.surface` na motyw |
 | `TBD-G05` | Reduced transparency | D-16, D-18: sygnał dostarcza TDE lub adapter; skutek — Opaque Surface | konkretny sygnał, relacja do przełącznika przezroczystości, forma kontraktu, umiejscowienie resolvera |
 | `TBD-G06` | Blur | D-16, D-18: dostępność blur jest System Capability; brak zależności od Wayfire IPC | promień/siła rozmycia oraz wykonawca (kompozytor czy scena Qt Quick); wpływ na wydajność i poziomy jakości efektów |

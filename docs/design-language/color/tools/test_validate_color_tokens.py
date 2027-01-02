@@ -26,8 +26,9 @@ from pathlib import Path
 TOOLS = Path(__file__).resolve().parent
 COLOR_DIR = TOOLS.parent
 VALIDATOR = TOOLS / "validate_color_tokens.py"
-JSON_REL = Path("tokens") / "tuxon-color-tokens-1.3.json"
-PREVIOUS_REL = Path("tokens") / "tuxon-color-tokens-1.2.json"
+JSON_REL = Path("tokens") / "tuxon-color-tokens-1.4.json"
+PREVIOUS_REL = Path("tokens") / "tuxon-color-tokens-1.3.json"
+P12_REL = Path("tokens") / "tuxon-color-tokens-1.2.json"
 P11_REL = Path("tokens") / "tuxon-color-tokens-1.1.json"
 LEGACY_REL = Path("tokens") / "tuxon-color-tokens-1.0.json"
 # SHA-256 of the canonical semantic palette ("theme:token=HEX" lines, sorted),
@@ -49,9 +50,13 @@ APPROVED_PALETTE_12_SIZE = 84
 # border.control added in both themes (decision D-26).
 APPROVED_PALETTE_13_SHA256 = "4c5699e8e62d5466a27c34ed4d94a37b283159d7be29cc35d998c8ee2c94d20e"
 APPROVED_PALETTE_13_SIZE = 86
+# Version 1.4 (88 entries): 1.3 with surface.scrim added in both themes
+# (decision D-27); no existing value changed.
+APPROVED_PALETTE_14_SHA256 = "1005b45c3529177285e79b33bd8c30ee79d0f4a89c341c85b3abdd73c63c3c73"
+APPROVED_PALETTE_14_SIZE = 88
 
 SOURCES = ["COLOR-SYSTEM.md", "COLOR-TOKENS.md", "ADAPTIVE-GLASS.md",
-           "COLOR-ACCESSIBILITY.md", str(JSON_REL), str(PREVIOUS_REL), str(P11_REL), str(LEGACY_REL)]
+           "COLOR-ACCESSIBILITY.md", str(JSON_REL), str(PREVIOUS_REL), str(P12_REL), str(P11_REL), str(LEGACY_REL)]
 
 
 def digest():
@@ -138,9 +143,9 @@ class ValidatorTests(unittest.TestCase):
         code, out = self.fx.run()
         self.assertEqual(code, 0, out)
         self.assertIn("FAIL=0", out)
-        self.assertIn("14 TBD ids", out)
-        self.assertIn("3 closed in §6.1", out)
-        self.assertIn("JSON tokens: light=43 dark=43", out)
+        self.assertIn("13 TBD ids", out)
+        self.assertIn("4 closed in §6.1", out)
+        self.assertIn("JSON tokens: light=44 dark=44", out)
         self.assertIn("PASS    [legacy]", out)
         self.assertIn("WARNING=0", out)
 
@@ -244,7 +249,7 @@ class ValidatorTests(unittest.TestCase):
         self.fx.edit_json(lambda d: d["themes"]["light"]["colors"]["glass"].update(surface="#FFFFFF"))
         code, out = self.fx.run()
         self.assertEqual(code, 1, out)
-        self.assertFail(out, "glass tokens require #AARRGGBB")
+        self.assertFail(out, "glass tokens and surface.scrim require #AARRGGBB")
 
     def test_04e_opaque_token_with_alpha(self):
         self.fx.edit_json(lambda d: d["themes"]["light"]["colors"]["surface"].update(base="#FFFFFFFF"))
@@ -353,7 +358,7 @@ class ValidatorTests(unittest.TestCase):
         self.assertFail(out, "docs 4.26:1 PASS, calculated 4.26:1 FAIL")
 
     def test_09d_token_count_table_mismatch(self):
-        self.fx.replace("COLOR-TOKENS.md", "| Dark Elegant | 41 | 2 | 43 |",
+        self.fx.replace("COLOR-TOKENS.md", "| Dark Elegant | 41 | 3 | 44 |",
                         "| Dark Elegant | 38 | 2 | 40 |")
         code, out = self.fx.run()
         self.assertEqual(code, 1, out)
@@ -492,7 +497,7 @@ class ValidatorTests(unittest.TestCase):
                                  "light:accent.pressed=#185FA8"])
 
     def test_13a2_approved_palette_12(self):
-        lines = self.palette_lines(PREVIOUS_REL)
+        lines = self.palette_lines(P12_REL)
         self.assertEqual(len(lines), APPROVED_PALETTE_12_SIZE)
         self.assertEqual(hashlib.sha256("\n".join(lines).encode()).hexdigest(),
                          APPROVED_PALETTE_12_SHA256,
@@ -507,16 +512,32 @@ class ValidatorTests(unittest.TestCase):
                           "light:state.hover=#E8F1FA", "light:state.pressed=#DCEAF8"])
 
     def test_13a3_approved_palette_13(self):
-        lines = self.palette_lines(JSON_REL)
+        lines = self.palette_lines(PREVIOUS_REL)
         self.assertEqual(len(lines), APPROVED_PALETTE_13_SIZE)
         self.assertEqual(hashlib.sha256("\n".join(lines).encode()).hexdigest(),
                          APPROVED_PALETTE_13_SHA256,
-                         "approved 1.3 palette changed — requires a Project Owner decision")
-        prev = set(self.palette_lines(PREVIOUS_REL))
+                         "approved 1.3 palette changed — version 1.3 must stay unchanged")
+        prev = set(self.palette_lines(P12_REL))
         self.assertEqual(sorted(set(lines) - prev),
                          ["dark:accent.pressed=#2984EA", "dark:border.control=#748BA2",
                           "light:border.control=#6685A5"])
         self.assertEqual(sorted(prev - set(lines)), ["dark:accent.pressed=#2676D2"])
+
+    def test_13a4_approved_palette_14(self):
+        lines = self.palette_lines(JSON_REL)
+        self.assertEqual(len(lines), APPROVED_PALETTE_14_SIZE)
+        self.assertEqual(hashlib.sha256("\n".join(lines).encode()).hexdigest(),
+                         APPROVED_PALETTE_14_SHA256,
+                         "approved 1.4 palette changed — requires a Project Owner decision")
+        prev = set(self.palette_lines(PREVIOUS_REL))
+        # D-27 only adds surface.scrim = surface.backdrop with an opacity.
+        self.assertEqual(sorted(set(lines) - prev),
+                         ["dark:surface.scrim=#8F050B14", "light:surface.scrim=#6617283A"])
+        self.assertEqual(sorted(prev - set(lines)), [])
+        d = json.loads((COLOR_DIR / JSON_REL).read_text(encoding="utf-8"))
+        for t in ("light", "dark"):
+            s = d["themes"][t]["colors"]["surface"]
+            self.assertEqual("#" + s["scrim"][3:], s["backdrop"], "scrim colour = backdrop colour")
 
     def test_13b_codex_report_values_not_present(self):
         old = json.loads((COLOR_DIR / LEGACY_REL).read_text(encoding="utf-8"))
@@ -526,13 +547,13 @@ class ValidatorTests(unittest.TestCase):
         self.assertEqual(light["accent"]["hover"], "#1F6FC1")
         self.assertEqual(light["accent"]["pressed"], "#185FA8")  # D-24
         self.assertEqual(dark["accent"]["hover"], "#55A9EF")
-        for rel in (JSON_REL, PREVIOUS_REL, P11_REL, LEGACY_REL):
+        for rel in (JSON_REL, PREVIOUS_REL, P12_REL, P11_REL, LEGACY_REL):
             text = (COLOR_DIR / rel).read_text(encoding="utf-8")
             for wrong in ("#2F86D8", "#1F68BD", "#49A8F0"):
                 self.assertNotIn(wrong, text)
 
     # 14 — TBD manifest details and links ---------------------------------
-    def test_14_all_14_open_tbd_ids_in_both_sources(self):
+    def test_14_all_13_open_tbd_ids_in_both_sources(self):
         d = json.loads((COLOR_DIR / JSON_REL).read_text(encoding="utf-8"))
         ids = [e["id"] for e in d["pending"]]
         text = (COLOR_DIR / "COLOR-SYSTEM.md").read_text(encoding="utf-8")
@@ -540,8 +561,8 @@ class ValidatorTests(unittest.TestCase):
         md_open, md_closed = re.split(r"^### 6\.1", md, flags=re.M)
         doc_ids = re.findall(r"^\| `(TBD-[A-Z]\d{2})` \|", md_open, re.M)
         closed = re.findall(r"^\| `(TBD-[A-Z]\d{2})` \|", md_closed.split("\n## ")[0], re.M)
-        self.assertEqual(closed, ["TBD-C01", "TBD-C02", "TBD-C03"])
-        self.assertEqual(len(ids), 14)
+        self.assertEqual(closed, ["TBD-C01", "TBD-C02", "TBD-C03", "TBD-C04"])
+        self.assertEqual(len(ids), 13)
         self.assertEqual(ids, doc_ids)
         self.assertTrue(all(e["status"] == "TBD" for e in d["pending"]))
 
@@ -584,7 +605,7 @@ class ValidatorTests(unittest.TestCase):
         self.assertFail(out, "anchor '#33-zly-anchor", "link target 'COLOR-SYSTEMX.md' not found")
 
     # 11 -----------------------------------------------------------------
-    # 15 — kept 1.0, 1.1 and 1.2 artefacts, D-25/D-26 changes, closed TBD --
+    # 15 — kept 1.0–1.3 artefacts, D-25/D-26/D-27 changes, closed TBD --
     def test_15_legacy_file_missing(self):
         (self.fx.root / LEGACY_REL).unlink()
         code, out = self.fx.run()
@@ -595,6 +616,12 @@ class ValidatorTests(unittest.TestCase):
         (self.fx.root / PREVIOUS_REL).unlink()
         code, out = self.fx.run()
         self.assertEqual(code, 1, out)
+        self.assertFail(out, "version 1.3 must stay available")
+
+    def test_15a3_version_12_file_missing(self):
+        (self.fx.root / P12_REL).unlink()
+        code, out = self.fx.run()
+        self.assertEqual(code, 1, out)
         self.assertFail(out, "version 1.2 must stay available")
 
     def test_15a2_version_11_file_missing(self):
@@ -603,13 +630,13 @@ class ValidatorTests(unittest.TestCase):
         self.assertEqual(code, 1, out)
         self.assertFail(out, "version 1.1 must stay available")
 
-    def test_15b_existing_value_changed_in_13(self):
+    def test_15b_existing_value_changed_in_14(self):
         self.fx.edit_json(lambda d: d["themes"]["light"]["colors"]["accent"].update(primary="#2676D3"))
         self.fx.replace("COLOR-TOKENS.md", "| `accent.primary` | `#2676D2` |",
                         "| `accent.primary` | `#2676D3` |")
         code, out = self.fx.run()
         self.assertEqual(code, 1, out)
-        self.assertFail(out, "light accent.primary: 1.2 value #2676D2 != 1.3 value #2676D3 "
+        self.assertFail(out, "light accent.primary: 1.3 value #2676D2 != 1.4 value #2676D3 "
                              "(existing values must not change)")
 
     def test_15b2_previous_version_must_stay_unchanged(self):
@@ -623,7 +650,7 @@ class ValidatorTests(unittest.TestCase):
                              "(version 1.1 must stay unchanged)")
 
     def test_15b2b_version_12_must_stay_unchanged(self):
-        path = self.fx.root / PREVIOUS_REL
+        path = self.fx.root / P12_REL
         d = json.loads(path.read_text(encoding="utf-8"))
         d["themes"]["light"]["colors"]["border"]["strong"] = "#AABBCE"
         path.write_text(json.dumps(d, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -633,7 +660,7 @@ class ValidatorTests(unittest.TestCase):
                              "(version 1.2 must stay unchanged)")
 
     def test_15b3_d25_value_must_match_decision(self):
-        path = self.fx.root / PREVIOUS_REL
+        path = self.fx.root / P12_REL
         d = json.loads(path.read_text(encoding="utf-8"))
         d["themes"]["dark"]["colors"]["state"]["hover"] = "#365978"
         path.write_text(json.dumps(d, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -642,11 +669,29 @@ class ValidatorTests(unittest.TestCase):
         self.assertFail(out, "dark state.hover: 1.1 #29425F -> 1.2 #365978, decision D-25 approves")
 
     def test_15b4_d26_value_must_match_decision(self):
-        self.fx.edit_json(lambda d: d["themes"]["dark"]["colors"]["accent"].update(pressed="#2984EB"))
-        self.fx.replace("COLOR-TOKENS.md", "| `#185FA8` | `#2984EA` |", "| `#185FA8` | `#2984EB` |")
+        path = self.fx.root / PREVIOUS_REL
+        d = json.loads(path.read_text(encoding="utf-8"))
+        d["themes"]["dark"]["colors"]["accent"]["pressed"] = "#2984EB"
+        path.write_text(json.dumps(d, indent=2, ensure_ascii=False), encoding="utf-8")
         code, out = self.fx.run()
         self.assertEqual(code, 1, out)
         self.assertFail(out, "dark accent.pressed: 1.2 #2676D2 -> 1.3 #2984EB, decision D-26 approves")
+
+    def test_15b5_d27_scrim_requires_alpha_and_unchanged_values(self):
+        # surface.scrim is #AARRGGBB; an opaque value is a schema error.
+        self.fx.edit_json(lambda d: d["themes"]["dark"]["colors"]["surface"].update(scrim="#050B14"))
+        self.fx.replace("COLOR-TOKENS.md", "`#8F050B14`", "`#050B14`")
+        code, out = self.fx.run()
+        self.assertEqual(code, 1, out)
+        self.assertFail(out, "surface.scrim require #AARRGGBB")
+
+    def test_15b6_d27_changes_no_existing_value(self):
+        self.fx.edit_json(lambda d: d["themes"]["light"]["colors"]["surface"].update(backdrop="#17283B"))
+        self.fx.replace("COLOR-TOKENS.md", "| `surface.backdrop` | `#17283A` |", "| `surface.backdrop` | `#17283B` |")
+        code, out = self.fx.run()
+        self.assertEqual(code, 1, out)
+        self.assertFail(out, "light surface.backdrop: 1.3 value #17283A != 1.4 value #17283B "
+                             "(existing values must not change)")
 
     def test_15c_closed_item_still_pending(self):
         old = json.loads((self.fx.root / LEGACY_REL).read_text(encoding="utf-8"))
@@ -658,11 +703,11 @@ class ValidatorTests(unittest.TestCase):
 
     def test_15d_item_removed_without_closing(self):
         self.fx.edit_json(lambda d: d.update(pending=[e for e in d["pending"]
-                                                      if e["id"] != "TBD-C04"]))
-        self.fx.replace("COLOR-SYSTEM.md", "| `TBD-C04` |", "| `TBD-X04` |")
+                                                      if e["id"] != "TBD-C05"]))
+        self.fx.replace("COLOR-SYSTEM.md", "| `TBD-C05` |", "| `TBD-X05` |")
         code, out = self.fx.run()
         self.assertEqual(code, 1, out)
-        self.assertFail(out, "TBD-C04: removed from pending in 1.3 but not closed")
+        self.assertFail(out, "TBD-C05: removed from pending in 1.4 but not closed")
 
     def test_15e_closing_decision_must_exist(self):
         self.fx.replace("COLOR-SYSTEM.md", "| 2026-12-31, wersja 1.1 | D-24: Dark `#65B4F5` |",
@@ -672,10 +717,10 @@ class ValidatorTests(unittest.TestCase):
         self.assertFail(out, "TBD-C01: closing decision")
 
     def test_15f_legacy_version_label(self):
-        self.fx.edit_json(lambda d: d.update(version="1.2.0"))
+        self.fx.edit_json(lambda d: d.update(version="1.3.0"))
         code, out = self.fx.run()
         self.assertEqual(code, 1, out)
-        self.assertFail(out, "version '1.2.0' != '1.3.0'")
+        self.assertFail(out, "version '1.3.0' != '1.4.0'")
 
     def test_11_missing_json_file(self):
         (self.fx.root / JSON_REL).unlink()

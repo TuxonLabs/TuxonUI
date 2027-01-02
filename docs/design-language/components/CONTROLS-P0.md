@@ -10,7 +10,7 @@ SPDX-License-Identifier: CC-BY-4.0
 **Status:** **PROJEKT DO OCENY WIZUALNEJ** Project Ownera w Gallery (etap M55.3). Zestawienie tokenów, geometrii i rozróżnialności stanów jest propozycją wykonawczą. Nie jest decyzją Project Ownera.
 
 Powiązane:
-- [Color System 1.3](../color/COLOR-SYSTEM.md), [tokeny kolorów](../color/COLOR-TOKENS.md), [dostępność kolorów](../color/COLOR-ACCESSIBILITY.md);
+- [Color System 1.4](../color/COLOR-SYSTEM.md), [tokeny kolorów](../color/COLOR-TOKENS.md), [dostępność kolorów](../color/COLOR-ACCESSIBILITY.md);
 - [Foundation Tokens 1.0](../foundation/FOUNDATION-TOKENS.md), [Typography System 1.0](../typography/TYPOGRAPHY-SYSTEM.md);
 - [Visual Surfaces](../VISUAL-SURFACES.md) (§6: stany interakcji);
 - [komponenty TuxonUI](../../architecture/COMPONENTS.md) (K-01…K-11).
@@ -19,7 +19,7 @@ Powiązane:
 
 - Dokument jest **niezależny od technologii**. Wystarcza do odtworzenia stanów w stylu Qt Widgets i w motywie GTK bez czytania kodu QML. Styl QML (`Tuxon.UI.Style`) stosuje te tabele, a nie odwrotnie.
 - W komórkach są wyłącznie **nazwy tokenów** z plików tokenów:
-  - kolory: ścieżki Color System 1.3, np. `text.primary`;
+  - kolory: ścieżki Color System 1.4, np. `text.primary`;
   - wymiary: ścieżki Foundation Tokens 1.0, np. `space.sm`.
 - **„brak”** oznacza, że element nie jest rysowany (brak wypełnienia lub obramowania). Nie jest to kolor.
 - Rola tokenu nie różni się między Light i Dark, chyba że tabela mówi inaczej. Różnią się tylko wartości tokenów.
@@ -214,7 +214,7 @@ Wymiary:
 | tło | `surface.overlay` |
 | obramowanie | `border.default`, grubość `border.width` |
 | tekst | `text.primary` |
-| warstwa pod popupem modalnym | **brak (TBD)**: krycie `surface.backdrop` nie jest zdefiniowane (`TBD-C04`). Popup modalny blokuje wejście, ale nie przyciemnia treści |
+| warstwa pod popupem modalnym | `surface.scrim` (Color System 1.4, D-27: `surface.backdrop` z kryciem 40% Light / 56% Dark). Popup niemodalny nie przyciemnia treści, także z `dim: true`. Do M55.3 (Color System 1.3) popup modalny nie przyciemniał treści (`TBD-C04`) |
 
 Zachowanie:
 - Escape zamyka popup;
@@ -252,5 +252,5 @@ Dymek nie używa powierzchni odwróconej, bo Color System jej nie definiuje (`TB
 | `M55.3-Q-04` | Brak tokenów cieni i elewacji (`VB-TBD-05`); w Light popup na `surface.base` oddziela tylko obramowanie | `border.default` |
 | `M55.3-Q-05` | Brak tokenu opóźnienia ToolTip | systemowe opóźnienie interakcji Qt |
 | `M55.3-Q-06` | R-10: `text.secondary` na `state.hover` / `state.pressed` poniżej 4,5:1 (Light 4,29 / 3,67; Dark pressed 3,72) | **zamknięte (Color System 1.3, D-26):** reguła semantyczna (§2, „tekst na powierzchniach stanów”); kontrolki P0 używają `text.primary` (≥ 5,58:1), sprawdzane testem |
-| `TBD-C04` | Krycie `surface.backdrop` | popup modalny bez przyciemnienia |
+| `TBD-C04` | Krycie `surface.backdrop` | **zamknięte (Color System 1.4, D-27, M55.4):** token `surface.scrim`; popup modalny przyciemnia treść |
 | `TBD-C05` | Powierzchnia odwrócona (np. dla dymków) | dymek na `surface.overlay` |

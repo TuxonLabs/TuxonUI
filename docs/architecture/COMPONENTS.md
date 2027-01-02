@@ -1,7 +1,7 @@
 # TuxonUI — zakres i kryteria komponentów
 
 **Wersja:** 1.0 (2026-12-31)
-**Status:** zakres **ZATWIERDZONY** przez Project Ownera (M55: P0 + P1, razem 37 pozycji). Kryteria szczególne doprecyzowuje implementacja i ocena w Gallery.
+**Status:** zakres **ZATWIERDZONY** przez Project Ownera (M55: P0 + P1, razem 37 pozycji). **Stan realizacji (2027-01-02): 37/37 zaimplementowanych i odebranych** — P0 w M55.2 i M55.3, P1 w M55.4. Mapy stan → token: [CONTROLS-P0](../design-language/components/CONTROLS-P0.md), [COMPONENTS-P1](../design-language/components/COMPONENTS-P1.md).
 
 Powiązane: [architektura](ARCHITECTURE.md), [roadmapa](ROADMAP.md), [Typography System 1.0](../design-language/typography/TYPOGRAPHY-SYSTEM.md).
 
@@ -60,7 +60,7 @@ Dla każdego komponentu z widocznymi stanami dokumentacja zawiera tabelę **stan
 | Komponent | Prio | Moduł | Kryteria szczególne |
 |---|---|---|---|
 | Theme (tryb, wynik, status) | **P0** | UI | tabela [Color System §5.9](../design-language/color/COLOR-SYSTEM.md#59-tabela-rozstrzygania-motywu) w testach; hierarchia jawny wybór → źródło wstrzyknięte → portal → Qt → Light; brak portalu daje Light z właściwym statusem |
-| Tokens (kolory) | **P0** | UI | ścieżki zgodne z D-14; walidator PASS; każdy publiczny token ma wartość w obu motywach; źródło: Color System 1.3 |
+| Tokens (kolory) | **P0** | UI | ścieżki zgodne z D-14; walidator PASS; każdy publiczny token ma wartość w obu motywach; źródło: Color System 1.4 |
 | Tokens (typografia, odstępy, promienie, wysokości, fokus, ruch) | **P0** | UI | [Foundation Tokens](../design-language/foundation/FOUNDATION-TOKENS.md); ruch jako wartość robocza; reduced motion wyłącza animacje niekonieczne |
 | Typography | **P0** | UI | Selawik → Noto Sans → font systemowy Qt z diagnostyką; rozmiary, wagi i interlinie z tokenów; `Theme.textScale` |
 | Effects (Resolved Effects) | **P0** | UI | reguła [ADAPTIVE-GLASS §6.1](../design-language/color/ADAPTIVE-GLASS.md); domyślnie Opaque |
@@ -80,7 +80,7 @@ Dla każdego komponentu z widocznymi stanami dokumentacja zawiera tabelę **stan
 | ScrollBar, ScrollView | **P0** | widoczny przy przewijaniu klawiaturą |
 | ItemDelegate | **P0** | wskaźnik zaznaczenia nie tylko tłem (R-08) |
 | ToolTip | **P0** | opóźnienie; dostępna nazwa |
-| Popup (baza) | **P0** | podstawa Menu, Dialog i ComboBox; `surface.overlay`, `surface.backdrop` (`TBD-C04`); Escape |
+| Popup (baza) | **P0** | podstawa Menu, Dialog i ComboBox; `surface.overlay`; przyciemnienie modalne `surface.scrim` (D-27, `TBD-C04` zamknięte); Escape |
 | Dialog (przyciski standardowe) | **P1** | fokus na pierwszym polu albo bezpiecznym przycisku; Escape anuluje |
 | Menu, MenuItem, MenuSeparator | **P1** | strzałki, Escape, mnemoniki |
 | ComboBox | **P1** | otwieranie klawiaturą; lista jako Popup |

@@ -23,7 +23,7 @@ Rozróżniane są dwie osie:
 | **Raised surface** | `surface.raised` | element wyróżniony **wewnątrz** base: wiersz kontrolki, kafel, przycisk drugorzędny | base | wiersze Quick Settings, kafle przełączników, przyciski akcji |
 | **Overlay** | `surface.overlay` | powierzchnia tymczasowa ponad zawartością: menu, popup, dialog | dowolna (zwykle tapeta lub okna) | Launcher, Quick Settings, Overview, menu kontekstowe |
 | **Inset** | `surface.inset` | powierzchnia „wklęsła” w obrębie base/overlay: pole edycji, rozwinięta lista, osadzony podgląd | base, overlay | pole wyszukiwania, rozwinięta lista Wi-Fi, miniatura obszaru roboczego |
-| **Backdrop** | `surface.backdrop` | warstwa przyciemniająca pod powierzchnią modalną | cała zawartość pod modalem | tło pod modalnym dialogiem lub Overview — **krycie: `TBD-C04`** |
+| **Backdrop** | `surface.backdrop`; warstwa: `surface.scrim` | warstwa przyciemniająca pod powierzchnią modalną | cała zawartość pod modalem | tło pod modalnym dialogiem lub Overview — **krycie: `surface.scrim`, Light 40%, Dark 56% (Color System 1.4, D-27)** |
 
 Obramowania i separatory: `border.subtle` (dekoracyjne), `border.default`, `border.strong`, `border.focus`. Na glass — `glass.border`. Zasady kontrastu obramowań: [COLOR-ACCESSIBILITY.md](color/COLOR-ACCESSIBILITY.md#5-rekomendacje-dla-project-ownera), R-04.
 
@@ -121,7 +121,7 @@ Tokeny `accent.strong`, `accent.bright` i `accent.pressed` nie są używane do c
 | ID | Kwestia | Dlaczego wymaga osobnej decyzji |
 |---|---|---|
 | `TBD-G01` | kolor Opaque Surface | Color System — bez niego żadna powierzchnia glass nie spełnia kontraktu D-17 |
-| `TBD-C04` | krycie `surface.backdrop` | Color System |
+| ~~`TBD-C04`~~ | krycie `surface.backdrop` — **zamknięte** w Color System 1.4 (D-27): `surface.scrim` | Color System |
 | `TBD-G04` | poziomy intensywności glass per rodzaj powierzchni | Color System |
 | `VB-TBD-01` | właściciel renderowania tapety (L0) | TDE nie ma obecnie powierzchni tapety (`autostart_wf_shell = false`); decyzja architektoniczna TDE |
 | `VB-TBD-05` | tokeny Geometry / Elevation (promienie, cienie, grubość obrysów, odstępy) | następny etap TDL; poza zakresem Visual Baseline |

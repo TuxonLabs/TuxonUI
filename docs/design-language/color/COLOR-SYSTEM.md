@@ -1,17 +1,18 @@
-# Tuxon Color System 1.3 — specyfikacja
+# Tuxon Color System 1.4 — specyfikacja
 
 **Obszar:** Tuxon Design Language (TDL) → kolor
-**Wersja:** 1.3 (2027-01-01: Dark `accent.pressed` i token `border.control`, D-26); wersja 1.2: 2026-12-31 (kolory stanów hover i pressed oraz token `state.indicator`, D-25); wersja 1.1: 2026-12-31 (uzupełnienie trzech tokenów akcentu, D-24); wersja 1.0: 2026-12-18
+**Wersja:** 1.4 (2027-01-01: token przyciemnienia modalnego `surface.scrim`, D-27); wersja 1.3: 2027-01-01 (Dark `accent.pressed` i token `border.control`, D-26); wersja 1.2: 2026-12-31 (kolory stanów hover i pressed oraz token `state.indicator`, D-25); wersja 1.1: 2026-12-31 (uzupełnienie trzech tokenów akcentu, D-24); wersja 1.0: 2026-12-18
 **Status:** zatwierdzone przez Project Ownera (wartości, zasady, struktura JSON, kontrakt Adaptive Glass, kontrakt trybów); kwestie otwarte oznaczone `TBD`
 **Data dokumentu:** 2026-12-18 (konsolidacja F-02 / F-03 / F-06: 2026-12-18)
 **Charakter:** formalizacja decyzji projektowych podjętych przez Project Ownera. Dokument nie wprowadza nowych kolorów, tokenów ani decyzji.
 
-## Dokumenty Color System 1.3
+## Dokumenty Color System 1.4
 
 | Dokument | Zawartość |
 |---|---|
 | **COLOR-SYSTEM.md** (ten plik) | architektura, format JSON i mapowanie na QML, kontrakt trybów motywu, lista kwestii otwartych |
-| [tokens/tuxon-color-tokens-1.3.json](tokens/tuxon-color-tokens-1.3.json) | **źródło prawdy** definicji kolorów (D-15) i maszynowy manifest TBD (wersja 1.3.0) |
+| [tokens/tuxon-color-tokens-1.4.json](tokens/tuxon-color-tokens-1.4.json) | **źródło prawdy** definicji kolorów (D-15) i maszynowy manifest TBD (wersja 1.4.0) |
+| [tokens/tuxon-color-tokens-1.3.json](tokens/tuxon-color-tokens-1.3.json) | artefakt wersji 1.3.0, **zachowany bez zmian** dla dotychczasowych konsumentów; 1.4 nie zmienia żadnej wartości, dodaje tylko token z D-27 (sprawdza walidator) |
 | [tokens/tuxon-color-tokens-1.2.json](tokens/tuxon-color-tokens-1.2.json) | artefakt wersji 1.2.0, **zachowany bez zmian** dla dotychczasowych konsumentów; w 1.3 zmieniono wyłącznie wartość wymienioną w D-26 (sprawdza walidator) |
 | [tokens/tuxon-color-tokens-1.1.json](tokens/tuxon-color-tokens-1.1.json) | artefakt wersji 1.1.0, **zachowany bez zmian** dla dotychczasowych konsumentów; w 1.2 zmieniono wyłącznie wartości wymienione w D-25 (sprawdza walidator) |
 | [tokens/tuxon-color-tokens-1.0.json](tokens/tuxon-color-tokens-1.0.json) | artefakt wersji 1.0.0, **zachowany bez zmian** dla dotychczasowych konsumentów; wszystkie jego wartości występują identycznie w 1.1 (sprawdza walidator) |
@@ -51,7 +52,7 @@ Poniższe decyzje są obowiązujące (status: **ZATWIERDZONE**). D-14…D-22 zos
 | D-6 | Komponenty korzystają z **tokenów semantycznych**, nie z prymitywów palety. |
 | D-7 | Motyw musi być **zmienialny bez restartu** aplikacji. |
 | D-8 | System kolorów ma **cztery warstwy** (§3). |
-| D-9 | Zatwierdzone palety: **Modern Light** i **Dark Elegant** — wartości w [JSON](tokens/tuxon-color-tokens-1.3.json), prezentowane w [COLOR-TOKENS.md](COLOR-TOKENS.md). |
+| D-9 | Zatwierdzone palety: **Modern Light** i **Dark Elegant** — wartości w [JSON](tokens/tuxon-color-tokens-1.4.json), prezentowane w [COLOR-TOKENS.md](COLOR-TOKENS.md). |
 | D-10 | **Adaptive Glass** jest elementem języka wizualnego; wstępnie zatwierdzone wartości `glass.surface` i `glass.border` — [ADAPTIVE-GLASS.md](ADAPTIVE-GLASS.md). |
 | D-11 | Tryby motywu: **Light, Dark, System**; kolejność prac projektowych: Light → Dark → System (§5). |
 | D-12 | Wymaganie docelowe dostępności: **WCAG 2.2 AA** — [COLOR-ACCESSIBILITY.md](COLOR-ACCESSIBILITY.md). |
@@ -69,6 +70,7 @@ Poniższe decyzje są obowiązujące (status: **ZATWIERDZONE**). D-14…D-22 zos
 | D-24 | **Uzupełnienie asymetrii akcentu (wersja 1.1, 2026-12-31):** Dark `accent.strong` = `#65B4F5`, Dark `accent.bright` = `#55A9EF`, Light `accent.pressed` = `#185FA8`. Są to wartości już zatwierdzone w rampie akcentu; żadna istniejąca wartość się nie zmienia. Zamyka `TBD-C01`…`TBD-C03` (§6.1). Kontrast par z `accent.foreground`: [COLOR-ACCESSIBILITY.md §4](COLOR-ACCESSIBILITY.md#4-macierz-walidacji--wyniki-obliczeń). |
 | D-25 | **Stany interakcji (wersja 1.2, 2026-12-31):** `state.hover` = Light `#C4DDF7`, Dark `#365979` (było `#E8F1FA`, `#29425F`); `state.pressed` = Light `#ACCEF0`, Dark `#42668A` (było `#DCEAF8`, `#304B6A`). Nowy token **`state.indicator`** = Light `#185FA8`, Dark `#91CCFA`: kolor wskaźników zaznaczenia i fokusu rysowanych na neutralnych powierzchniach stanów selected, hover i pressed (np. pasek zaznaczenia i pierścień fokusu wewnątrz wiersza listy). Nie zastępuje `accent.primary` ani `state.focus` i nie jest używany na wypełnieniach akcentowych ani destrukcyjnych (tam nie osiąga 3:1). Pozostałe wartości bez zmian. Kontrast: [COLOR-ACCESSIBILITY.md §4](COLOR-ACCESSIBILITY.md#4-macierz-walidacji--wyniki-obliczeń) (kat. B, H, K). |
 | D-26 | **Dostępność kontrolek (wersja 1.3, 2027-01-01):** Dark `accent.pressed` = `#2984EA` (było `#2676D2`): `accent.foreground` osiąga na nim 4.60:1 zamiast 3.79:1 (R-03); `accent.foreground`, pozostałe tokeny akcentu i paleta Light bez zmian. Nowy token **`border.control`** = Light `#6685A5`, Dark `#748BA2`: funkcjonalna granica kontrolki interaktywnej, którą rozpoznaje się wyłącznie po obramowaniu (WCAG 2.2, 1.4.11); co najmniej 3:1 wobec każdej powierzchni tła (R-04). `border.subtle`, `border.default` i `border.strong` zachowują wartości i funkcje; karty, okna, panele i separatory nie używają `border.control`. Reguła R-10: zwykły tekst na `state.hover` i `state.pressed` używa `text.primary`; `text.secondary` tylko po potwierdzeniu kontrastu z rzeczywistą powierzchnią. Kontrast: [COLOR-ACCESSIBILITY.md §4](COLOR-ACCESSIBILITY.md#4-macierz-walidacji--wyniki-obliczeń) (kat. C, L). |
+| D-27 | **Przyciemnienie modalne (wersja 1.4, 2027-01-01, zamyka `TBD-C04`):** nowy token **`surface.scrim`** = kolor `surface.backdrop` z kryciem, zapis `#AARRGGBB`: Light `#6617283A` (40%), Dark `#8F050B14` (56%). Wartość `surface.backdrop` bez zmian. Zakres: wyłącznie warstwa pod modalnym dialogiem i modalnym popupem; menu, listy rozwijane, dymki i popupy niemodalne nie przyciemniają tła. Przyciemnienie nie jest efektem Adaptive Glass: nie zależy od trybu Opaque, ograniczenia przezroczystości ani kompozytora. W Dark odcięcie dialogu od przyciemnionego tła jest niewielkie (ok. 1.4:1), dlatego granicę dialogu nadal wyznaczają kolor `surface.overlay` i obramowanie. Kontrast: [COLOR-ACCESSIBILITY.md §4.5](COLOR-ACCESSIBILITY.md#45-przyciemnienie-modalne-surfacescrim-d-27-wersja-14). |
 
 Termin „publikacja” w D-23 oznacza udostępnienie wartości przez implementację backendu `org.freedesktop.impl.portal.Settings`, a nie zapis przez read-only interfejs klienta `org.freedesktop.portal.Settings` (§5.5).
 
@@ -123,7 +125,7 @@ Wszystkie powyższe ścieżki istnieją w obu motywach (sprawdza walidator).
 | Grupa | Przeznaczenie |
 |---|---|
 | `background` | tła najniższego poziomu (okno, obszar roboczy) |
-| `surface` | powierzchnie komponentów i warstw (karty, panele, menu, nakładki, tło zaciemniające) |
+| `surface` | powierzchnie komponentów i warstw (karty, panele, menu, nakładki, tło zaciemniające); przyciemnienie modalne z kanałem alfa (`surface.scrim`, od 1.4) |
 | `text` | kolory tekstu i ikon tekstowych |
 | `accent` | Tuxon Blue: akcent, wypełnienia akcentowe, tekst akcentowy |
 | `state` | stany interakcji: hover, pressed, selected, focus, wskaźnik na powierzchniach stanów (`state.indicator`, od 1.2), disabled, zaznaczenie tekstu |
@@ -133,7 +135,7 @@ Wszystkie powyższe ścieżki istnieją w obu motywach (sprawdza walidator).
 
 ### 3.3 Format JSON i mapowanie na QML (D-14, D-15)
 
-Struktura pliku [tokens/tuxon-color-tokens-1.3.json](tokens/tuxon-color-tokens-1.3.json) (identyczna w wersjach 1.0–1.2):
+Struktura pliku [tokens/tuxon-color-tokens-1.4.json](tokens/tuxon-color-tokens-1.4.json) (identyczna w wersjach 1.0–1.3):
 
 ```
 {
@@ -177,7 +179,7 @@ Tokeny, których nazwa semantyczna różni się od ścieżki JSON/QML (pełna li
 
 Pozostałe tokeny mają ścieżkę identyczną z nazwą semantyczną (np. `state.selection.background`, `background.primary`).
 
-Token bez wartości w danym motywie nie występuje w drzewie tego motywu; plik nie zawiera `null` ani wartości zastępczych. W wersji 1.0 dotyczyło to `TBD-C01`…`TBD-C03`; w wersjach 1.1–1.3 wszystkie tokeny nieprzezroczyste mają wartości w obu motywach (D-24, D-25, D-26). Reguła obowiązuje dla przyszłych tokenów. Zachowanie API dla takich ścieżek należy do `TBD-A01`.
+Token bez wartości w danym motywie nie występuje w drzewie tego motywu; plik nie zawiera `null` ani wartości zastępczych. W wersji 1.0 dotyczyło to `TBD-C01`…`TBD-C03`; w wersjach 1.1–1.4 wszystkie tokeny mają wartości w obu motywach (D-24, D-25, D-26, D-27). Reguła obowiązuje dla przyszłych tokenów. Zachowanie API dla takich ścieżek należy do `TBD-A01`.
 
 ## 4. Zasady stosowania
 
@@ -393,7 +395,6 @@ Status wszystkich pozycji: **TBD — wymaga decyzji Project Ownera.** Kolumna �
 |---|---|---|---|---|
 | `TBD-A01` | Ostateczna postać kontraktu API `TuxonTheme.colors.*` (w tym konwencja dla tokenów z wariantami potomnymi) | §3.1 | D-14 | Realizacja typu QML (obiekt motywu, typy właściwości, sposób podmiany Resolved Theme) oraz zachowanie ścieżek tokenów bez wartości w jednym motywie (`TBD-C01`…`TBD-C03`) |
 | `TBD-A02` | Czy wprowadzić osobną, nazwaną warstwę prymitywów palety (rampy), czy prymitywami pozostają wartości HEX tokenów | §3 | — | całość |
-| `TBD-C04` | `surface.backdrop` — sposób użycia (krycie warstwy zaciemniającej, zakres zastosowań) | [COLOR-TOKENS.md](COLOR-TOKENS.md) | — | całość |
 | `TBD-C05` | `text.inverse` — brak sparowanej „powierzchni odwróconej” | [COLOR-TOKENS.md](COLOR-TOKENS.md) | — | całość |
 | `TBD-G01` | Nieprzezroczysty fallback powierzchni glass | [ADAPTIVE-GLASS.md](ADAPTIVE-GLASS.md) | D-17 | Kolor Opaque Surface dla Light i Dark (przypisanie istniejącego tokenu nieprzezroczystego albo inna wartość; wspólny dla wszystkich powierzchni czy per rodzaj powierzchni) |
 | `TBD-G02` | `glass.highlight` | [ADAPTIVE-GLASS.md](ADAPTIVE-GLASS.md) | — | całość |
@@ -417,6 +418,7 @@ Pozycje zamknięte decyzją Project Ownera. Nie należą do manifestu otwartych 
 | `TBD-C01` | `accent.strong` — brak odpowiednika w Dark Elegant | 2026-12-31, wersja 1.1 | D-24: Dark `#65B4F5` |
 | `TBD-C02` | `accent.bright` — brak odpowiednika w Dark Elegant | 2026-12-31, wersja 1.1 | D-24: Dark `#55A9EF` |
 | `TBD-C03` | `accent.pressed` — brak odpowiednika w Modern Light | 2026-12-31, wersja 1.1 | D-24: Light `#185FA8` |
+| `TBD-C04` | `surface.backdrop` — sposób użycia (krycie warstwy zaciemniającej, zakres zastosowań) | 2027-01-01, wersja 1.4 | D-27: token `surface.scrim` (Light 40%, Dark 56%), tylko pod modalnym dialogiem i popupem |
 
 ## 7. Poza zakresem wersji 1.0
 

@@ -15,6 +15,12 @@ T.ItemDelegate {
     StyleMetrics { id: metrics }
 
     readonly property bool _tuxonSelected: control.highlighted || control.checked
+    // Internal, not API: the row is the keyboard or pointer target of a list
+    // that moves a highlight (ComboBox, Menu): shown by the hover layer.
+    property bool _tuxonHot: false
+    // Internal, not API: the row is the keyboard target of a container that
+    // holds the focus itself (NavigationSidebar): shows the focus ring.
+    property bool _tuxonFocusRing: false
 
     // Accessible name from the text also when a screen reader starts after
     // the control was created (Templates set it only while accessibility is active).
@@ -70,7 +76,7 @@ T.ItemDelegate {
             height: row.height
             radius: row.radius
             color: Theme.colors.state.hover
-            opacity: control.enabled && control.hovered ? 1 : 0
+            opacity: control.enabled && (control.hovered || control._tuxonHot) ? 1 : 0
             visible: opacity > 0
 
             Behavior on opacity {
@@ -117,7 +123,7 @@ T.ItemDelegate {
             border.color: Theme.colors.state.indicator
             target: ringTarget
             targetRadius: Math.max(0, row.radius - ringTarget.offset)
-            active: control.visualFocus
+            active: control.visualFocus || control._tuxonFocusRing
         }
     }
 }

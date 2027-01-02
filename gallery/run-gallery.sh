@@ -31,10 +31,10 @@ gallery="$prefix/bin/tuxonui-gallery"
 if [ "$rebuild" = 1 ] || [ ! -x "$gallery" ]; then
   build="$prefix-build"
   cmake -S "$src" -B "$build/lib" -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_INSTALL_PREFIX="$prefix" -DTUXONUI_BUILD_TESTS=OFF
-  cmake --build "$build/lib" -j"${JOBS:-4}"
+  cmake --build "$build/lib" -j"${JOBS:-2}"
   cmake --install "$build/lib"
   cmake -S "$src/gallery" -B "$build/gallery" -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_PREFIX_PATH="$prefix" -DCMAKE_INSTALL_PREFIX="$prefix"
-  cmake --build "$build/gallery" -j"${JOBS:-4}"
+  cmake --build "$build/gallery" -j"${JOBS:-2}"
   cmake --install "$build/gallery"
 fi
 if [ -n "$scale" ]; then

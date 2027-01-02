@@ -64,21 +64,21 @@ GalleryPage {
         description: qsTr("Tinted pojawia się tylko wtedy, gdy użytkownik chce przezroczystości i środowisko ją jawnie zgłasza (ADAPTIVE-GLASS §6.1). W każdym innym przypadku powierzchnia jest Opaque. Full Glass jest poza M55.")
         SettingRow {
             label: qsTr("Efekty (preferencja)")
-            ToggleButton { on: page.galleryEffects.effectsEnabled; onSwitched: on => page.galleryEffects.effectsEnabled = on }
+            Switch { checked: page.galleryEffects.effectsEnabled; onToggled: page.galleryEffects.effectsEnabled = checked; Accessible.name: qsTr("Efekty (preferencja)") }
         }
         SettingRow {
             label: qsTr("Przezroczystość (preferencja)")
-            ToggleButton { on: page.galleryEffects.transparencyEnabled; onSwitched: on => page.galleryEffects.transparencyEnabled = on }
+            Switch { checked: page.galleryEffects.transparencyEnabled; onToggled: page.galleryEffects.transparencyEnabled = checked; Accessible.name: qsTr("Przezroczystość (preferencja)") }
         }
         SettingRow {
             label: qsTr("Symulacja: środowisko zgłasza przezroczystość")
             description: qsTr("Bez zgłoszenia możliwość jest nieznana, a nieznana liczy się jako brak.")
-            ToggleButton { on: page.galleryEffects.transparencyCapable; onSwitched: on => page.galleryEffects.transparencyCapable = on }
+            Switch { checked: page.galleryEffects.transparencyCapable; onToggled: page.galleryEffects.transparencyCapable = checked; Accessible.name: qsTr("Symulacja: środowisko zgłasza przezroczystość") }
         }
         SettingRow {
             label: qsTr("Ograniczenie przezroczystości")
             description: qsTr("Wymusza Opaque.")
-            ToggleButton { on: Effects.reducedTransparency; onSwitched: on => Effects.reducedTransparency = on }
+            Switch { checked: Effects.reducedTransparency; onToggled: Effects.reducedTransparency = checked; Accessible.name: qsTr("Ograniczenie przezroczystości") }
         }
         Label {
             Layout.fillWidth: true
@@ -105,11 +105,25 @@ GalleryPage {
                     model: [Theme.colors.accent.primary, Theme.colors.status.success.value,
                             Theme.colors.status.warning.value, Theme.colors.status.error.value,
                             Theme.colors.status.info.value, Theme.colors.accent.subtle]
-                    delegate: Rectangle {
+                    // "clip" on the container cuts to its bounding box, not to its
+                    // rounded shape: the outer stripes are rounded themselves on
+                    // the outer side (a rectangle wider by the radius, clipped).
+                    delegate: Item {
+                        id: stripe
                         required property color modelData
+                        readonly property real r: Theme.foundation.radius.card
+                        readonly property bool atLeft: stripe.x < 1
+                        readonly property bool atRight: stripe.x + stripe.width > stripe.parent.width - 1
                         width: parent.width / 6
                         height: parent.height
-                        color: modelData
+                        clip: true
+                        Rectangle {
+                            x: stripe.atLeft ? 0 : -stripe.r
+                            width: stripe.width + (stripe.atLeft ? 0 : stripe.r) + (stripe.atRight ? 0 : stripe.r)
+                            height: stripe.height
+                            radius: stripe.atLeft || stripe.atRight ? stripe.r : 0
+                            color: stripe.modelData
+                        }
                     }
                 }
             }
@@ -150,7 +164,7 @@ GalleryPage {
         SettingRow {
             label: qsTr("Ograniczenie ruchu")
             description: qsTr("Wyłącza przejścia kolorów i animacje popupów (motion.fast = %1 ms, wartość robocza).").arg(Theme.foundation.motion.fast)
-            ToggleButton { on: Theme.reducedMotion; onSwitched: on => Theme.reducedMotion = on }
+            Switch { checked: Theme.reducedMotion; onToggled: Theme.reducedMotion = checked; Accessible.name: qsTr("Ograniczenie ruchu") }
         }
     }
 }

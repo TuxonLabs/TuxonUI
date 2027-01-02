@@ -7,6 +7,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import Tuxon.UI
+import Tuxon.UI.Components
 import TuxonUIGallery
 
 // TuxonUI Gallery window: navigation on the left, the page on the right.
@@ -25,6 +26,10 @@ Window {
         { key: "typography", title: qsTr("Typografia"), icon: "format-text-bold-symbolic" },
         { key: "foundations", title: qsTr("Fundamenty"), icon: "view-grid-symbolic" },
         { key: "controls", title: qsTr("Kontrolki"), icon: "input-mouse-symbolic" },
+        { key: "selection", title: qsTr("Wybór i dane"), icon: "view-list-symbolic" },
+        { key: "navigation", title: qsTr("Nawigacja i okna"), icon: "view-paged-symbolic" },
+        { key: "status", title: qsTr("Komunikaty i stany"), icon: "dialog-information-symbolic" },
+        { key: "example", title: qsTr("Przykładowa aplikacja"), icon: "applications-system-symbolic" },
         { key: "appearance", title: qsTr("Wygląd i efekty"), icon: "preferences-color-symbolic" },
         { key: "scaling", title: qsTr("Skalowanie i dostępność"), icon: "preferences-desktop-accessibility-symbolic" }
     ]
@@ -56,6 +61,7 @@ Window {
                 spacing: Theme.foundation.space.xs
 
                 Label {
+                    visible: !sidebar.effectiveCompact
                     Layout.leftMargin: Theme.foundation.space.md
                     Layout.bottomMargin: Theme.foundation.space.sm
                     text: qsTr("TuxonUI Gallery")
@@ -63,23 +69,31 @@ Window {
                     Accessible.role: Accessible.Heading
                 }
 
-                Repeater {
-                    model: window.pages
-                    delegate: ItemDelegate {
-                        required property var modelData
-                        required property int index
-                        Layout.fillWidth: true
-                        text: modelData.title
-                        icon.name: modelData.icon
-                        highlighted: index === window.currentIndex
-                        onClicked: window.currentIndex = index
-                        Accessible.role: Accessible.PageTab
-                    }
+                // The navigation is the library's NavigationSidebar (P1): one
+                // Tab stop, arrows move the indication, Enter opens the page.
+                // Below the window width threshold it shows icons only.
+                NavigationSidebar {
+                    id: sidebar
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
+                    leftPadding: 0
+                    rightPadding: 0
+                    background: null
+                    compactBelowWidth: 960
+                    model: window.pages.map(p => ({ title: p.title, iconName: p.icon }))
+                    Accessible.name: qsTr("Strony Gallery")
+                    onActivated: index => window.currentIndex = index
+                }
+                // Keeps the sidebar in step when the page changes elsewhere
+                // (--page, --screenshot): activation assigns currentIndex.
+                Binding {
+                    target: sidebar
+                    property: "currentIndex"
+                    value: window.currentIndex
                 }
 
-                Item { Layout.fillHeight: true }
-
                 Label {
+                    visible: !sidebar.effectiveCompact
                     Layout.leftMargin: Theme.foundation.space.md
                     Layout.bottomMargin: Theme.foundation.space.sm
                     text: qsTr("TuxonUI %1").arg(Theme.libraryVersion)
@@ -108,20 +122,13 @@ Window {
                     elide: Text.ElideRight
                     Accessible.role: Accessible.Heading
                 }
-                Repeater {
-                    model: [
-                        { label: qsTr("Jasny"), mode: Theme.Mode.Light },
-                        { label: qsTr("Ciemny"), mode: Theme.Mode.Dark },
-                        { label: qsTr("Systemowy"), mode: Theme.Mode.System }
-                    ]
-                    delegate: Button {
-                        required property var modelData
-                        text: modelData.label
-                        checkable: true
-                        autoExclusive: true
-                        checked: Theme.mode === modelData.mode
-                        onClicked: Theme.mode = modelData.mode
-                    }
+                // Colour scheme: the library's SegmentedControl (P1).
+                SegmentedControl {
+                    readonly property var modes: [Theme.Mode.Light, Theme.Mode.Dark, Theme.Mode.System]
+                    model: [qsTr("Jasny"), qsTr("Ciemny"), qsTr("Systemowy")]
+                    currentIndex: modes.indexOf(Theme.mode)
+                    Accessible.name: qsTr("Motyw")
+                    onActivated: index => Theme.mode = modes[index]
                 }
             }
 
@@ -143,7 +150,7 @@ Window {
                     Loader {
                         id: pageLoader
                         width: scroller.availableWidth
-                        sourceComponent: [overview, colors, typography, foundations, controls, appearance, scaling][window.currentIndex]
+                        sourceComponent: [overview, colors, typography, foundations, controls, selection, navigation, status, example, appearance, scaling][window.currentIndex]
                         onLoaded: scroller.ScrollBar.vertical.position = 0
                     }
                 }
@@ -156,6 +163,10 @@ Window {
     Component { id: typography; TypographyPage {} }
     Component { id: foundations; FoundationsPage { tools: window.tools } }
     Component { id: controls; ControlsPage {} }
+    Component { id: selection; SelectionPage {} }
+    Component { id: navigation; NavigationPage {} }
+    Component { id: status; StatusPage {} }
+    Component { id: example; ExamplePage {} }
     Component { id: appearance; AppearancePage { galleryEffects: window.galleryEffects } }
     Component { id: scaling; ScalingPage { tools: window.tools } }
 
