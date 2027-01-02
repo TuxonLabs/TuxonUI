@@ -35,7 +35,7 @@ int main(int argc, char **argv)
     cli.addVersionOption();
     const QCommandLineOption mode(QStringLiteral("mode"), QStringLiteral("Colour mode: system, light or dark."), QStringLiteral("mode"));
     const QCommandLineOption scale(QStringLiteral("text-scale"), QStringLiteral("Text scale, e.g. 1.5."), QStringLiteral("x"));
-    const QCommandLineOption page(QStringLiteral("page"), QStringLiteral("Page to open: overview, colors, typography, foundations, controls, appearance, scaling."), QStringLiteral("name"));
+    const QCommandLineOption page(QStringLiteral("page"), QStringLiteral("Page to open: overview, colors, typography, foundations, controls, selection, navigation, status, example, appearance, scaling."), QStringLiteral("name"));
     const QCommandLineOption tinted(QStringLiteral("tinted-capability"), QStringLiteral("Simulate an environment that reports a transparency capability."));
     const QCommandLineOption motion(QStringLiteral("reduced-motion"), QStringLiteral("Start with reduced motion."));
     const QCommandLineOption iconTheme(QStringLiteral("icon-theme"), QStringLiteral("Icon theme to use."), QStringLiteral("name"));

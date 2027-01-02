@@ -2,6 +2,7 @@
 //
 // SPDX-License-Identifier: LGPL-3.0-or-later
 // Public C++ API (include/TuxonUI/).
+#include "fallbackpalette.h"
 #include "themeruntime.h"
 #include "tuxonui_tokens_gen.h"
 
@@ -87,6 +88,7 @@ bool initializeStyle()
     if (qEnvironmentVariableIsSet("QT_QUICK_CONTROLS_STYLE"))
         return false;
     QQuickStyle::setStyle(styleName());
+    Internal::installFallbackPalette();
     return true;
 }
 

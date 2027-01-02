@@ -23,12 +23,15 @@ qt_add_qml_module(tuxonui-gallery
         qml/SettingRow.qml
         qml/TextScaleButtons.qml
         qml/StateNote.qml
-        qml/ToggleButton.qml
         qml/OverviewPage.qml
         qml/ColorsPage.qml
         qml/TypographyPage.qml
         qml/FoundationsPage.qml
         qml/ControlsPage.qml
+        qml/SelectionPage.qml
+        qml/NavigationPage.qml
+        qml/StatusPage.qml
+        qml/ExamplePage.qml
         qml/AppearancePage.qml
         qml/ScalingPage.qml
     IMPORT_PATH ${TuxonUI_QML_IMPORT_DIR})

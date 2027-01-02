@@ -50,6 +50,7 @@ qt_add_qml_module(TuxonUI
         qml/qmltypography.h qml/qmltypography.cpp
         qml/qmleffects.h qml/qmleffects.cpp
         qml/iconitem.h qml/iconitem.cpp
+        qml/fallbackpalette.h qml/fallbackpalette.cpp
     QML_FILES
         qml/Surface.qml
         qml/FocusIndicator.qml
@@ -77,6 +78,32 @@ set_target_properties(TuxonUIplugin PROPERTIES
     INSTALL_RPATH "$ORIGIN/${PLUGIN_TO_LIB}")
 target_include_directories(TuxonUIplugin PRIVATE ${GEN_DIR} core qml)
 
+# --- Tuxon.UI.impl: private elements (not API, D07) ---------------------------
+# Glyphs drawn from rectangles and text helpers, shared by the style and the
+# components.
+set(IMPL_QML
+    impl/GlyphStroke.qml
+    impl/Glyph.qml
+    impl/StatusGlyph.qml)
+foreach(f ${IMPL_QML})
+    get_filename_component(n ${f} NAME)
+    set_source_files_properties(${f} PROPERTIES QT_RESOURCE_ALIAS ${n})
+endforeach()
+file(RELATIVE_PATH IMPL_PLUGIN_TO_LIB /${TUXONUI_QML_INSTALL_DIR}/Tuxon/UI/impl /${CMAKE_INSTALL_LIBDIR})
+qt_add_qml_module(TuxonUIImpl
+    URI Tuxon.UI.impl
+    VERSION 1.0
+    PLUGIN_TARGET TuxonUIImpl
+    OUTPUT_DIRECTORY ${QML_OUT}/Tuxon/UI/impl
+    QML_FILES ${IMPL_QML}
+    SOURCES impl/mnemonictext.h impl/mnemonictext.cpp impl/modelentry.h impl/modelentry.cpp
+    DEPENDENCIES QtQuick Tuxon.UI)
+target_link_libraries(TuxonUIImpl PRIVATE Qt6::Quick TuxonUI)
+target_include_directories(TuxonUIImpl PRIVATE ${GEN_DIR} core qml impl)
+set_target_properties(TuxonUIImpl PROPERTIES
+    INSTALL_RPATH "$ORIGIN/${IMPL_PLUGIN_TO_LIB}"
+    QT_QMLCACHEGEN_ARGUMENTS "--verbose")
+
 # --- Tuxon.UI.Style: Qt Quick Controls style ---------------------------------
 # A QML plugin without its own backing library: the compiled QML of the
 # style lives in the plugin (PACKAGING-AND-LICENSING: QML in library plugins).
@@ -89,7 +116,18 @@ set(STYLE_QML
     style/ScrollView.qml
     style/ItemDelegate.qml
     style/ToolTip.qml
-    style/Popup.qml)
+    style/Popup.qml
+    style/CheckBox.qml
+    style/Switch.qml
+    style/Slider.qml
+    style/ComboBox.qml
+    style/Dialog.qml
+    style/DialogButtonBox.qml
+    style/Menu.qml
+    style/MenuItem.qml
+    style/MenuSeparator.qml
+    style/ProgressBar.qml
+    style/BusyIndicator.qml)
 set(STYLE_INTERNAL_QML
     style/StyleMetrics.qml
     style/IconLabel.qml
@@ -111,11 +149,49 @@ qt_add_qml_module(TuxonUIStyle
     # Controls the style does not implement fall back to Basic at run time.
     # Without a version: "auto" would take this module's 1.0 (M55.1, S-02).
     IMPORTS QtQuick.Controls.Basic
-    DEPENDENCIES QtQuick QtQuick.Templates Tuxon.UI)
+    DEPENDENCIES QtQuick QtQuick.Templates Tuxon.UI Tuxon.UI.impl)
 target_link_libraries(TuxonUIStyle PRIVATE Qt6::Quick Qt6::QuickTemplates2 TuxonUI)
+add_dependencies(TuxonUIStyle TuxonUIImpl)
 target_include_directories(TuxonUIStyle PRIVATE ${GEN_DIR} core qml)
 set_target_properties(TuxonUIStyle PROPERTIES
     INSTALL_RPATH "$ORIGIN/${STYLE_PLUGIN_TO_LIB}"
+    QT_QMLCACHEGEN_ARGUMENTS "--verbose")
+
+# --- Tuxon.UI.Components: composite components (D07) ---------------------------
+# Built from the controls of Tuxon.UI.Style, imported directly: the components
+# always have the Tuxon look and their bindings compile to C++ (D06, S-02).
+set(COMPONENTS_QML
+    components/ListHeaderColumn.qml
+    components/ListHeader.qml
+    components/Card.qml
+    components/PageHeader.qml
+    components/Section.qml
+    components/NavigationItem.qml
+    components/NavigationSidebar.qml
+    components/SearchField.qml
+    components/SegmentedControl.qml
+    components/InfoBanner.qml
+    components/EmptyState.qml
+    components/ErrorState.qml
+    components/LoadingState.qml
+    components/StatusIndicator.qml)
+foreach(f ${COMPONENTS_QML})
+    get_filename_component(n ${f} NAME)
+    set_source_files_properties(${f} PROPERTIES QT_RESOURCE_ALIAS ${n})
+endforeach()
+file(RELATIVE_PATH COMPONENTS_PLUGIN_TO_LIB /${TUXONUI_QML_INSTALL_DIR}/Tuxon/UI/Components /${CMAKE_INSTALL_LIBDIR})
+qt_add_qml_module(TuxonUIComponents
+    URI Tuxon.UI.Components
+    VERSION 1.0
+    PLUGIN_TARGET TuxonUIComponents
+    OUTPUT_DIRECTORY ${QML_OUT}/Tuxon/UI/Components
+    QML_FILES ${COMPONENTS_QML}
+    DEPENDENCIES QtQuick QtQuick.Templates QtQuick.Layouts Tuxon.UI Tuxon.UI.impl Tuxon.UI.Style)
+target_link_libraries(TuxonUIComponents PRIVATE Qt6::Quick Qt6::QuickTemplates2 TuxonUI)
+target_include_directories(TuxonUIComponents PRIVATE ${GEN_DIR} core qml)
+add_dependencies(TuxonUIComponents TuxonUIImpl TuxonUIStyle)
+set_target_properties(TuxonUIComponents PROPERTIES
+    INSTALL_RPATH "$ORIGIN/${COMPONENTS_PLUGIN_TO_LIB}"
     QT_QMLCACHEGEN_ARGUMENTS "--verbose")
 
 # --- install ---------------------------------------------------------------
@@ -131,6 +207,14 @@ install(FILES ${QML_OUT}/Tuxon/UI/qmldir ${QML_OUT}/Tuxon/UI/TuxonUI.qmltypes
 install(FILES qml/Surface.qml qml/FocusIndicator.qml qml/Separator.qml
     DESTINATION ${TUXONUI_QML_INSTALL_DIR}/Tuxon/UI/qml)
 install(TARGETS TuxonUIStyle LIBRARY DESTINATION ${TUXONUI_QML_INSTALL_DIR}/Tuxon/UI/Style)
+install(TARGETS TuxonUIImpl LIBRARY DESTINATION ${TUXONUI_QML_INSTALL_DIR}/Tuxon/UI/impl)
+install(TARGETS TuxonUIComponents LIBRARY DESTINATION ${TUXONUI_QML_INSTALL_DIR}/Tuxon/UI/Components)
+install(FILES ${QML_OUT}/Tuxon/UI/Components/qmldir ${QML_OUT}/Tuxon/UI/Components/TuxonUIComponents.qmltypes
+    DESTINATION ${TUXONUI_QML_INSTALL_DIR}/Tuxon/UI/Components)
+install(FILES ${COMPONENTS_QML} DESTINATION ${TUXONUI_QML_INSTALL_DIR}/Tuxon/UI/Components)
+install(FILES ${QML_OUT}/Tuxon/UI/impl/qmldir ${QML_OUT}/Tuxon/UI/impl/TuxonUIImpl.qmltypes
+    DESTINATION ${TUXONUI_QML_INSTALL_DIR}/Tuxon/UI/impl)
+install(FILES ${IMPL_QML} DESTINATION ${TUXONUI_QML_INSTALL_DIR}/Tuxon/UI/impl)
 install(FILES ${QML_OUT}/Tuxon/UI/Style/qmldir ${QML_OUT}/Tuxon/UI/Style/TuxonUIStyle.qmltypes
     DESTINATION ${TUXONUI_QML_INSTALL_DIR}/Tuxon/UI/Style)
 install(FILES ${STYLE_QML} ${STYLE_INTERNAL_QML} DESTINATION ${TUXONUI_QML_INSTALL_DIR}/Tuxon/UI/Style)

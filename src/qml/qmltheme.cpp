@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: LGPL-3.0-or-later
 #include "qmltheme.h"
 
+#include "fallbackpalette.h"
 #include "themeruntime.h"
 
 #include <TuxonUI/version.h>
@@ -29,6 +30,9 @@ QmlTheme::QmlTheme(QObject *parent)
         connect(rt, &ThemeRuntime::reducedMotionChanged, this, &QmlTheme::reducedMotionChanged);
         m_dark = rt->resolution().scheme == ColorScheme::Dark;
     }
+    // The style may also be chosen by QT_QUICK_CONTROLS_STYLE, without
+    // initializeStyle(): the first use of Theme installs the fallback palette.
+    installFallbackPalette();
 }
 
 QmlTheme::~QmlTheme()

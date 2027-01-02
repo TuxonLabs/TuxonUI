@@ -96,7 +96,7 @@ TestCase {
             mousePress(control, control.width / 2, control.height / 2)
         if (state === "focus")
             control.forceActiveFocus(Qt.TabFocusReason)
-        waitForRendering(control)
+        wait(0) // pending events; grabImage() renders synchronously
     }
     function releaseState(control, state) {
         if (state === "pressed")
@@ -143,7 +143,7 @@ TestCase {
             Label { text: "Popup" }
         }
     }
-    Component { id: checkBoxComponent; CheckBox { text: "Kontrolka spoza stylu" } }
+    Component { id: fallbackComponent; RadioButton { text: "Kontrolka spoza stylu" } }
 
     // --- creation and style ------------------------------------------------------
 
@@ -170,8 +170,9 @@ TestCase {
     }
 
     function test_02_basicFallback() {
-        // CheckBox is not part of the style (P1): Basic is used, without warnings.
-        const box = createTemporaryObject(checkBoxComponent, stage)
+        // RadioButton is not part of the style (P3): Basic is used, without
+        // warnings. Its colours and font: tst_p1_controls.qml, test_70_fallback.
+        const box = createTemporaryObject(fallbackComponent, stage)
         verify(box)
         verify(box.indicator, "Basic indicator")
         verify(box.implicitWidth > 0)
@@ -376,7 +377,7 @@ TestCase {
         const before = image.pixel(button.x - 3, button.y + button.height / 2)
         button.forceActiveFocus(Qt.TabFocusReason)
         verify(button.visualFocus)
-        waitForRendering(button)
+        wait(0) // pending events; grabImage() renders synchronously
         const focused = grabImage(stage)
         const gap = Theme.foundation.focus.gap
         const width = Theme.foundation.focus.width
@@ -512,7 +513,7 @@ TestCase {
         if (data.state === "editing")
             field.forceActiveFocus(Qt.MouseFocusReason)
         applyState(field, data.state === "editing" ? "" : data.state)
-        waitForRendering(field)
+        wait(0) // pending events; grabImage() renders synchronously
         const image = grabImage(field)
         const bg = image.pixel(field.width - field.rightPadding / 2, field.height / 2)
         verifyColor(bg, tok(data.bg), "background")
@@ -531,14 +532,14 @@ TestCase {
     function test_41_textFieldKeyboardFocusRing() {
         const field = createTemporaryObject(textFieldComponent, stage, { x: 40, y: 40 })
         field.forceActiveFocus(Qt.TabFocusReason)
-        waitForRendering(field)
+        wait(0) // pending events; grabImage() renders synchronously
         const image = grabImage(stage)
         const ring = image.pixel(field.x - Theme.foundation.focus.gap - 1, field.y + field.height / 2)
         verifyColor(ring, tok("state.focus"), "keyboard focus ring")
         field.focus = false
         mouseClick(field)
         verify(field.activeFocus)
-        waitForRendering(field)
+        wait(0) // pending events; grabImage() renders synchronously
         verifyColor(grabImage(stage).pixel(field.x - Theme.foundation.focus.gap - 1, field.y + field.height / 2),
                     tok("surface.base"), "no ring after a mouse click")
     }
@@ -547,7 +548,7 @@ TestCase {
         const field = createTemporaryObject(textFieldComponent, stage, { x: 40, y: 40, text: "WWWWWWWW" })
         field.forceActiveFocus(Qt.MouseFocusReason)
         field.selectAll()
-        waitForRendering(field)
+        wait(0) // pending events; grabImage() renders synchronously
         const image = grabImage(field)
         const bg = image.pixel(field.leftPadding + 1, field.topPadding + 2)
         verifyColor(bg, tok("state.selection.background"), "selection background")
@@ -638,7 +639,7 @@ TestCase {
     function test_61_delegateFocusRingInside() {
         const item = createTemporaryObject(delegateComponent, stage, { x: 20, y: 40 })
         item.forceActiveFocus(Qt.TabFocusReason)
-        waitForRendering(item)
+        wait(0) // pending events; grabImage() renders synchronously
         const image = grabImage(item)
         // The ring's outer edge is the row edge: top pixel rows of the row.
         verifyColor(image.pixel(item.width / 2, 0), tok("state.indicator"), "ring at the row edge")
@@ -656,7 +657,7 @@ TestCase {
             const bar = view.ScrollBar.vertical
             verify(bar.size < 1.0)
             verify(bar.visible, "visible while the content does not fit, without interaction")
-            waitForRendering(view)
+            wait(0) // pending events; grabImage() renders synchronously
             let image = grabImage(view)
             const cx = bar.x + bar.width / 2
             const handle = image.pixel(cx, bar.y + bar.height * bar.position + 4)
@@ -667,7 +668,7 @@ TestCase {
             compare(bar.contentItem.children[0].width, Theme.foundation.space.xs, "thin at rest")
             mouseMove(bar, bar.width / 2, bar.height / 2)
             tryCompare(bar.contentItem.children[0], "width", Theme.foundation.space.sm)
-            waitForRendering(view)
+            wait(0) // pending events; grabImage() renders synchronously
             image = grabImage(view)
             verifyColor(image.pixel(cx, bar.y + bar.height * bar.position + 4), tok("text.secondary"), "handle hover " + scheme)
             mouseMove(stage, 1, 1)
@@ -735,7 +736,7 @@ TestCase {
         for (let i = 0; i < 4; ++i) {
             const scheme = i % 2 === 0 ? "dark" : "light"
             setScheme(scheme)
-            waitForRendering(button)
+            wait(0) // pending events; grabImage() renders synchronously
             verifyColor(grabImage(button).pixel(button.width - button.rightPadding / 2, button.height / 2), tok("surface.base"), "button " + scheme)
             verifyColor(grabImage(field).pixel(field.width - 4, field.height / 2), tok("surface.inset"), "field " + scheme)
         }
@@ -796,7 +797,7 @@ TestCase {
     }
     function test_99_themeSwitchTiming() {
         const grid = createTemporaryObject(manyControls, stage)
-        waitForRendering(grid)
+        grabImage(grid) // rendered once before the timing (synchronous)
         const times = []
         for (let i = 0; i < 40; ++i) {
             const t0 = Date.now()

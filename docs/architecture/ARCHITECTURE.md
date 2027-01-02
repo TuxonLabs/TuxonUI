@@ -5,7 +5,7 @@
 **Zakres:** natywna biblioteka komponentów Qt 6/QML TuxonUI (LEVEL 1 według [zasady spójności wizualnej](../design-language/VISUAL-CONSISTENCY-PRINCIPLE.md)).
 
 Powiązane dokumenty:
-- [Tuxon Color System 1.3](../design-language/color/COLOR-SYSTEM.md) i [Adaptive Glass](../design-language/color/ADAPTIVE-GLASS.md);
+- [Tuxon Color System 1.4](../design-language/color/COLOR-SYSTEM.md) i [Adaptive Glass](../design-language/color/ADAPTIVE-GLASS.md);
 - [Foundation Tokens](../design-language/foundation/FOUNDATION-TOKENS.md) i [Typography System 1.0](../design-language/typography/TYPOGRAPHY-SYSTEM.md);
 - [komponenty](COMPONENTS.md), [pakietowanie i licencje](PACKAGING-AND-LICENSING.md), [roadmapa](ROADMAP.md);
 - [polityka licencyjna](../LICENSING-POLICY.md).
@@ -129,15 +129,15 @@ Walidacja wykonalności (M55.1) potwierdziła tę postać w Qt 6.8.2:
 |---|---|---|
 | `Tuxon.UI` | `Theme`, `Typography`, `Metrics`, `Effects`, `Surface`, `FocusIndicator`, `Separator`, `Icon` | QtQuick |
 | `Tuxon.UI.Style` | styl Qt Quick Controls 2: kontrolki standardowe na `QtQuick.Templates` | `Tuxon.UI`, QtQuick.Templates |
-| `Tuxon.UI.Components` | komponenty złożone: Card, NavigationItem, NavigationSidebar, PageHeader, InfoBanner, EmptyState, StatusIndicator… | `Tuxon.UI`, QtQuick.Controls |
-| `Tuxon.UI.impl` | elementy wewnętrzne; **nie jest API** (konwencja Qt `.impl`) | — |
+| `Tuxon.UI.Components` | komponenty złożone (M55.4): ListHeader, Card, PageHeader, Section, NavigationItem, NavigationSidebar, SearchField, SegmentedControl, InfoBanner, EmptyState, ErrorState, LoadingState, StatusIndicator ([API](../library/COMPONENTS-API.md)) | `Tuxon.UI`, QtQuick.Controls, QtQuick.Layouts |
+| `Tuxon.UI.impl` | elementy wewnętrzne; **nie jest API** (konwencja Qt `.impl`): glify i symbole statusu w QML oraz pomocnicze typy C++ (`MnemonicText` — mnemoniki i skróty menu, `ModelEntry` — odczyt ról modelu), bo kompilator AOT Qt 6.8 nie kompiluje metod `String` ani odczytu pól z `var` | — |
 
 Podział:
 - styl QQC2 musi być osobnym modułem;
 - powierzchnie powłoki mogą korzystać z fundamentów bez stylu;
 - aplikacja z innym stylem może użyć tylko tokenów.
 
-Nazewnictwo komponentów zostanie rozstrzygnięte przed implementacją komponentów ([zasada spójności, §10, K-7](../design-language/VISUAL-CONSISTENCY-PRINCIPLE.md#10-rozstrzygnięcia-wdrożeniowe-michał-mazur-2026-12-31)). Typy C++ mają przestrzeń nazw `TuxonUI`.
+Nazewnictwo komponentów: nazwy bez prefiksu w module `Tuxon.UI.Components` (decyzja Project Ownera M55.4-PO-1, zgodnie z [zasadą spójności, §10, K-7](../design-language/VISUAL-CONSISTENCY-PRINCIPLE.md#10-rozstrzygnięcia-wdrożeniowe-michał-mazur-2026-12-31)). Typy C++ mają przestrzeń nazw `TuxonUI`.
 
 **Rejestracja i instalacja:**
 - `qt_add_qml_module`, typy rejestrowane przez `QML_ELEMENT`, `QML_SINGLETON` i `QML_UNCREATABLE`;
@@ -180,7 +180,7 @@ Nagłówki są krótkie, bez dużych funkcji inline i szablonów, a implementacj
 - **Kontrolki spoza zakresu stylu:**
   - korzystają z udokumentowanego i przetestowanego stylu zapasowego `QtQuick.Controls.Basic`, importowanego w `qmldir` stylu **bez numeru wersji**;
   - dokumentacja nie przedstawia ich jako w pełni wystylizowanych;
-  - zgodność ich kolorów i typografii sprawdza się w M55.4.
+  - zgodność ich kolorów i typografii zapewnia paleta i font aplikacji z tokenów, sprawdzane w testach od M55.4 ([STYLE §2.1](../library/STYLE.md#21-styl-zapasowy)).
 - **Informacja techniczna:** przy `import QtQuick.Controls` styl jest znany dopiero w czasie działania, więc `qmlcachegen` aplikacji nie kompiluje do C++ wiązań na właściwościach kontrolek. Działanie jest poprawne. Nie jest to powód do zmiany konwencji importu.
 
 ## 7. Adaptive Glass — ZATWIERDZONE
