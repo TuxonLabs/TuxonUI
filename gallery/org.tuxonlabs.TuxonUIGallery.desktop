@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2027 Michał Mazur (TuxonLabs)
+#
+# SPDX-License-Identifier: MIT
+[Desktop Entry]
+Type=Application
+Name=TuxonUI Gallery
+Name[pl]=TuxonUI Gallery
+Comment=Demonstration of the TuxonUI components and the Tuxon visual language
+Comment[pl]=Prezentacja komponentów TuxonUI i języka wizualnego Tuxona
+Exec=tuxonui-gallery
+Icon=preferences-desktop-theme
+Terminal=false
+Categories=Development;Qt;
+Keywords=TuxonUI;Tuxon;Qt;QML;design;
+Keywords[pl]=TuxonUI;Tuxon;Qt;QML;projekt;komponenty;

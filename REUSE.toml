@@ -36,3 +36,10 @@ SPDX-License-Identifier = "MIT"
 path = ["gallery/tests/references/*.png", "gallery/tests/masks.json"]
 SPDX-FileCopyrightText = "2027 Michał Mazur (TuxonLabs)"
 SPDX-License-Identifier = "MIT"
+
+# Debian packaging (M55.5). control, changelog, copyright, *.install and
+# source/format have a fixed syntax without comments.
+[[annotations]]
+path = "debian/**"
+SPDX-FileCopyrightText = "2027 Michał Mazur (TuxonLabs)"
+SPDX-License-Identifier = "MIT"

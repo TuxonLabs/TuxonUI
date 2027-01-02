@@ -1,0 +1,49 @@
+.\" SPDX-FileCopyrightText: 2027 Michał Mazur (TuxonLabs)
+.\" SPDX-License-Identifier: MIT
+.TH TUXONUI-GALLERY 1 "2027-01-02" "TuxonUI 0.1.0" "User Commands"
+.SH NAME
+tuxonui-gallery \- demonstration application of the TuxonUI library
+.SH SYNOPSIS
+.B tuxonui-gallery
+[\fIOPTIONS\fR]
+.SH DESCRIPTION
+TuxonUI Gallery shows the foundation, colours, typography, the controls of
+the Tuxon.UI.Style style, the Tuxon.UI.Components components and their
+states, and an example application. Settings are local to the Gallery and
+are never saved.
+.PP
+The Qt scale is chosen at start-up, e.g.
+.B QT_SCALE_FACTOR=1.5 tuxonui-gallery ;
+the text scale can also be changed while the Gallery runs.
+.SH OPTIONS
+.TP
+.BI \-\-mode " MODE"
+Colour mode: \fBsystem\fR, \fBlight\fR or \fBdark\fR.
+.TP
+.BI \-\-text\-scale " X"
+Text scale, e.g. 1.5.
+.TP
+.BI \-\-page " NAME"
+Page to open: overview, colors, typography, foundations, controls,
+selection, navigation, status, example, appearance, scaling.
+.TP
+.B \-\-tinted\-capability
+Simulate an environment that reports a transparency capability.
+.TP
+.B \-\-reduced\-motion
+Start with reduced motion.
+.TP
+.BI \-\-icon\-theme " NAME"
+Icon theme to use.
+.TP
+.BI \-\-screenshot " DIR"
+Save every page in Light and Dark to \fIDIR\fR and quit (use with
+\fBQT_QPA_PLATFORM=offscreen\fR for regression images).
+.TP
+.BR \-h ", " \-\-help
+Show the help.
+.TP
+.BR \-v ", " \-\-version
+Show the version.
+.SH SEE ALSO
+Documentation: https://github.com/TuxonLabs/TuxonUI

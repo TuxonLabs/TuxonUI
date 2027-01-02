@@ -38,13 +38,21 @@ qt_add_qml_module(tuxonui-gallery
 target_include_directories(tuxonui-gallery PRIVATE src)
 target_link_libraries(tuxonui-gallery PRIVATE Qt6::Gui Qt6::Quick TuxonUI::TuxonUI)
 # Gallery finds the TuxonUI QML modules where TuxonUI is installed, also in a
-# private prefix, without QML_IMPORT_PATH.
+# private prefix, without QML_IMPORT_PATH. Empty: nothing is compiled in and
+# the default Qt import path is used (system installation, Debian package,
+# where TuxonUI is found in a staging directory at build time).
+set(TUXONUI_GALLERY_QML_IMPORT_DIR "${TuxonUI_QML_IMPORT_DIR}" CACHE STRING
+    "QML import directory compiled into the Gallery (empty: default Qt import path)")
 target_compile_definitions(tuxonui-gallery PRIVATE
-    TUXONUI_GALLERY_QML_IMPORT_DIR="${TuxonUI_QML_IMPORT_DIR}"
     TUXONUI_GALLERY_VERSION="${PROJECT_VERSION}")
+if(TUXONUI_GALLERY_QML_IMPORT_DIR)
+    target_compile_definitions(tuxonui-gallery PRIVATE
+        TUXONUI_GALLERY_QML_IMPORT_DIR="${TUXONUI_GALLERY_QML_IMPORT_DIR}")
+endif()
 # Not deployed with Qt: no qmlimportscanner scan for static plugins.
 set_target_properties(tuxonui-gallery PROPERTIES QT_QML_MODULE_NO_IMPORT_SCAN TRUE)
 install(TARGETS tuxonui-gallery RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(FILES org.tuxonlabs.TuxonUIGallery.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
 
 # --- visual regression (M55.4) ------------------------------------------------
 # Off by default: it needs Selawik, Noto, DejaVu and the Adwaita icon theme.

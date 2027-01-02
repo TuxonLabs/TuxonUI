@@ -1,0 +1,3 @@
+usr/include/TuxonUI/
+usr/lib/${DEB_HOST_MULTIARCH}/cmake/TuxonUI/
+usr/lib/${DEB_HOST_MULTIARCH}/libTuxonUI.so
