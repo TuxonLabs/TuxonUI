@@ -5,8 +5,10 @@
 - M55.1: **zamknięty**.
 - M55.2: **odebrany i zamknięty** (biblioteka 0.1.0, moduł `Tuxon.UI`); publikacja przez PR do `main`.
 - M55.3: **odebrany i zamknięty** (2027-01-01): styl `Tuxon.UI.Style`, kontrolki P0 i Gallery, wraz z korektą stanów interakcji (Color System 1.2) i domknięciem dostępności (Color System 1.3); publikacja po M55.2.
-- M55.4: **odebrany i zamknięty** (2027-01-02): kontrolki P1 stylu, moduł `Tuxon.UI.Components`, styl zapasowy i pełna Gallery z regresją wizualną; 20/20 pozycji P1, razem P0 + P1 37/37; Color System 1.4 (D-27); niezależny audyt pozytywny; publikacja przez PR do `main`.
-- M55.5: **nierozpoczęty**; wymaga osobnej decyzji Project Ownera.
+- M55.4: **odebrany i zamknięty** (2027-01-02): kontrolki P1 stylu, moduł `Tuxon.UI.Components`, styl zapasowy i pełna Gallery z regresją wizualną; 20/20 pozycji P1, razem P0 + P1 37/37; Color System 1.4 (D-27); niezależny audyt pozytywny, w tym niezależny przebieg pełnego CTest 28/28 PASS przed końcowym cleanupem; publikacja przez PR do `main` (scalony).
+- M55.5: **odebrany i zamknięty** (2027-01-02): pakietowanie Debiana (pięć pakietów), walidacja instalacji i środowiska ([INSTALL](../library/INSTALL.md)); M55.5A: ogłaszanie InfoBanner (Warning, Error), akcja `Press` nawigacji dla technologii asystujących, `qt6-svg-plugins` jako zależność modułu QML.
+- M55.6: **zakończony** (2027-01-02): niezależny audyt końcowy — wynik pozytywny z warunkami proceduralnymi ([podsumowanie](../audits/TUXONUI-0.1.0-RELEASE-AUDIT-SUMMARY.md)).
+- M55.7: odbiór Project Ownera **zatwierdzony** (2027-01-02); wydanie **TuxonUI 0.1.0** (tag `v0.1.0`, pakiety zbudowane ze źródeł taga) — [informacja o wydaniu](../releases/TUXONUI-0.1.0.md).
 
 Każdy etap zaczyna się wyłącznie na podstawie osobnej decyzji Project Ownera.
 
@@ -30,9 +32,9 @@ Powiązane: [architektura](ARCHITECTURE.md), [komponenty](COMPONENTS.md), [pakie
 | **M55.2** | fundament: tokeny, Theme Runtime, moduł `Tuxon.UI` | **zamknięty** |
 | **M55.3** | styl `Tuxon.UI.Style` i kontrolki P0, szkielet Gallery | **zamknięty** (Color System 1.3) |
 | **M55.4** | komponenty P1, styl zapasowy, pełna Gallery | **zamknięty** (Color System 1.4; P0 + P1 37/37) |
-| **M55.5** | pakietowanie Debiana i testy integracyjne | planowany |
-| **M55.6** | niezależny audyt końcowy | planowany |
-| **M55.7** | odbiór Project Ownera i zamknięcie | planowany |
+| **M55.5** | pakietowanie Debiana i testy integracyjne | **zamknięty** (z M55.5A) |
+| **M55.6** | niezależny audyt końcowy | **zakończony** |
+| **M55.7** | odbiór Project Ownera i zamknięcie | odbiór zatwierdzony; wydanie 0.1.0 |
 
 ### M55.2 — fundament
 

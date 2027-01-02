@@ -1,7 +1,7 @@
 # TuxonUI — zakres i kryteria komponentów
 
 **Wersja:** 1.0 (2026-12-31)
-**Status:** zakres **ZATWIERDZONY** przez Project Ownera (M55: P0 + P1, razem 37 pozycji). **Stan realizacji (2027-01-02): 37/37 zaimplementowanych i odebranych** — P0 w M55.2 i M55.3, P1 w M55.4. Mapy stan → token: [CONTROLS-P0](../design-language/components/CONTROLS-P0.md), [COMPONENTS-P1](../design-language/components/COMPONENTS-P1.md).
+**Status:** zakres **ZATWIERDZONY** przez Project Ownera (M55: P0 + P1, razem 37 pozycji). **Stan realizacji (2027-01-02): 37/37 zaimplementowanych i odebranych** — P0 w M55.2 i M55.3, P1 w M55.4; odbiór końcowy M55 i [TuxonUI 0.1.0](../releases/TUXONUI-0.1.0.md). Mapy stan → token: [CONTROLS-P0](../design-language/components/CONTROLS-P0.md), [COMPONENTS-P1](../design-language/components/COMPONENTS-P1.md).
 
 Powiązane: [architektura](ARCHITECTURE.md), [roadmapa](ROADMAP.md), [Typography System 1.0](../design-language/typography/TYPOGRAPHY-SYSTEM.md).
 

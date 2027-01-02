@@ -191,7 +191,7 @@ Tytuł ma rolę dostępności `Heading`. Qt 6.8 nie przekazuje z QML poziomu nag
 ## 11. NavigationItem (komponent)
 
 Wygląd `ItemDelegate` P0: pozycja bieżąca (`current`) ma `state.selected` i pasek `state.indicator` (R-08). Tryb kompaktowy (`compact`): sama ikona, szerokość `size.standard` + 2·`space.xs`, tekst w dymku (opóźnienie systemowe) i zawsze jako nazwa dostępności.
-**Dostępność:** rola `PageTab`, stan zaznaczenia (`selected`) dla pozycji bieżącej.
+**Dostępność:** rola `PageTab`, stan zaznaczenia (`selected`) dla pozycji bieżącej. Akcja `Press` dla technologii asystujących (AT-SPI) emituje ten sam sygnał `clicked()` co kliknięcie; nie przenosi fokusu; pozycja nieaktywna jej nie wykonuje (M55.5A).
 
 ## 12. NavigationSidebar (komponent)
 
@@ -269,7 +269,7 @@ Tor grubości `space.xs`, szerokość domyślna 5·`size.standard`. Wzór statyc
 
 Promień `radius.item`, odstępy `space.md`; długie teksty się zawijają. Działanie (`actionText`, `actionTriggered()`) to przycisk standardowy P0. Zamknięcie (`closable`, `closed()`, nazwa `closeButtonText`) to `ToolButton` P0 z glifem krzyżyka w `text.primary`.
 **Kontrast:** `text.primary` na `status.*.surface` — Light 12,83–13,61:1, Dark 10,34–12,09:1. Symbol i pasek na `status.*.surface` — Light 5,65–5,96:1, Dark 5,56–6,94:1.
-**Dostępność:** nazwa = tytuł i treść. Ogłoszenie przez czytnik ekranu: **NOT VALIDATED** (§23).
+**Dostępność:** nazwa = tytuł i treść. **Ogłaszanie (M55.5A):** Warning i Error są ogłaszane (`Accessible.announce()`, Qt 6.8) treścią „tytuł. treść”: Warning z pierwszeństwem `Polite`, Error `Assertive`. Ogłoszenie następuje, gdy baner rzeczywiście się pojawia (widoczny, także przez rodzica, w pokazanym oknie) albo gdy przy widocznym banerze zmienia się typ lub komunikat; zmiany wykonane razem dają jedno ogłoszenie. Zmiana motywu, skali i układu nie powtarza ogłoszenia; baner ukryty i pokazany ponownie jest ogłaszany ponownie; Info i Success nie są ogłaszane. Ogłoszenie nie przenosi fokusu. Sprawdzone zdarzeniami AT-SPI; odczyt przez czytnik ekranu: NOT VALIDATED (§23).
 
 ## 18. EmptyState (komponent)
 
@@ -326,9 +326,10 @@ Wartości wyprowadzone z Foundation Tokens 1.0, bez nowych tokenów. Do drugiego
 | `M55.4-Q-01` | Switch off: uchwyt `border.control` na warstwie hover / pressed — Light 2,75 / 2,35:1, Dark 2,08 / 1,70:1 wobec tła toru (stan chwilowy; granica toru ≥ 3:1 bez zmian) | przyjęte przy odbiorze M55.4 |
 | `M55.4-Q-02` | SegmentedControl nieaktywny: wybrany segment rozpoznawalny tylko po obramowaniu `border.default` (Light 1,17:1, Dark 1,50:1 wobec `state.disabled`). Kontrolki nieaktywne nie podlegają wymogowi kontrastu WCAG | przyjęte przy odbiorze M55.4 |
 | `M55.4-Q-03` | Qt Quick 6.8: brak interfejsu wartości dla ProgressBar; zakres Slidera (`from`, `to`) nie jest zgłaszany | ograniczenie Qt; test oznacza je jawnie |
-| `M55.4-Q-04` | Poziom nagłówka (PageHeader 1, Section 2) nie trafia do technologii asystujących | NOT VALIDATED (M55.5) |
-| `M55.4-Q-05` | Ogłaszanie InfoBanner (Warning, Error) przez czytnik ekranu | NOT VALIDATED (M55.5) |
+| `M55.4-Q-04` | Poziom nagłówka (PageHeader 1, Section 2) nie trafia do technologii asystujących | **potwierdzone w M55.5** (Wayfire 0.11, AT-SPI): rola `heading` bez atrybutu poziomu; QML w Qt 6.8 nie udostępnia poziomu. Czytnik ekranu: NOT VALIDATED (brak Orca) |
+| `M55.4-Q-05` | Ogłaszanie InfoBanner (Warning, Error) przez czytnik ekranu | **rozwiązane w M55.5A** (§17): zdarzenie AT-SPI `Announcement` przy pojawieniu się banera, potwierdzone na Wayfire 0.11 (Polite dla Warning, Assertive dla Error, bez powtórzeń przy zmianie układu). Odczyt przez czytnik ekranu: NOT VALIDATED (brak Orca) |
 | `M55.4-Q-06` | Geometria §22 | wartości robocze przyjęte przy odbiorze M55.4 |
+| `M55.5-Q-01` | NavigationSidebar: wpis (`page tab`) udostępniał przez AT-SPI tylko akcję `SetFocus` | **rozwiązane w M55.5A** (§11): akcja `Press` w NavigationItem, ta sama logika co mysz i klawiatura; potwierdzone wywołaniem AT-SPI na Wayfire 0.11 |
 
 ## 24. Weryfikacja
 
